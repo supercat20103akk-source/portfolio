@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Хутор Салокюля — База отдыха в Карелии на берегу Ладоги (Демо-концепт)</title>
+  <meta name="description" content="Демо-концепт сайта базы отдыха «Хутор Салокюля» в Карелии: домики в стиле карельской деревни, шале «Тимонсаари», глэмпинг, плавучая баня на воде, прокат лодок и SUP.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Onest:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- DEMO NOTICE -->
+  <div class="demo-bar" role="note">
+    <div class="container demo-bar-inner">
+      <span class="demo-dot" aria-hidden="true"></span>
+      <span>Демо-концепт для базы отдыха «Хутор Салокюля», не официальный сайт. Удалим по первой просьбе.</span>
+      <a href="https://www.salokyla.ru/" target="_blank" rel="noopener noreferrer" class="demo-official-link">Официальный сайт salokyla.ru →</a>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="site-header" id="top">
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Хутор Салокюля — На главную">
+        <svg class="brand-mark" width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <path d="M5 31V17C5 9.8203 10.8203 4 18 4C25.1797 4 31 9.8203 31 17V31" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          <path d="M18 8.5L12 17.5H15.2L10.5 24.5H25.5L20.8 17.5H24L18 8.5Z" stroke="#A85B2A" stroke-width="1.65" stroke-linejoin="round"/>
+          <path d="M18 24.5V29.5" stroke="#486B49" stroke-width="1.7" stroke-linecap="round"/>
+          <path d="M8.5 28.5C11.5 27 14.5 27 18 28.5C21.5 30 24.5 30 27.5 28.5" stroke="#2E5B66" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">САЛОКЮЛЯ</span>
+          <span class="brand-sub">ХУТОР · ЛАДОГА</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="#seasons">Сезоны 2026</a>
+        <a href="#matcher">Подбор отдыха</a>
+        <a href="#catalog">Дома и услуги</a>
+        <a href="#calculator">Калькулятор</a>
+        <a href="#story">О хуторе</a>
+        <a href="#route">Маршрут и FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="plan-trigger" id="open-plan-btn" aria-label="Открыть план отдыха">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 19.5V6.5C4 5.39543 4.89543 4.5 6 4.5H18C19.1046 4.5 20 5.39543 20 6.5V19.5L12 15.5L4 19.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+          </svg>
+          <span class="plan-label">План отдыха</span>
+          <span class="plan-badge tabular" id="header-plan-count">0</span>
+        </button>
+
+        <button type="button" class="menu-toggle" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-nav" aria-label="Открыть меню">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <div class="container mobile-nav-inner">
+        <a href="#seasons">Сезоны и тарифы 2026</a>
+        <a href="#matcher">Подбор отдыха</a>
+        <a href="#catalog">Дома, бани и лодки</a>
+        <a href="#calculator">Калькулятор поездки</a>
+        <a href="#story">О хуторе Салокюля</a>
+        <a href="#route">Маршрут и FAQ</a>
+        <a href="#contacts">Контакты</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="seasons">
+      <canvas class="forest-particles" id="forest-particles" aria-hidden="true"></canvas>
+
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="eyebrow">
+            <span class="dot-moss" aria-hidden="true"></span>
+            <span>Карелия · Лахденпохский район · Нацпарк «Ладожские шхеры»</span>
+          </div>
+
+          <h1 class="hero-title">
+            Лесная <em>тишина</em> среди скал и воды Ладоги
+          </h1>
+
+          <p class="hero-lead">
+            Семейная база отдыха «Хутор Салокюля» в переводе с финского — «лесная деревушка». 12 тёплых домиков с печкой-камином, 3 панорамных шале «Тимонсаари», глэмпинг и плавучая баня прямо на воде в 200 км от КАД Санкт-Петербурга.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#matcher" class="btn btn-primary">Подобрать отдых</a>
+            <a href="#calculator" class="btn btn-outline">Рассчитать поездку</a>
+          </div>
+
+          <dl class="hero-metrics">
+            <div>
+              <dt>Рейтинг гостей</dt>
+              <dd class="tabular">5.0 · Яндекс</dd>
+            </div>
+            <div>
+              <dt>Домики 3+2 в будни</dt>
+              <dd class="tabular">от 3 800 ₽</dd>
+            </div>
+            <div>
+              <dt>От КАД СПб</dt>
+              <dd class="tabular">~200 км</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-visual">
+          <figure class="hero-photo-arch reveal" data-parallax="0.06">
+            <div class="hero-slides" id="hero-slides">
+              <img src="./assets/hero-lake.jpg" alt="Берег Ладожского озера и деревянные постройки базы отдыха «Хутор Салокюля»" class="hero-slide is-active" width="760" height="500">
+              <img src="./assets/hero-cabins.jpg" alt="Уютные деревянные домики среди карельского леса на хуторе Салокюля" class="hero-slide" width="760" height="500">
+              <img src="./assets/hero-forest.jpg" alt="Лесная территория и скальный берег Ладожских шхер на хуторе Салокюля" class="hero-slide" width="760" height="500">
+            </div>
+            <figcaption class="photo-tag-bar">
+              <div class="photo-tag">
+                <span class="mono" id="hero-photo-code">01 / ЛАДОГА</span>
+                <span id="hero-photo-caption">Шхеры у берега хутора</span>
+              </div>
+              <div class="photo-switcher" role="group" aria-label="Переключение фото хутора">
+                <button type="button" class="photo-dot is-active" data-slide="0" aria-label="Фото 1: Ладожские шхеры"></button>
+                <button type="button" class="photo-dot" data-slide="1" aria-label="Фото 2: Деревянные домики"></button>
+                <button type="button" class="photo-dot" data-slide="2" aria-label="Фото 3: Лес и скалы"></button>
+              </div>
+            </figcaption>
+          </figure>
+
+          <div class="season-panel reveal" aria-label="Интерактивный график цен 2026 года по месяцам">
+            <div class="season-panel-head">
+              <div>
+                <span class="mono panel-kicker">ТАРИФЫ 2026 · БУДНИ И ВЫХОДНЫЕ</span>
+                <h2 class="panel-title">Сезонная кривая стоимости</h2>
+              </div>
+              <div class="season-tabs" role="tablist" aria-label="Тип размещения">
+                <button type="button" class="season-tab is-active" role="tab" aria-selected="true" data-stay="domik">Домик 3+2</button>
+                <button type="button" class="season-tab" role="tab" aria-selected="false" data-stay="shale4">Шале 4+2</button>
+                <button type="button" class="season-tab" role="tab" aria-selected="false" data-stay="shale6">Шале 6+2</button>
+                <button type="button" class="season-tab" role="tab" aria-selected="false" data-stay="glamping">Глэмпинг</button>
+              </div>
+            </div>
+
+            <div class="canvas-wrap">
+              <canvas id="season-curve" width="560" height="215" aria-label="График цен проживания по месяцам 2026 года"></canvas>
+              <div class="canvas-tooltip" id="canvas-tooltip" hidden></div>
+            </div>
+
+            <div class="season-legend">
+              <span class="legend-item"><i class="legend-line legend-weekday"></i> Будние сутки</span>
+              <span class="legend-item"><i class="legend-line legend-weekend"></i> Выходные сутки</span>
+              <span class="legend-hint mono">Наведите на месяц</span>
+            </div>
+
+            <div class="season-telemetry">
+              <div class="telemetry-item">
+                <span class="telemetry-label">Вместимость</span>
+                <strong class="mono tabular" id="season-cap">3 осн. + 2 доп.</strong>
+              </div>
+              <div class="telemetry-item">
+                <span class="telemetry-label">Заезд / выезд</span>
+                <strong class="mono tabular" id="season-checkin">с 16:00 / до 13:00</strong>
+              </div>
+              <div class="telemetry-item">
+                <span class="telemetry-label">Мин. тариф</span>
+                <strong class="mono tabular" id="season-min">от 3 800 ₽/сут</strong>
+              </div>
+            </div>
+
+            <div class="season-notes" id="season-notes">
+              <span class="note-pill">Печка-камин</span>
+              <span class="note-pill">Терраса с мангалом</span>
+              <span class="note-pill">Душ и WC в отдельном строении</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOREST TICKER -->
+    <div class="forest-ticker" aria-label="Факты о хуторе Салокюля">
+      <div class="ticker-track">
+        <span>12 домиков 3+2 в стиле карельской деревни</span>
+        <span class="ticker-sep" aria-hidden="true">◆</span>
+        <span>3 шале «Тимонсаари» с камином и видом на Ладогу</span>
+        <span class="ticker-sep" aria-hidden="true">◆</span>
+        <span>Плавучая баня на воде и молодильный чан</span>
+        <span class="ticker-sep" aria-hidden="true">◆</span>
+        <span>Катер Wellboat-42 (9,9 л.с.) без прав</span>
+        <span class="ticker-sep" aria-hidden="true">◆</span>
+        <span>Мини-зоопарк и экотропа у шлагбаума</span>
+        <span class="ticker-sep" aria-hidden="true">◆</span>
+        <span>Яндекс.Путешествия 5.0 · Booking 9.5</span>
+        <span class="ticker-sep" aria-hidden="true">◆</span>
+        <span>12 домиков 3+2 в стиле карельской деревни</span>
+        <span class="ticker-sep" aria-hidden="true">◆</span>
+        <span>3 шале «Тимонсаари» с камином и видом на Ладогу</span>
+        <span class="ticker-sep" aria-hidden="true">◆</span>
+        <span>Плавучая баня на воде и молодильный чан</span>
+        <span class="ticker-sep" aria-hidden="true">◆</span>
+        <span>Катер Wellboat-42 (9,9 л.с.) без прав</span>
+        <span class="ticker-sep" aria-hidden="true">◆</span>
+        <span>Мини-зоопарк и экотропа у шлагбаума</span>
+        <span class="ticker-sep" aria-hidden="true">◆</span>
+        <span>Яндекс.Путешествия 5.0 · Booking 9.5</span>
+      </div>
+    </div>
+
+    <!-- REST MATCHER -->
+    <section class="section matcher-section" id="matcher">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="mono section-kicker">ПОДБОР РАЗМЕЩЕНИЯ ЗА 2 ШАГА</span>
+            <h2 class="section-title">Найдите свой формат отдыха среди леса и скал</h2>
+          </div>
+          <p class="section-desc">
+            Укажите размер компании и желаемый сценарий — покажем подходящий вариант размещения на «Хуторе Салокюля» с честными условиями и ценой 2026 года.
+          </p>
+        </div>
+
+        <div class="matcher-layout">
+          <div class="matcher-controls reveal">
+            <div class="matcher-group">
+              <span class="matcher-step-label"><span class="mono">01</span> Сколько гостей поедет?</span>
+              <div class="choice-grid" role="group" aria-label="Количество гостей">
+                <button type="button" class="choice-chip is-selected" data-guests="small">
+                  <span class="choice-title">2–3 гостя</span>
+                  <span class="choice-sub">Пара или небольшая семья</span>
+                </button>
+                <button type="button" class="choice-chip" data-guests="family">
+                  <span class="choice-title">4–5 гостей</span>
+                  <span class="choice-sub">Семья или компания друзей</span>
+                </button>
+                <button type="button" class="choice-chip" data-guests="group6">
+                  <span class="choice-title">6 гостей</span>
+                  <span class="choice-sub">Просторное размещение с кухней</span>
+                </button>
+                <button type="button" class="choice-chip" data-guests="group8">
+                  <span class="choice-title">До 8 гостей</span>
+                  <span class="choice-sub">Большая компания на берегу</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="matcher-group">
+              <span class="matcher-step-label"><span class="mono">02</span> Что важнее в поездке?</span>
+              <div class="choice-grid" role="group" aria-label="Формат отдыха">
+                <button type="button" class="choice-chip is-selected" data-style="hearth">
+                  <span class="choice-title">Уют и печь-камин</span>
+                  <span class="choice-sub">Деревенский быт и свой мангал</span>
+                </button>
+                <button type="button" class="choice-chip" data-style="comfort">
+                  <span class="choice-title">Панорама и все удобства</span>
+                  <span class="choice-sub">Душ в доме, тёплые полы, балкон</span>
+                </button>
+                <button type="button" class="choice-chip" data-style="camp">
+                  <span class="choice-title">Палатка среди леса</span>
+                  <span class="choice-sub">Глэмпинг с мая по октябрь</span>
+                </button>
+                <button type="button" class="choice-chip" data-style="water">
+                  <span class="choice-title">Баня на воде и Ладога</span>
+                  <span class="choice-sub">Парная у озера, чан и лодки</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <article class="matcher-result reveal" aria-live="polite">
+            <div class="result-top">
+              <span class="result-badge" id="match-badge">Оптимальный выбор</span>
+              <span class="mono result-meta-tag" id="match-meta-tag">12 домиков на базе</span>
+            </div>
+
+            <div class="result-preview">
+              <img src="./assets/domik.jpg" alt="Домик 3+2 на хуторе Салокюля" id="match-img" width="520" height="240">
+            </div>
+
+            <div>
+              <h3 class="result-title" id="match-title">Домик 3+2 в карельском стиле</h3>
+              <p class="result-desc" id="match-desc">
+                Деревянный домик с печкой-камином, газовой плитой, холодильником и личной террасой с мангалом. Душевые и туалеты находятся в отдельных тёплых строениях на территории.
+              </p>
+            </div>
+
+            <div class="feature-bars">
+              <div class="bar-row">
+                <div class="bar-head">
+                  <span>Уединение среди леса</span>
+                  <span class="mono tabular" id="bar-nature-val">9/10</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill bar-fill-moss" id="bar-nature" style="width: 90%"></div></div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-head">
+                  <span>Уровень бытового комфорта</span>
+                  <span class="mono tabular" id="bar-comfort-val">7/10</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill bar-fill-cedar" id="bar-comfort" style="width: 70%"></div></div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-head">
+                  <span>Близость к воде и активностям</span>
+                  <span class="mono tabular" id="bar-water-val">9/10</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill bar-fill-ladoga" id="bar-water" style="width: 90%"></div></div>
+              </div>
+            </div>
+
+            <div class="result-footer">
+              <div>
+                <span class="result-subnote mono" id="match-subnote">Тариф «на двоих» в будни (зима/весна/осень)</span>
+                <strong class="result-price tabular" id="match-price">от 3 800 ₽/сут</strong>
+              </div>
+              <div class="result-actions">
+                <button type="button" class="btn btn-outline" id="match-add-btn">+ В план</button>
+                <button type="button" class="btn btn-primary book-trigger" id="match-book-btn" data-source="Подбор отдыха">Забронировать</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATALOG -->
+    <section class="section catalog-section" id="catalog">
+      <div class="container">
+        <div class="section-head catalog-head reveal">
+          <div>
+            <span class="mono section-kicker">РЕАЛЬНЫЙ ПРАЙС-ЛИСТ 2026</span>
+            <h2 class="section-title">Размещение, бани, флот и экскурсии</h2>
+          </div>
+
+          <div class="catalog-filters" role="tablist" aria-label="Категории каталога">
+            <button type="button" class="filter-pill is-active" data-category="all">Все</button>
+            <button type="button" class="filter-pill" data-category="stay">Проживание</button>
+            <button type="button" class="filter-pill" data-category="banya">Бани и чан</button>
+            <button type="button" class="filter-pill" data-category="boats">Лодки и SUP</button>
+            <button type="button" class="filter-pill" data-category="tours">Экскурсии</button>
+          </div>
+        </div>
+
+        <div class="catalog-grid" id="catalog-grid">
+          <!-- Карточки рендерятся из app.js по верифицированным данным salokyla.ru -->
+        </div>
+      </div>
+    </section>
+
+    <!-- DARK TIMBER TRIP CALCULATOR -->
+    <section class="section calc-section" id="calculator">
+      <div class="container">
+        <div class="calc-card reveal">
+          <div class="calc-info">
+            <span class="mono calc-kicker">КАЛЬКУЛЯТОР ПОЕЗДКИ · ПРАЙС 2026</span>
+            <h2 class="calc-title">Соберите смету отдыха на Ладоге</h2>
+            <p class="calc-lead">
+              Расчёт ведётся строго по официальным таблицам стоимости 2026 года. Для бронирования на базе вносится 50% предоплаты, оставшиеся 50% и возвратный залог — при заселении.
+            </p>
+
+            <div class="promo-box">
+              <span class="mono promo-box-title">ДЕЙСТВУЮЩИЕ АКЦИИ ХУТОРА</span>
+              <ul class="calc-promos">
+                <li>
+                  <span class="perk-dot" aria-hidden="true"></span>
+                  <span><strong>«Зимняя сказка»:</strong> скидка 50% на баню при аренде домика в будни от 2 суток.</span>
+                </li>
+                <li>
+                  <span class="perk-dot" aria-hidden="true"></span>
+                  <span><strong>«Умные будни»:</strong> скидка на моторную лодку, баню и сапы в будни от 2 суток.</span>
+                </li>
+                <li>
+                  <span class="perk-dot" aria-hidden="true"></span>
+                  <span><strong>«День рождения»:</strong> до 10% имениннику и гостям (неделя до и после даты).</span>
+                </li>
+                <li>
+                  <span class="perk-dot" aria-hidden="true"></span>
+                  <span><strong>«Пять дней»:</strong> скидка 5% или 10% на фиксированный перечень услуг.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="calc-builder">
+            <div class="calc-field">
+              <span class="calc-label">Вариант проживания</span>
+              <div class="calc-options" id="calc-stay">
+                <button type="button" class="calc-opt is-active" data-stay="domik">Домик 3+2</button>
+                <button type="button" class="calc-opt" data-stay="shale4">Шале 4+2</button>
+                <button type="button" class="calc-opt" data-stay="shale6">Шале 6+2</button>
+                <button type="button" class="calc-opt" data-stay="glamping">Глэмпинг 2+1</button>
+              </div>
+            </div>
+
+            <div class="calc-field">
+              <label for="calc-month" class="calc-label">Месяц поездки (2026)</label>
+              <div class="calc-row-split">
+                <select id="calc-month" class="calc-select" aria-label="Месяц поездки">
+                  <option value="0">Январь</option>
+                  <option value="1">Февраль</option>
+                  <option value="2">Март</option>
+                  <option value="3">Апрель</option>
+                  <option value="4">Май</option>
+                  <option value="5">Июнь</option>
+                  <option value="6" selected>Июль</option>
+                  <option value="7">Август</option>
+                  <option value="8">Сентябрь</option>
+                  <option value="9">Октябрь</option>
+                  <option value="10">Ноябрь</option>
+                  <option value="11">Декабрь</option>
+                </select>
+
+                <div class="calc-options" id="calc-daytype">
+                  <button type="button" class="calc-opt is-active" data-daytype="weekday">Будни</button>
+                  <button type="button" class="calc-opt" data-daytype="weekend">Выходные</button>
+                </div>
+              </div>
+              <p class="calc-hint" id="calc-season-note" hidden></p>
+            </div>
+
+            <div class="calc-field">
+              <span class="calc-label">Количество суток</span>
+              <div class="calc-options" id="calc-nights">
+                <button type="button" class="calc-opt" data-nights="1">1 сутки</button>
+                <button type="button" class="calc-opt is-active" data-nights="2">2 суток</button>
+                <button type="button" class="calc-opt" data-nights="3">3 суток</button>
+                <button type="button" class="calc-opt" data-nights="5">5 суток</button>
+              </div>
+            </div>
+
+            <div class="calc-field">
+              <span class="calc-label">Добавить к отдыху (по желанию)</span>
+              <div class="calc-addons" id="calc-addons">
+                <label class="addon-check">
+                  <input type="checkbox" value="plavbanya" data-price="4400" data-label="Плавучая баня (2 ч × 2 чел.)">
+                  <span>Плавучая баня (от 2 ч / 2 чел.)</span>
+                  <strong class="mono tabular">+4 400 ₽</strong>
+                </label>
+                <label class="addon-check">
+                  <input type="checkbox" value="chan" data-price="3500" data-label="Молодильный чан (к бане)">
+                  <span>Молодильный чан (35–40 °C, с баней)</span>
+                  <strong class="mono tabular">+3 500 ₽</strong>
+                </label>
+                <label class="addon-check">
+                  <input type="checkbox" value="banya-barrel" data-price="2400" data-label="Баня-бочка (2 ч × 2 чел.)">
+                  <span>Баня-бочка на берегу (от 2 ч / 2 чел.)</span>
+                  <strong class="mono tabular">+2 400 ₽</strong>
+                </label>
+                <label class="addon-check">
+                  <input type="checkbox" value="sup" data-price="1000" data-label="SUP-доска (2 часа)">
+                  <span>SUP-доска для проживающих (2 часа)</span>
+                  <strong class="mono tabular">+1 000 ₽</strong>
+                </label>
+                <label class="addon-check">
+                  <input type="checkbox" value="pella" data-price="1800" data-label="Вёсельная лодка «Пелла» (1 сут.)">
+                  <span>Вёсельная лодка «Пелла» (1 сутки)</span>
+                  <strong class="mono tabular">+1 800 ₽</strong>
+                </label>
+              </div>
+            </div>
+
+            <div class="calc-summary">
+              <div>
+                <div class="calc-summary-meta" id="calc-summary-text">Домик 3+2 · Июль · Будни · 2 суток</div>
+                <div class="calc-price-line">
+                  <strong class="calc-final-price tabular" id="calc-total-price">19 800 ₽</strong>
+                  <span class="calc-prepay mono tabular" id="calc-prepay">Предоплата 50%: 9 900 ₽</span>
+                </div>
+              </div>
+
+              <button type="button" class="btn btn-primary btn-lg book-trigger" id="calc-submit-btn" data-source="Калькулятор поездки">
+                Оставить заявку
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STORY -->
+    <section class="section story-section" id="story">
+      <div class="container">
+        <div class="story-grid">
+          <div class="story-media reveal">
+            <figure class="story-photo-main" data-parallax="0.04">
+              <img src="./assets/story-1.jpg" alt="Живописная территория и деревянные домики на хуторе Салокюля в Карелии" width="700" height="460" loading="lazy">
+            </figure>
+            <figure class="story-photo-accent" data-parallax="-0.03">
+              <img src="./assets/story-2.jpg" alt="Берег Ладожского озера и природа Лахденпохского района на хуторе Салокюля" width="520" height="340" loading="lazy">
+            </figure>
+          </div>
+
+          <div class="story-content reveal">
+            <span class="mono section-kicker">АТМОСФЕРА ХУТОРА</span>
+            <h2 class="section-title">Быт северной деревни XIX века, скалы и живая Ладога</h2>
+            <p class="story-text">
+              Домики оформлены с подлинными предметами карельского деревенского быта конца XIX века, собранными в Республике Карелия и Южной Финляндии. Дома стоят прямо среди леса и скал на берегу Ладожских шхер, а по дорожкам между ними свободно гуляют куры и гуси.
+            </p>
+            <p class="story-text">
+              Проезд на автомобиле от парковки вниз к домикам запрещён — на территории сохраняются тишина и чистый воздух, а вещи к домику помогает спустить администратор на багги.
+            </p>
+
+            <div class="story-pillars">
+              <div class="pillar">
+                <span class="mono pillar-num">01 · ЗООДВОР И ТРОПА</span>
+                <h3>Мини-зоопарк и экотропа</h3>
+                <p>На территории живут кролики, куры, фазаны, гуси и еноты, а у въездного шлагбаума начинается лесная экотропа.</p>
+              </div>
+              <div class="pillar">
+                <span class="mono pillar-num">02 · НАЦПАРК</span>
+                <h3>Ладожские шхеры</h3>
+                <p>При выходе за территорию хутора в лес или на акваторию озера посещение нацпарка оплачивается заранее на сайте парка.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REVIEWS (PARAPHRASED, NO AUTHOR NAMES) -->
+    <section class="section reviews-section" id="reviews">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="mono section-kicker">ВПЕЧАТЛЕНИЯ ГОСТЕЙ · ПО ОТЗЫВАМ</span>
+            <h2 class="section-title">Что отмечают гости в поездках на хутор</h2>
+          </div>
+
+          <div class="rating-badges" aria-label="Оценки базы отдыха на площадках">
+            <div class="rating-pill">
+              <span class="mono">Яндекс.Путешествия</span>
+              <strong class="tabular">5.0</strong>
+            </div>
+            <div class="rating-pill">
+              <span class="mono">Booking.com</span>
+              <strong class="tabular">9.5</strong>
+            </div>
+            <div class="rating-pill">
+              <span class="mono">Tripadvisor</span>
+              <strong class="tabular">4.5</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card reveal">
+            <div class="review-top-row">
+              <span class="review-stars" aria-label="Высокая оценка гостей">★★★★★</span>
+              <span class="mono review-tag">ДОМИКИ И ТЕРРИТОРИЯ</span>
+            </div>
+            <p class="review-quote">
+              Гости часто отмечают ухоженную тихую территорию среди леса, пение птиц и уютные домики с собственной террасой, мангальной зоной, посудой и техникой. В отзывах также честно напоминают, что туалеты и душевые у домиков расположены в отдельных строениях на территории.
+            </p>
+            <footer class="review-source">
+              <span>Пересказ отзывов с сайта</span>
+              <a href="https://www.salokyla.ru/o-nas/otzyvy-gostey/" target="_blank" rel="noopener noreferrer" class="mono">salokyla.ru/o-nas/otzyvy-gostey →</a>
+            </footer>
+          </article>
+
+          <article class="review-card reveal">
+            <div class="review-top-row">
+              <span class="review-stars" aria-label="Высокая оценка гостей">★★★★★</span>
+              <span class="mono review-tag">ПЛАВУЧАЯ БАНЯ</span>
+            </div>
+            <p class="review-quote">
+              Особые впечатления оставляет баня на воде: мягкий пар с веником и возможность сразу из парной окунуться прямо в Ладожское озеро с удобными поручнями. Летом и в межсезонье гости охотно дополняют парение тёплым молодильным чаном под открытым небом.
+            </p>
+            <footer class="review-source">
+              <span>Пересказ отзывов с сайта</span>
+              <a href="https://www.salokyla.ru/o-nas/otzyvy-gostey/" target="_blank" rel="noopener noreferrer" class="mono">salokyla.ru/o-nas/otzyvy-gostey →</a>
+            </footer>
+          </article>
+
+          <article class="review-card reveal">
+            <div class="review-top-row">
+              <span class="review-stars" aria-label="Высокая оценка гостей">★★★★★</span>
+              <span class="mono review-tag">ШХЕРЫ И ПРИРОДА</span>
+            </div>
+            <p class="review-quote">
+              Семьи с детьми хвалят мини-зоопарк с енотами, кроликами, гусями и курами, а любители природы — прогулки на вёсельных и моторных лодках по проливам шхер, рыбалку с берега, лесную экотропу, грибы и ягоды прямо на территории.
+            </p>
+            <footer class="review-source">
+              <span>Пересказ отзывов с сайта</span>
+              <a href="https://www.salokyla.ru/o-nas/otzyvy-gostey/" target="_blank" rel="noopener noreferrer" class="mono">salokyla.ru/o-nas/otzyvy-gostey →</a>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROUTE & FAQ -->
+    <section class="section route-section" id="route">
+      <div class="container route-grid">
+        <div class="route-card reveal">
+          <span class="mono section-kicker">КАК ДОБРАТЬСЯ</span>
+          <h2 class="section-title">Дорога к хутору и связь на месте</h2>
+          <p class="route-lead">
+            Республика Карелия, Лахденпохский район, р-н посёлка Харвиа. В Яндекс.Навигаторе введите «База Салокюля» и заранее скачайте офлайн-карту: интернет работает не на всём пути.
+          </p>
+
+          <div class="coord-box">
+            <div>
+              <span class="coord-label">Координаты навигатора</span>
+              <strong class="mono tabular" id="coord-value">61.439123, 30.233532</strong>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="copy-coord-btn">Скопировать</button>
+          </div>
+
+          <ul class="route-steps">
+            <li>
+              <span class="mono step-num">01</span>
+              <div>
+                <strong>На автомобиле по трассе А-121 (~200 км от КАД)</strong>
+                <p>По Приозерскому шоссе через Сосново, Лосево, Приозерск и Берёзово в Карелию до указателя «Лумиваара 13 км» (поворот направо), далее по главной дороге в п. Лумиваара и по указателям «Хутор Салокюля».</p>
+              </div>
+            </li>
+            <li>
+              <span class="mono step-num">02</span>
+              <div>
+                <strong>На поезде «Ласточка»</strong>
+                <p>С Финляндского вокзала Санкт-Петербурга поезд до Сортавалы — выход на ж/д ст. Яккима (г. Лахденпохья). От станции — на такси или заранее заказанном трансфере хутора.</p>
+              </div>
+            </li>
+            <li>
+              <span class="mono step-num">03</span>
+              <div>
+                <strong>Связь и интернет на территории</strong>
+                <p>Работает сотовая связь Мегафон и МТС (мобильного интернета операторов нет). Для гостей действует бесплатный Wi-Fi, в домиках сигнал слабее из-за фольгированного утепления.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="faq-col reveal">
+          <span class="mono section-kicker">ЧАСТЫЕ ВОПРОСЫ</span>
+          <h2 class="section-title">Важно знать до бронирования</h2>
+
+          <div class="faq-list" id="faq-list">
+            <div class="faq-item is-open">
+              <button type="button" class="faq-q" aria-expanded="true">
+                <span>Как проходит бронирование и оплата?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-a">
+                <p>Для бронирования вносится предоплата 50%, оставшиеся 50% оплачиваются при заселении. Также предусмотрен возвратный залог, который возвращается при сдаче домика при выезде.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-q" aria-expanded="false">
+                <span>Во сколько заезд и выезд?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-a" hidden>
+                <p>Для домиков 3+2 заезд с 16:00, выезд до 13:00. Для шале «Тимонсаари» и глэмпинга — заезд с 15:00, выезд до 12:00. Ранний заезд или поздний выезд возможны при наличии свободных дат по согласованию и за доплату.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-q" aria-expanded="false">
+                <span>Где находятся душ и туалет в домиках и глэмпинге?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-a" hidden>
+                <p>В шале «Тимонсаари» 4+2 и 6+2 душ и туалет расположены внутри дома. В домиках 3+2 и глэмпинге современные тёплые душевые и туалетные комнаты находятся в отдельных строениях на территории в нескольких минутах ходьбы (в домиках проведена горячая и холодная вода на кухне).</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-q" aria-expanded="false">
+                <span>Можно ли выбрать конкретный номер домика и первую линию?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-a" hidden>
+                <p>Бронирование конкретного номера домика не предусмотрено — номера распределяются перед заездом. За размещение в домиках первой линии действует доплата: 1 000 ₽/сут с мая по октябрь и 500 ₽/сут с 1 ноября.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-q" aria-expanded="false">
+                <span>Нужны ли права для аренды катера и лодок?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-a" hidden>
+                <p>На алюминиевом катере Wellboat-42 с мотором 9,9 л.с. права не требуются (аренда от 2 суток, залог 10 000 ₽, включено 5 л бензина на 2 суток, последующий бензин 120 ₽/л). Также доступны катер с капитаном, лодки ПВХ 380, вёсельные и моторные «Пеллы» и SUP-доски.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-q" aria-expanded="false">
+                <span>Можно ли приехать с домашним животным?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-a" hidden>
+                <p>Проживание с животными возможно только по предварительному согласованию с администрацией базы отдыха и за дополнительную плату.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER & CONTACTS -->
+  <footer class="site-footer" id="contacts">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#top" class="brand brand-light">
+          <svg class="brand-mark" width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <path d="M5 31V17C5 9.8203 10.8203 4 18 4C25.1797 4 31 9.8203 31 17V31" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            <path d="M18 8.5L12 17.5H15.2L10.5 24.5H25.5L20.8 17.5H24L18 8.5Z" stroke="#D99B43" stroke-width="1.65" stroke-linejoin="round"/>
+            <path d="M18 24.5V29.5" stroke="#8EB38F" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+          <span class="brand-text">
+            <span class="brand-name">САЛОКЮЛЯ</span>
+            <span class="brand-sub">ХУТОР · КАРЕЛИЯ</span>
+          </span>
+        </a>
+        <p class="footer-about">
+          Семейная база отдыха на берегу Ладожского озера среди леса и скал. Республика Карелия, Лахденпохский район, р-н посёлка Харвиа.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Разделы</h3>
+        <ul>
+          <li><a href="#seasons">Тарифы 2026</a></li>
+          <li><a href="#matcher">Подбор отдыха</a></li>
+          <li><a href="#catalog">Дома, бани и лодки</a></li>
+          <li><a href="#calculator">Калькулятор поездки</a></li>
+          <li><a href="#route">Маршрут и FAQ</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Отдел продаж</h3>
+        <ul>
+          <li><a href="tel:+79214287822" class="tabular">+7 (921) 428-78-22</a></li>
+          <li><a href="mailto:baza_salokyla@mail.ru">baza_salokyla@mail.ru</a></li>
+          <li>Ежедневно: 10:00–20:00</li>
+          <li class="mono">61.439123, 30.233532</li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Связь и официальные каналы</h3>
+        <p class="footer-note">В нерабочие часы отдела продаж можно отправить заявку на почту или через сайт хутора.</p>
+        <div class="footer-contact-links">
+          <a href="tel:+79214287822" class="btn btn-footer-call">Позвонить</a>
+          <a href="https://t.me/baza_salokyla_new" target="_blank" rel="noopener noreferrer" class="btn btn-footer-sec">Telegram</a>
+          <a href="https://vk.com/club_baza_salokyla" target="_blank" rel="noopener noreferrer" class="btn btn-footer-sec">ВКонтакте</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>Демо-концепт, не официальный сайт. Все данные взяты с salokyla.ru.</span>
+      <a href="https://www.salokyla.ru/" target="_blank" rel="noopener noreferrer" class="mono">salokyla.ru</a>
+    </div>
+  </footer>
+
+  <!-- TRIP PLANNER DRAWER -->
+  <div class="drawer-backdrop" id="plan-backdrop" hidden></div>
+  <aside class="plan-drawer" id="plan-drawer" role="dialog" aria-modal="true" aria-labelledby="plan-title" hidden>
+    <div class="plan-drawer-head">
+      <div>
+        <span class="mono panel-kicker">ВАШ МАРШРУТ НА ХУТОРЕ</span>
+        <h2 class="plan-title" id="plan-title">План отдыха</h2>
+      </div>
+      <button type="button" class="icon-close" id="close-plan-btn" aria-label="Закрыть план отдыха">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="prepay-banner">
+      <div class="prepay-banner-text" id="plan-prepay-text">Предоплата для бронирования: 50% от стоимости проживания</div>
+      <div class="prepay-track"><div class="prepay-fill" id="plan-prepay-fill" style="width: 50%"></div></div>
+    </div>
+
+    <div class="plan-body" id="plan-items-container">
+      <!-- Элементы плана отдыха рендерятся JS -->
+    </div>
+
+    <div class="plan-drawer-foot" id="plan-footer">
+      <div class="plan-totals">
+        <div class="total-row">
+          <span>Ориентировочная смета</span>
+          <strong class="tabular" id="plan-subtotal">0 ₽</strong>
+        </div>
+        <div class="total-row total-prepay">
+          <span>Предоплата 50%</span>
+          <span class="tabular" id="plan-prepay-sum">0 ₽</span>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-primary btn-block book-trigger" id="plan-book-btn" data-source="План отдыха">
+        Перейти к заявке
+      </button>
+    </div>
+  </aside>
+
+  <!-- BOOKING REQUEST MODAL -->
+  <div class="modal-backdrop" id="book-modal-backdrop" hidden>
+    <div class="modal-card" id="book-modal" role="dialog" aria-modal="true" aria-labelledby="book-modal-title">
+      <button type="button" class="icon-close modal-close" id="book-modal-x" aria-label="Закрыть окно">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <span class="mono modal-kicker">ЗАПРОС НА БРОНИРОВАНИЕ · ДЕМО</span>
+      <h2 class="modal-title" id="book-modal-title">Отправка заявки на «Хутор Салокюля»</h2>
+      <p class="modal-desc" id="book-modal-summary">
+        Проверьте выбранные параметры или свяжитесь напрямую с отделом продаж базы отдыха.
+      </p>
+
+      <form class="book-form" id="book-form">
+        <label class="form-field">
+          <span>Ваше имя</span>
+          <input type="text" id="book-name" required placeholder="Например, Алексей">
+        </label>
+        <div class="form-row-2">
+          <label class="form-field">
+            <span>Дата заезда</span>
+            <input type="date" id="book-date">
+          </label>
+          <label class="form-field">
+            <span>Телефон</span>
+            <input type="tel" id="book-phone" required placeholder="+7 (9__) ___-__-__">
+          </label>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="book-submit-btn">Сформировать демо-заявку</button>
+      </form>
+
+      <div class="modal-feedback" id="book-feedback" hidden>
+        <p id="book-feedback-text"></p>
+      </div>
+
+      <div class="modal-contact-box">
+        <span class="modal-contact-label">Отдел продаж (ежедневно 10:00–20:00):</span>
+        <div class="modal-contact-links">
+          <a href="tel:+79214287822" class="tabular">+7 (921) 428-78-22</a>
+          <span>·</span>
+          <a href="mailto:baza_salokyla@mail.ru">baza_salokyla@mail.ru</a>
+          <span>·</span>
+          <a href="https://www.salokyla.ru/kontakty/" target="_blank" rel="noopener noreferrer">salokyla.ru</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
