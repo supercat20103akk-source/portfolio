@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AFANOV — Портфолио веб-разработки и дизайна</title>
+  <meta name="description" content="Портфолио веб-разработки и дизайна: быстрые лендинги, корпоративные сайты и выразительные анимированные интерфейсы под ключ.">
+  <meta name="theme-color" content="#070707">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <!-- Индикатор прогресса чтения страницы -->
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Глобальные вертикальные направляющие (1px рамка с mix-blend-mode: difference) -->
+  <div class="site-rails" aria-hidden="true">
+    <div class="site-rail site-rail--left"></div>
+    <div class="site-rail site-rail--right"></div>
+  </div>
+
+  <!-- Вертикальный индикатор активной секции на правом рельсе -->
+  <div class="rail-indicator" aria-hidden="true">
+    <span id="rail-label" class="rail-indicator__text">Веб-разработка</span>
+  </div>
+
+  <!-- Фиксированная навигационная панель -->
+  <header id="navbar" class="navbar" role="banner">
+    <div class="navbar__inner">
+      <div class="navbar__left">
+        <a class="brand" href="#top" aria-label="AFANOV — наверх">
+          <svg class="brand__mark" viewBox="0 0 36 22" fill="none" aria-hidden="true">
+            <path d="M2 20C2 10.0589 9.16344 2 18 2C26.8366 2 34 10.0589 34 20H28.5C28.5 13.0964 23.799 7.5 18 7.5C12.201 7.5 7.5 13.0964 7.5 20H2Z" fill="currentColor"/>
+            <path d="M10.5 20C10.5 15.0294 13.8579 11 18 11C22.1421 11 25.5 15.0294 25.5 20H21.2C21.2 17.349 19.7673 15.2 18 15.2C16.2327 15.2 14.8 17.349 14.8 20H10.5Z" fill="currentColor"/>
+          </svg>
+          <span class="brand__word">AFANOV</span>
+        </a>
+
+        <nav class="navbar__nav" aria-label="Основная навигация">
+          <a class="navbar__link" href="#works">
+            <span>Работы</span>
+            <span id="nav-works-count" class="navbar__count">[ 06 ]</span>
+          </a>
+          <a class="navbar__link" href="#services">Услуги</a>
+          <a class="navbar__link navbar__link--desktop" href="#approach">Подход</a>
+        </nav>
+      </div>
+
+      <div class="navbar__right">
+        <a class="navbar__link" href="https://t.me/afanovv" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <a class="navbar__link" href="https://max.ru/u/f9LHodD0cOKzxXX7OrhfuXPrLDC4cqTeBDbc3tyVbApm9KkARgy5VbmR5uc" target="_blank" rel="noopener noreferrer">MAX</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="page-wrap">
+    <!-- =========================================================
+         СЕКЦИЯ 1: HERO (#070707 void + aurora + orbital canvas)
+         ========================================================= -->
+    <section class="s-hero" data-rail="Веб-разработка">
+      <div class="hero-aurora" aria-hidden="true"></div>
+      <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+
+      <div class="container hero-grid">
+        <div class="hero-top">
+          <div class="hero-headline-col">
+            <h1 class="hero-title">
+              <span>Сайты, которые</span>
+              <span>работают на вас</span>
+            </h1>
+          </div>
+
+          <div class="hero-meta-col">
+            <div class="mono-tag mono-tag--light">AFN—001 / 2026</div>
+            <div class="hero-chips">
+              <span class="hero-chip">UI / UX</span>
+              <span class="hero-chip hero-chip--accent">60 FPS MOTION</span>
+              <span class="hero-chip hero-chip--live"><span class="live-dot" aria-hidden="true"></span>LIVE</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-stage">
+          <!-- Плавающие технические плитки поверх орбит -->
+          <div class="hero-tiles" aria-hidden="true">
+            <div class="hero-tile hero-tile--scan">
+              <canvas id="tile-scan-canvas" class="hero-tile__canvas"></canvas>
+              <span class="hero-tile__pixel hero-tile__pixel--cyan"></span>
+              <span class="hero-tile__caption">GRID / 01</span>
+            </div>
+
+            <div class="hero-tile hero-tile--wave">
+              <canvas id="tile-wave-canvas" class="hero-tile__canvas"></canvas>
+              <div class="hero-tile__inset">
+                <span class="hero-tile__inset-dot"></span>
+              </div>
+              <span class="hero-tile__reticle hero-tile__reticle--a"></span>
+              <span class="hero-tile__reticle hero-tile__reticle--b"></span>
+              <span class="hero-tile__caption">SPECTRUM · LIVE</span>
+            </div>
+          </div>
+
+          <div class="hero-lead-col">
+            <p class="hero-lead">
+              Проектирую и разрабатываю быстрые коммерческие сайты, лендинги и выразительные веб-интерфейсы. Чистый код, продуманная типографика и плавная анимация без перегруза.
+            </p>
+            <div class="hero-actions">
+              <a class="hero-action-link" href="#works">
+                <span>Смотреть работы</span>
+                <span aria-hidden="true">&gt;</span>
+              </a>
+              <a class="hero-action-link hero-action-link--muted" href="https://t.me/afanovv" target="_blank" rel="noopener noreferrer">
+                <span>Telegram @afanovv</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Бегущая техническая строка внизу Hero -->
+      <div class="hero-ticker" aria-label="Ключевые направления">
+        <div class="hero-ticker__track">
+          <div class="hero-ticker__group">
+            <span>[01] ЛЕНДИНГИ · ВЫСОКАЯ КОНВЕРСИЯ</span>
+            <span class="sep">//</span>
+            <span>[02] САЙТЫ ПОД КЛЮЧ · ЧИСТЫЙ КОД</span>
+            <span class="sep">//</span>
+            <span>[03] АНИМАЦИИ · 60 FPS · МИКРО-ИНТЕРАКТИВ</span>
+            <span class="sep">//</span>
+            <span>[04] МОБИЛЬНАЯ АДАПТАЦИЯ · СКОРОСТЬ ЗАГРУЗКИ</span>
+            <span class="sep">//</span>
+          </div>
+          <div class="hero-ticker__group" aria-hidden="true">
+            <span>[01] ЛЕНДИНГИ · ВЫСОКАЯ КОНВЕРСИЯ</span>
+            <span class="sep">//</span>
+            <span>[02] САЙТЫ ПОД КЛЮЧ · ЧИСТЫЙ КОД</span>
+            <span class="sep">//</span>
+            <span>[03] АНИМАЦИИ · 60 FPS · МИКРО-ИНТЕРАКТИВ</span>
+            <span class="sep">//</span>
+            <span>[04] МОБИЛЬНАЯ АДАПТАЦИЯ · СКОРОСТЬ ЗАГРУЗКИ</span>
+            <span class="sep">//</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         СЕКЦИЯ 2: МАНИФЕСТ С ПОСЛОВНЫМ СКРОЛЛ-РАСКРЫТИЕМ (#approach)
+         ========================================================= -->
+    <section id="approach" class="s-manifesto" data-rail="Подход">
+      <div class="manifesto-backdrop" aria-hidden="true"></div>
+
+      <div class="container manifesto-grid">
+        <!-- Левая липкая телеметрия-панель -->
+        <aside class="manifesto-rail">
+          <div class="manifesto-rail__sticky">
+            <div class="manifesto-rail__head">
+              <span class="chip-black-vertical">ПОДХОД / 001</span>
+              <div class="telemetry-spec" aria-hidden="true">
+                <div>ФОРМАТ: WEB</div>
+                <div>КОД: ЧИСТЫЙ</div>
+                <div>ИНТЕРАКТИВ: 60 FPS</div>
+                <div>ПРОГРЕСС: <span id="manifesto-progress">00%</span></div>
+              </div>
+            </div>
+
+            <div class="telemetry-card">
+              <canvas id="telemetry-canvas" class="telemetry-card__canvas" aria-hidden="true"></canvas>
+              <span class="telemetry-card__badge">LAB / 001</span>
+              <!-- 8 асинхронно пульсирующих цветных квадратов -->
+              <svg class="pixel-matrix" viewBox="0 0 64 64" aria-hidden="true">
+                <rect class="px px-1" x="8" y="8" width="12" height="12" fill="#6feefa"/>
+                <rect class="px px-2" x="26" y="4" width="10" height="10" fill="#b7f12d"/>
+                <rect class="px px-3" x="42" y="12" width="14" height="14" fill="#f7e257"/>
+                <rect class="px px-4" x="16" y="26" width="10" height="10" fill="#f69511"/>
+                <rect class="px px-5" x="34" y="30" width="8" height="8" fill="#1835bc"/>
+                <rect class="px px-6" x="48" y="32" width="10" height="10" fill="#ec5b13"/>
+                <rect class="px px-7" x="24" y="44" width="9" height="9" fill="#910a22"/>
+                <rect class="px px-8" x="40" y="46" width="11" height="11" fill="#6feefa"/>
+              </svg>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Правый столбец: крупный манифест со скролл-подсветкой и жёлтым курсором -->
+        <div class="manifesto-content">
+          <div class="manifesto-eyebrow">ПРИНЦИП / 001</div>
+          <div id="manifesto-reveal" class="manifesto-statement" aria-live="off">
+            <p class="manifesto-text">
+              Сильный сайт начинается не с декоративных эффектов, а с ясной архитектуры: что клиент поймёт за первые три секунды, почему он доверится продукту и как легко сделает следующий шаг.
+            </p>
+            <p class="manifesto-text">
+              Я объединяю инженерную точность вёрстки, живые анимации и чистый визуальный ритм, чтобы сайт выглядел как флагманский цифровой продукт и приносил заявки с телефона и десктопа.
+            </p>
+            <span id="manifesto-cursor" class="manifesto-cursor" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         СЕКЦИЯ 3: ЧТО Я СОЗДАЮ (3-колоночная Bento-сетка с SVG)
+         ========================================================= -->
+    <section id="services" class="s-capabilities" data-rail="Что создаю">
+      <div class="container capabilities-head">
+        <div class="capabilities-head__left">
+          <div class="mono-tag">НАПРАВЛЕНИЯ</div>
+          <h2 class="section-h2 capabilities-title">Что я создаю</h2>
+        </div>
+        <p class="capabilities-head__intro">
+          От точечных продающих лендингов до нестандартных промо-сайтов с живой графикой. Каждый проект собирается вручную — без громоздких шаблонов и лишних скриптов.
+        </p>
+      </div>
+
+      <div class="capabilities-grid-wrap">
+        <div class="capabilities-grid">
+          <!-- Колонка 01 -->
+          <article class="cap-card">
+            <header class="cap-card__eyebrow">01 / ЛЕНДИНГИ · ПРОМО · ЗАПУСК</header>
+            <div class="cap-card__diagram">
+              <svg class="tech-svg tech-svg--flow" viewBox="0 0 320 220" fill="none" aria-hidden="true">
+                <!-- Связи -->
+                <path class="svg-dash" d="M62 110 H102 M154 110 H176 M228 110 H248 M194 84 V64 M194 136 V154 M130 136 V164" stroke="#070707" stroke-width="1.2"/>
+                <path class="svg-pulse-line" d="M194 110 L264 110 L264 162" stroke="#070707" stroke-width="1.2" stroke-dasharray="4 4"/>
+                <!-- Узлы -->
+                <rect x="26" y="92" width="46" height="36" fill="#ffffff" stroke="#070707" stroke-width="1.2"/>
+                <text x="49" y="114" text-anchor="middle" class="svg-mono">БРИФ</text>
+
+                <rect x="102" y="92" width="46" height="36" fill="#070707"/>
+                <text x="125" y="114" text-anchor="middle" class="svg-mono svg-mono--inv">UX</text>
+
+                <rect x="171" y="34" width="46" height="30" fill="#ffffff" stroke="#070707" stroke-width="1.2"/>
+                <text x="194" y="53" text-anchor="middle" class="svg-mono">2026</text>
+
+                <rect x="171" y="92" width="46" height="36" fill="#ffffff" stroke="#070707" stroke-width="1.2"/>
+                <text x="194" y="114" text-anchor="middle" class="svg-mono">UI</text>
+
+                <rect x="246" y="92" width="48" height="36" fill="#ffffff" stroke="#070707" stroke-width="1.2"/>
+                <text x="270" y="114" text-anchor="middle" class="svg-mono">КОД</text>
+
+                <rect x="102" y="164" width="52" height="34" fill="#ffffff" stroke="#070707" stroke-width="1.2"/>
+                <text x="128" y="185" text-anchor="middle" class="svg-mono">ТЕСТ</text>
+
+                <!-- Подсвеченный пульсирующий узел -->
+                <circle class="svg-node-glow" cx="194" cy="170" r="21" fill="#f7e257" stroke="#070707" stroke-width="1.2"/>
+                <text x="194" y="174" text-anchor="middle" class="svg-mono">ЗАПУСК</text>
+
+                <rect x="242" y="156" width="48" height="34" fill="#ffffff" stroke="#070707" stroke-width="1.2"/>
+                <text x="266" y="177" text-anchor="middle" class="svg-mono">LIVE</text>
+
+                <!-- Бегущий сигнал по маршруту -->
+                <circle class="flow-signal" r="4" fill="#f7e257" stroke="#070707" stroke-width="1.1"/>
+              </svg>
+            </div>
+            <div class="cap-card__body">
+              <h3 class="cap-card__title">Сайты под ключ</h3>
+              <p class="cap-card__text">
+                Полный цикл от структуры и текстов до быстрой статики на хостинге. Всё выстроено вокруг цели бизнеса: заявка, звонок или переход в мессенджер.
+              </p>
+            </div>
+          </article>
+
+          <!-- Колонка 02 -->
+          <article class="cap-card">
+            <header class="cap-card__eyebrow">02 / UI/UX · ДИЗАЙН-СИСТЕМЫ · АДАПТИВ</header>
+            <div class="cap-card__diagram">
+              <svg class="tech-svg tech-svg--orbits" viewBox="0 0 320 220" fill="none" aria-hidden="true">
+                <!-- Пересекающиеся пунктирные орбиты -->
+                <circle class="orbit-ring orbit-ring--a" cx="128" cy="112" r="64" stroke="#070707" stroke-width="1.15" stroke-dasharray="3 3"/>
+                <circle class="orbit-ring orbit-ring--b" cx="192" cy="108" r="64" stroke="#070707" stroke-width="1.15" stroke-dasharray="3 3"/>
+                <circle class="orbit-ring orbit-ring--c" cx="160" cy="122" r="56" stroke="#070707" stroke-width="1.15" stroke-dasharray="3 3"/>
+                <circle class="orbit-radar" cx="160" cy="112" r="14" stroke="#3e7cf1" stroke-width="1.2"/>
+
+                <!-- Цветные движущиеся маркеры -->
+                <g class="orbit-spinner orbit-spinner--a">
+                  <rect x="124" y="44" width="8" height="8" fill="#f69511"/>
+                  <circle cx="192" cy="112" r="3.5" fill="#6feefa"/>
+                </g>
+                <g class="orbit-spinner orbit-spinner--b">
+                  <rect x="188" y="40" width="8" height="8" fill="#3e7cf1"/>
+                  <rect x="124" y="104" width="7" height="7" fill="#b7f12d"/>
+                </g>
+                <g class="orbit-spinner orbit-spinner--c">
+                  <rect x="156" y="62" width="7" height="7" fill="#f7e257"/>
+                </g>
+
+                <!-- Теги -->
+                <g transform="translate(34, 128)">
+                  <rect width="74" height="20" fill="#070707"/>
+                  <text x="37" y="13.5" text-anchor="middle" class="svg-mono svg-mono--inv">UX / 001</text>
+                </g>
+                <g transform="translate(92, 174)">
+                  <rect width="78" height="20" fill="#ffffff" stroke="#070707" stroke-width="1.1"/>
+                  <text x="39" y="13.5" text-anchor="middle" class="svg-mono">GRID / 002</text>
+                </g>
+                <g transform="translate(212, 144)">
+                  <rect width="74" height="20" fill="#ffffff" stroke="#070707" stroke-width="1.1"/>
+                  <text x="37" y="13.5" text-anchor="middle" class="svg-mono">UI / 003</text>
+                </g>
+              </svg>
+            </div>
+            <div class="cap-card__body">
+              <h3 class="cap-card__title">Дизайн интерфейсов</h3>
+              <p class="cap-card__text">
+                Современная иерархия, крупная типографика и бескомпромиссная читаемость. Макеты одинаково уверенно работают на широких мониторах и экранах 390px.
+              </p>
+            </div>
+          </article>
+
+          <!-- Колонка 03 -->
+          <article class="cap-card">
+            <header class="cap-card__eyebrow">03 / CANVAS · SVG · 60 FPS</header>
+            <div class="cap-card__diagram">
+              <svg class="tech-svg tech-svg--motion" viewBox="0 0 320 220" fill="none" aria-hidden="true">
+                <!-- Пунктирный Figma-блок -->
+                <rect x="44" y="34" width="110" height="78" stroke="#070707" stroke-width="1.15" stroke-dasharray="2.5 2.5"/>
+                <rect x="41" y="31" width="6" height="6" fill="#ffffff" stroke="#070707" stroke-width="1.1"/>
+                <rect x="151" y="31" width="6" height="6" fill="#ffffff" stroke="#070707" stroke-width="1.1"/>
+                <rect x="41" y="109" width="6" height="6" fill="#ffffff" stroke="#070707" stroke-width="1.1"/>
+
+                <!-- Основной активный кадр -->
+                <rect x="116" y="74" width="166" height="106" fill="#ffffff" stroke="#070707" stroke-width="1.3"/>
+                <rect x="113" y="71" width="6" height="6" fill="#070707"/>
+                <rect x="279" y="177" width="6" height="6" fill="#070707"/>
+
+                <!-- Розовый блок состояния (анимация по ключевым кадрам) -->
+                <g class="motion-keyframe-group">
+                  <rect class="motion-pink-box" x="117" y="75" width="38" height="37" fill="#f7a8e0" stroke="#070707" stroke-width="1"/>
+                  <rect x="151" y="109" width="6" height="6" fill="#f7e257" stroke="#070707" stroke-width="1"/>
+                </g>
+
+                <!-- Ветвящиеся кривые -->
+                <path class="svg-pulse-line" d="M172 180 C172 146 218 128 282 128" stroke="#070707" stroke-width="1" stroke-dasharray="3 3"/>
+                <path class="svg-pulse-line" d="M204 180 C204 156 236 142 282 142" stroke="#070707" stroke-width="1" stroke-dasharray="3 3"/>
+                <path d="M236 180 C236 164 256 156 282 156" stroke="#070707" stroke-width="1" stroke-dasharray="3 3"/>
+
+                <text x="248" y="114" class="svg-mono svg-mono--muted">KEYFRAMES</text>
+
+                <!-- Бейдж -->
+                <g transform="translate(206, 62)">
+                  <rect width="78" height="20" fill="#070707"/>
+                  <text x="39" y="13.5" text-anchor="middle" class="svg-mono svg-mono--inv">MOTION / 60</text>
+                </g>
+              </svg>
+            </div>
+            <div class="cap-card__body">
+              <h3 class="cap-card__title">Анимация и интерактив</h3>
+              <p class="cap-card__text">
+                Живые Canvas-сцены, скролл-сценарии, векторные диаграммы и плавные hover-переходы, которые удерживают внимание и выделяют бренд среди конкурентов.
+              </p>
+            </div>
+          </article>
+
+          <!-- Правая вертикальная акцентная колонка (как у Arcfront) -->
+          <div class="cap-rail-strip" aria-hidden="true">
+            <span class="cap-rail-strip__tag">SRC: PRODUCTION</span>
+            <span class="cap-rail-strip__label">Проверено в деле</span>
+            <span class="cap-rail-strip__dot"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         СЕКЦИЯ 5: ВИТРИНА РАБОТ + ДИНАМИЧЕСКИЕ СЛОТЫ (#works)
+         ========================================================= -->
+    <section id="works" class="s-works" data-rail="Работы">
+      <div class="works-aurora" aria-hidden="true"></div>
+      <canvas id="works-canvas" class="works-canvas" aria-hidden="true"></canvas>
+
+      <div class="container works-inner">
+        <div class="works-head">
+          <h2 class="works-title">
+            <span>Избранные</span>
+            <span class="figma-box">
+              работы
+              <span class="figma-corner figma-corner--tl" aria-hidden="true"></span>
+              <span class="figma-corner figma-corner--tr" aria-hidden="true"></span>
+              <span class="figma-corner figma-corner--bl" aria-hidden="true"></span>
+              <span class="figma-corner figma-corner--br" aria-hidden="true"></span>
+            </span>
+          </h2>
+
+          <div class="works-index-meta">
+            <div>КАТАЛОГ ПРОЕКТОВ</div>
+            <div>ТОМ 01 / 2026</div>
+          </div>
+        </div>
+
+        <!-- Фильтр категорий -->
+        <div id="works-filters" class="works-filters" role="tablist" aria-label="Фильтр проектов"></div>
+
+        <!-- Контейнер избранных проектов из projects.js -->
+        <div id="works-featured" class="works-list"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         СЕКЦИЯ 6: ПРИЗМАТИЧЕСКАЯ ПОЛОСА + КОНТАКТЫ И ИНДЕКС (#contacts)
+         ========================================================= -->
+    <section id="contacts" class="s-contacts" data-rail="Контакты">
+      <!-- Призматический радужный баннер-разделитель -->
+      <div class="prism-banner">
+        <div class="prism-banner__meta">
+          <div class="prism-marquee__track">
+            <div class="prism-marquee__group">
+              <span>ДОСТУПЕН ДЛЯ ПРОЕКТОВ</span>
+              <span>//</span>
+              <span>AFANOV</span>
+              <span>//</span>
+              <span>WEB &amp; MOTION</span>
+              <span>//</span>
+              <span>60 FPS · ЧИСТЫЙ КОД</span>
+              <span>//</span>
+              <span>2026</span>
+              <span>//</span>
+            </div>
+            <div class="prism-marquee__group" aria-hidden="true">
+              <span>ДОСТУПЕН ДЛЯ ПРОЕКТОВ</span>
+              <span>//</span>
+              <span>AFANOV</span>
+              <span>//</span>
+              <span>WEB &amp; MOTION</span>
+              <span>//</span>
+              <span>60 FPS · ЧИСТЫЙ КОД</span>
+              <span>//</span>
+              <span>2026</span>
+              <span>//</span>
+            </div>
+          </div>
+        </div>
+        <div class="prism-banner__body">
+          <div class="container prism-banner__content">
+            <div class="prism-banner__text">
+              <span class="prism-banner__serif">Эстетика и код</span>
+              <span class="prism-banner__slash">/</span>
+              <span class="prism-banner__sans">Веб-портфолио</span>
+            </div>
+            <svg class="prism-banner__arc" viewBox="0 0 280 140" fill="none" aria-hidden="true">
+              <path d="M10 140C10 62.6801 68.203 0 140 0C211.797 0 270 62.6801 270 140H225C225 87.5329 186.944 45 140 45C93.0558 45 55 87.5329 55 140H10Z" fill="#070707" fill-opacity="0.18"/>
+              <path d="M76 140C76 99.6832 104.654 67 140 67C175.346 67 204 99.6832 204 140H170C170 118.461 156.569 101 140 101C123.431 101 110 118.461 110 140H76Z" fill="#070707" fill-opacity="0.18"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="container contacts-main">
+        <div class="contacts-top-row">
+          <span class="mono-tag">СВЯЗАТЬСЯ СО МНОЙ</span>
+          <div class="contacts-telemetry">
+            <div>КОНТАКТЫ / AFN-004</div>
+            <div>КАНАЛЫ: TELEGRAM · MAX</div>
+            <div>ФОРМАТ: ПОД КЛЮЧ</div>
+            <div>СТАТУС: ОТКРЫТ К ПРОЕКТАМ</div>
+          </div>
+        </div>
+
+        <h2 class="contacts-display">
+          <span>Выведем ваш проект</span>
+          <span class="contacts-display__line">
+            <span>на новый</span>
+            <span class="figma-box figma-box--invert">
+              <mark class="invert-mark">уровень</mark>
+              <span class="figma-corner figma-corner--tl" aria-hidden="true"></span>
+              <span class="figma-corner figma-corner--tr" aria-hidden="true"></span>
+              <span class="figma-corner figma-corner--bl" aria-hidden="true"></span>
+              <span class="figma-corner figma-corner--br" aria-hidden="true"></span>
+            </span>
+          </span>
+        </h2>
+
+        <div class="contacts-body-grid">
+          <div class="contacts-intro-col">
+            <p class="contacts-intro">
+              Нужен современный лендинг, сайт компании или запоминающееся промо с живыми анимациями? Напишите в удобный мессенджер — обсудим задачу, сроки и соберём решение, которое выделит вас на рынке.
+            </p>
+            <div class="contacts-cta-stack">
+              <a class="afx-btn" href="https://t.me/afanovv" target="_blank" rel="noopener noreferrer">
+                <canvas class="afx-btn__canvas" aria-hidden="true"></canvas>
+                <span class="afx-btn__label">НАПИСАТЬ В TELEGRAM</span>
+                <span class="afx-btn__arrow" aria-hidden="true">&gt;</span>
+              </a>
+              <a class="afx-btn afx-btn--secondary" href="https://max.ru/u/f9LHodD0cOKzxXX7OrhfuXPrLDC4cqTeBDbc3tyVbApm9KkARgy5VbmR5uc" target="_blank" rel="noopener noreferrer">
+                <canvas class="afx-btn__canvas" aria-hidden="true"></canvas>
+                <span class="afx-btn__label">НАПИСАТЬ В MAX</span>
+                <span class="afx-btn__arrow" aria-hidden="true">&gt;</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="contacts-list-col">
+            <div class="index-list">
+              <a class="index-row" href="https://t.me/afanovv" target="_blank" rel="noopener noreferrer">
+                <div class="index-row__content">
+                  <div class="index-row__title"><span>Telegram — @afanovv</span></div>
+                  <div class="index-row__meta">ПРЯМАЯ СВЯЗЬ · БЫСТРЫЙ ОТВЕТ</div>
+                </div>
+                <svg class="index-row__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"/>
+                  <polyline points="8 7 17 7 17 16"/>
+                </svg>
+              </a>
+
+              <a class="index-row" href="https://max.ru/u/f9LHodD0cOKzxXX7OrhfuXPrLDC4cqTeBDbc3tyVbApm9KkARgy5VbmR5uc" target="_blank" rel="noopener noreferrer">
+                <div class="index-row__content">
+                  <div class="index-row__title"><span>MAX — Личный профиль</span></div>
+                  <div class="index-row__meta">МЕССЕНДЖЕР · ОБСУЖДЕНИЕ ЗАДАЧ</div>
+                </div>
+                <svg class="index-row__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"/>
+                  <polyline points="8 7 17 7 17 16"/>
+                </svg>
+              </a>
+            </div>
+
+            <!-- Архив/дополнительные слоты из projects.js -->
+            <div class="archive-subhead">ИНДЕКС ПРОЕКТОВ</div>
+            <div id="works-archive-rows" class="index-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       СЕКЦИЯ 7: ФУТЕР С БУМАЖНОЙ ТЕКСТУРОЙ И РАЗМЫТОЙ АРКОЙ
+       ========================================================= -->
+  <footer id="footer" class="s-footer">
+    <!-- Декоративная дуга и вертикальный текст под матовым стеклом -->
+    <div class="footer-bg-art" aria-hidden="true">
+      <svg class="footer-arc-blur" viewBox="0 0 500 500" fill="none">
+        <path d="M-40 500C-40 240 130 30 340 30C420 30 490 60 540 110L470 190C435 155 390 135 340 135C195 135 75 295 75 500H-40Z" fill="#070707"/>
+        <path d="M120 500C120 345 215 220 335 220C400 220 455 255 495 310L425 380C400 345 370 325 335 325C265 325 210 400 210 500H120Z" fill="#070707"/>
+      </svg>
+      <svg class="footer-arc-outline" viewBox="0 0 500 500" fill="none">
+        <path d="M-20 480C20 220 185 45 390 45" stroke="#070707" stroke-opacity="0.16" stroke-width="1"/>
+      </svg>
+      <div class="footer-vertical-word">AFANOV</div>
+    </div>
+
+    <!-- Линейка с делениями сверху футера -->
+    <div class="footer-ruler" aria-hidden="true">
+      <span class="footer-ruler__badge">INDEX / 001—026</span>
+    </div>
+
+    <!-- Матовая бумажная вуаль -->
+    <div class="footer-paper" aria-hidden="true"></div>
+
+    <div class="container footer-inner">
+      <div class="footer-spec">
+        <div>СТЕК: HTML · CSS · JS · CANVAS</div>
+        <div>ПОРТФОЛИО: ВЕБ-РАЗРАБОТКА</div>
+        <div>СВЯЗЬ: TELEGRAM · MAX</div>
+        <div>СТАТУС: ОТКРЫТ К ЗАКАЗАМ</div>
+      </div>
+
+      <h2 class="footer-statement">Портфолио веб-разработки и дизайна</h2>
+
+      <div class="footer-bottom">
+        <div class="footer-copy">© 2026 AFANOV</div>
+
+        <nav class="footer-nav" aria-label="Навигация в подвале">
+          <a class="footer-link-hl" href="#approach"><span>Подход</span></a>
+          <a class="footer-link-hl" href="#services"><span>Что создаю</span></a>
+          <a class="footer-link-hl" href="#works"><span>Работы</span></a>
+        </nav>
+
+        <div class="footer-contacts">
+          <a class="footer-link-hl" href="https://t.me/afanovv" target="_blank" rel="noopener noreferrer"><span>Telegram</span></a>
+          <a class="footer-link-hl" href="https://max.ru/u/f9LHodD0cOKzxXX7OrhfuXPrLDC4cqTeBDbc3tyVbApm9KkARgy5VbmR5uc" target="_blank" rel="noopener noreferrer"><span>MAX</span></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Модальное окно для слотов портфолио -->
+  <div id="case-modal" class="case-modal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="case-modal__backdrop" data-modal-close></div>
+    <div class="case-modal__panel">
+      <div class="case-modal__top">
+        <span id="modal-badge" class="mono-tag">СЛОТ ПОРТФОЛИО</span>
+        <button class="case-modal__close" type="button" data-modal-close aria-label="Закрыть окно">✕</button>
+      </div>
+      <h3 id="modal-title" class="case-modal__title"></h3>
+      <p id="modal-desc" class="case-modal__desc"></p>
+      <div id="modal-tags" class="case-modal__tags"></div>
+      <div class="case-modal__note">
+        Этот блок подготовлен для размещения вашей готовой работы в <code>portfolio/projects.js</code>. Хотите заказать похожий проект или посмотреть свежие наработки — напишите напрямую:
+      </div>
+      <div class="case-modal__actions">
+        <a class="afx-btn" href="https://t.me/afanovv" target="_blank" rel="noopener noreferrer">
+          <canvas class="afx-btn__canvas" aria-hidden="true"></canvas>
+          <span class="afx-btn__label">TELEGRAM @AFANOVV</span>
+          <span class="afx-btn__arrow" aria-hidden="true">&gt;</span>
+        </a>
+        <a class="afx-btn afx-btn--secondary" href="https://max.ru/u/f9LHodD0cOKzxXX7OrhfuXPrLDC4cqTeBDbc3tyVbApm9KkARgy5VbmR5uc" target="_blank" rel="noopener noreferrer">
+          <canvas class="afx-btn__canvas" aria-hidden="true"></canvas>
+          <span class="afx-btn__label">НАПИСАТЬ В MAX</span>
+          <span class="afx-btn__arrow" aria-hidden="true">&gt;</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="./projects.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

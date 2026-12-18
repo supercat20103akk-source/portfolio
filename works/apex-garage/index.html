@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>APEX GARAGE — Студия премиального детейлинга, PPF и шумоизоляции в Санкт-Петербурге</title>
+  <meta name="description" content="APEX GARAGE на Крестовском острове: оклейка полиуретановой плёнкой PPF 190 мкм, многослойная керамика 9H, восстановительная полировка и премиальная шумоизоляция.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="APEX GARAGE — На главную">
+        <svg class="brand-mark" width="38" height="38" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="38" height="38" rx="4" stroke="#0F241D" stroke-width="1.25"/>
+          <path d="M20 7L9.5 31H13.4L15.7 25.4H24.3L26.6 31H30.5L20 7ZM17.1 22L20 14.8L22.9 22H17.1Z" fill="#0F241D"/>
+          <path d="M11 33.5H29" stroke="#B8935A" stroke-width="1.4"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">APEX GARAGE</span>
+          <span class="brand-sub">ATELIER · SAINT PETERSBURG</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="#before-after">Полировка</a>
+        <a href="#configurator">Конфигуратор PPF</a>
+        <a href="#hydrophobic">Гидрофоб 9H</a>
+        <a href="#certificates">Сертификаты</a>
+        <a href="#studio">Студия</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:+78124097218" class="header-phone tabular">+7 (812) 409-72-18</a>
+        <button type="button" class="btn btn-primary btn-sm" data-open-booking>Записаться</button>
+        <button type="button" class="burger-btn" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileDrawer">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer-inner">
+      <div class="mobile-drawer-head">
+        <span class="mono-label">APEX GARAGE · КРЕСТОВСКИЙ</span>
+        <button type="button" class="drawer-close" id="drawerClose" aria-label="Закрыть меню">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M6 6L18 18M18 6L6 18"/>
+          </svg>
+        </button>
+      </div>
+      <nav class="mobile-nav" aria-label="Мобильная навигация">
+        <a href="#before-after">До / После и полировка</a>
+        <a href="#configurator">2D-конфигуратор оклейки</a>
+        <a href="#hydrophobic">Лаборатория гидрофобности</a>
+        <a href="#certificates">Подарочные сертификаты</a>
+        <a href="#studio">Галерея и отзывы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <div class="mobile-drawer-footer">
+        <a href="tel:+78124097218" class="mobile-phone tabular">+7 (812) 409-72-18</a>
+        <p class="mobile-address">Южная дорога, 14 · Ежедневно 10:00 – 21:00</p>
+        <button type="button" class="btn btn-primary btn-block" data-open-booking>Записаться без предоплаты</button>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero section-alabaster">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            <span>КРЕСТОВСКИЙ ОСТРОВ · ЮЖНАЯ ДОРОГА, 14</span>
+          </div>
+          <h1 class="hero-title">
+            Архитектурная защита <em>и&nbsp;зеркальный</em> лоск автомобиля
+          </h1>
+          <p class="hero-lead">
+            Ателье закрытого цикла для редких и повседневных автомобилей в Санкт-Петербурге.
+            Невидимая оклейка полиуретаном с заворотом краёв, кварцевая керамика и акустический комфорт салона.
+          </p>
+
+          <div class="hero-specs" role="list" aria-label="Технические стандарты">
+            <div class="spec-item" role="listitem">
+              <span class="spec-value tabular">190 мкм PPF</span>
+              <span class="spec-label">Алифатический полиуретан</span>
+            </div>
+            <div class="spec-item" role="listitem">
+              <span class="spec-value tabular">9H Керамика</span>
+              <span class="spec-label">Кварцевый барьер влаги</span>
+            </div>
+            <div class="spec-item" role="listitem">
+              <span class="spec-value tabular">Гарантия 7 лет</span>
+              <span class="spec-label">Договор и контроль кромок</span>
+            </div>
+          </div>
+
+          <div class="hero-cta">
+            <a href="#configurator" class="btn btn-primary">Собрать защиту в конфигураторе</a>
+            <button type="button" class="btn btn-outline" data-open-booking>Запись в бокс</button>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal reveal-delay">
+          <figure class="editorial-frame">
+            <img src="./assets/hero-car.jpg" alt="Классический спорткар в британском зелёном оттенке в светлом боксе APEX GARAGE" width="1440" height="810">
+            <figcaption class="frame-caption">
+              <span class="mono-label">ARCHIVE № 014 · PORSCHE 964 CARRERA</span>
+              <span class="mono-label tabular">PPF 190 МКМ + CERAMIC 9H</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- BEFORE / AFTER -->
+    <section class="section-limestone section-pad" id="before-after">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="mono-label">01 / ОПТИЧЕСКИЙ КОНТРОЛЬ</span>
+            <h2 class="section-title">Шторка «До / После» и индекс блеска</h2>
+          </div>
+          <p class="section-note">
+            Перетяните разделитель или используйте клавиши стрелок. Сравните исходное ЛКП с микроцарапинами-паутинкой и результат после обработки в чистом боксе.
+          </p>
+        </div>
+
+        <div class="ba-controls" role="tablist" aria-label="Сценарии покрытия">
+          <button type="button" class="ba-tab is-active" role="tab" aria-selected="true" data-scenario="polish">
+            Восстановительная полировка
+          </button>
+          <button type="button" class="ba-tab" role="tab" aria-selected="false" data-scenario="matte">
+            Матовая PPF-плёнка
+          </button>
+          <button type="button" class="ba-tab" role="tab" aria-selected="false" data-scenario="ceramic">
+            Керамика 9H
+          </button>
+        </div>
+
+        <div class="ba-layout">
+          <div class="ba-stage" id="baStage" data-scenario="polish">
+            <!-- AFTER LAYER (base) -->
+            <div class="ba-layer ba-after">
+              <img src="./assets/hero-car.jpg" alt="Автомобиль после обработки в APEX GARAGE" class="ba-img ba-img-after">
+              <div class="ba-after-sheen" aria-hidden="true"></div>
+              <span class="ba-badge ba-badge-after" id="baAfterBadge">ПОСЛЕ · ГЛУБОКИЙ ГЛЯНЕЦ</span>
+            </div>
+
+            <!-- BEFORE LAYER (clipped) -->
+            <div class="ba-layer ba-before" id="baBeforeLayer">
+              <img src="./assets/hero-car.jpg" alt="Состояние лака до полировки и защиты" class="ba-img ba-img-before">
+              <div class="ba-matte-veil" aria-hidden="true"></div>
+              <svg class="ba-swirls" viewBox="0 0 1200 675" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <g fill="none" stroke="rgba(255,255,255,0.42)" stroke-linecap="round">
+                  <path d="M290 365c18-14 44-12 60 3M310 382c12-10 28-8 38 4M410 330c22-16 54-12 72 6M430 348c14-12 36-10 48 5M520 355c24-18 58-15 76 7M548 372c18-12 40-10 54 4" stroke-width="1.1"/>
+                  <path d="M620 320c20-16 48-12 64 5M650 338c16-12 38-8 50 6M730 360c22-15 50-12 66 5M760 378c16-10 34-8 44 4M850 390c18-12 42-10 56 4" stroke-width="1.05"/>
+                  <path d="M350 420c24-14 52-10 68 6M470 405c22-16 54-10 72 8M590 418c26-14 56-10 72 7M705 426c20-12 48-8 62 5" stroke-width="1.2"/>
+                  <circle cx="438" cy="360" r="24" stroke-dasharray="16 14 10 18" stroke-width="0.95"/>
+                  <circle cx="566" cy="378" r="29" stroke-dasharray="18 16 12 20" stroke-width="0.9"/>
+                  <circle cx="688" cy="348" r="26" stroke-dasharray="14 16 10 18" stroke-width="0.95"/>
+                  <circle cx="792" cy="382" r="22" stroke-dasharray="14 14 8 16" stroke-width="0.9"/>
+                  <path d="M380 392l44-16M495 366l52-18M612 396l48-14M744 342l44-12M330 448l56-14M660 444l52-12" stroke-width="0.85" stroke-opacity="0.7"/>
+                </g>
+              </svg>
+              <span class="ba-badge ba-badge-before">ДО · МИКРОЦАРАПИНЫ</span>
+            </div>
+
+            <!-- HANDLE -->
+            <div class="ba-divider" id="baDivider" role="slider" tabindex="0" aria-label="Сравнение До и После" aria-valuemin="0" aria-valuemax="100" aria-valuenow="52">
+              <div class="ba-line"></div>
+              <div class="ba-knob" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M9 7L4 12L9 17M15 7L20 12L15 17"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <aside class="ba-telemetry" aria-live="polite">
+            <div class="telemetry-card">
+              <span class="mono-label">GLOSS METER · 60°</span>
+              <div class="telemetry-metric">
+                <span class="telemetry-number tabular" id="glossAfterValue">96.4</span>
+                <span class="telemetry-unit">GU</span>
+              </div>
+              <p class="telemetry-desc" id="glossDescription">
+                Многоступенчатая коррекция убирает до 95% паутинки и голограмм, возвращая заводскую глубину цвета.
+              </p>
+              <div class="telemetry-compare">
+                <div>
+                  <span class="compare-label">До обработки</span>
+                  <span class="compare-val tabular" id="glossBeforeValue">68.2 GU</span>
+                </div>
+                <div>
+                  <span class="compare-label">Прирост</span>
+                  <span class="compare-val compare-accent tabular" id="glossDeltaValue">+28.2 GU</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="telemetry-spec-list">
+              <div class="t-spec">
+                <span>Толщиномер</span>
+                <strong class="tabular">112–134 мкм</strong>
+              </div>
+              <div class="t-spec">
+                <span>Свет контроля</span>
+                <strong>Scangrip 4500K</strong>
+              </div>
+              <div class="t-spec">
+                <span>Режим эффекта</span>
+                <strong id="scenarioModeLabel">Зеркальный глянец</strong>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2D SVG CONFIGURATOR -->
+    <section class="section-alabaster section-pad" id="configurator">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="mono-label">02 / ИНДИВИДУАЛЬНЫЙ РАСЧЁТ</span>
+            <h2 class="section-title">2D-конфигуратор оклейки кузова</h2>
+          </div>
+          <p class="section-note">
+            Выберите класс автомобиля, готовый пакет или нажмите на отдельные элементы кузова на схеме. Стоимость и срок работы обновляются мгновенно.
+          </p>
+        </div>
+
+        <div class="cfg-toolbar">
+          <div class="cfg-group">
+            <span class="cfg-group-label">Класс автомобиля</span>
+            <div class="segmented" role="group" aria-label="Класс автомобиля" id="carClassGroup">
+              <button type="button" class="seg-btn is-active" data-class="sedan">Седан</button>
+              <button type="button" class="seg-btn" data-class="crossover">Кроссовер</button>
+              <button type="button" class="seg-btn" data-class="suv">Внедорожник</button>
+              <button type="button" class="seg-btn" data-class="sport">Спорткар</button>
+            </div>
+          </div>
+
+          <div class="cfg-group">
+            <span class="cfg-group-label">Готовые пресеты</span>
+            <div class="preset-pills" role="group" aria-label="Готовые комплекты защиты" id="presetGroup">
+              <button type="button" class="pill-btn is-active" data-preset="risk">Зона риска</button>
+              <button type="button" class="pill-btn" data-preset="optimum">Оптимум</button>
+              <button type="button" class="pill-btn" data-preset="full">Кузов целиком</button>
+              <button type="button" class="pill-btn" data-preset="ceramic">Керамика + Антидождь</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="cfg-grid">
+          <!-- Interactive 2D Top-Down Car Blueprint -->
+          <div class="cfg-blueprint-card">
+            <div class="blueprint-top">
+              <span class="mono-label" id="blueprintClassLabel">СХЕМА КУЗОВА · СЕДАН (TOP VIEW)</span>
+              <span class="mono-label">НАЖМИТЕ НА ЭЛЕМЕНТ</span>
+            </div>
+
+            <div class="svg-stage">
+              <svg id="carSvg" class="car-svg" viewBox="0 0 760 340" role="img" aria-label="Интерактивная схема зон защиты автомобиля">
+                <defs>
+                  <pattern id="blueprintGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+                    <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(15,36,29,0.06)" stroke-width="1"/>
+                  </pattern>
+                </defs>
+                <rect width="760" height="340" fill="url(#blueprintGrid)" rx="8"/>
+
+                <!-- Chassis Axis & Dimensions -->
+                <line x1="46" y1="170" x2="714" y2="170" stroke="rgba(15,36,29,0.14)" stroke-dasharray="5 5" stroke-width="1"/>
+                <text x="58" y="38" class="svg-dim">FRONT</text>
+                <text x="666" y="38" class="svg-dim">REAR</text>
+
+                <!-- Wheels (non-clickable background reference) -->
+                <g class="car-wheels" aria-hidden="true">
+                  <rect x="132" y="42" width="84" height="18" rx="6" fill="#232825"/>
+                  <rect x="132" y="280" width="84" height="18" rx="6" fill="#232825"/>
+                  <rect x="530" y="42" width="84" height="18" rx="6" fill="#232825"/>
+                  <rect x="530" y="280" width="84" height="18" rx="6" fill="#232825"/>
+                </g>
+
+                <!-- Base Underbody Silhouette -->
+                <path d="M110 72 C175 56, 595 56, 650 74 C676 82, 688 122, 688 170 C688 218, 676 258, 650 266 C595 284, 175 284, 110 268 C82 258, 70 218, 70 170 C70 122, 82 82, 110 72 Z" fill="#E6E1D6" stroke="#0F241D" stroke-width="1.3"/>
+
+                <!-- Windshield & Rear Glass (visual detail) -->
+                <path d="M254 90 C282 86, 306 86, 326 94 L326 246 C306 254, 282 254, 254 250 C244 218, 244 122, 254 90 Z" fill="#CBD4CE" stroke="#0F241D" stroke-width="1"/>
+                <path d="M494 94 C520 94, 548 100, 566 112 C574 142, 574 198, 566 228 C548 240, 520 246, 494 246 Z" fill="#CBD4CE" stroke="#0F241D" stroke-width="1"/>
+
+                <!-- ZONE: FRONT BUMPER -->
+                <path class="car-zone" data-zone="front-bumper" tabindex="0" role="button" aria-pressed="false" aria-label="Передний бампер"
+                  d="M70 170 C70 120, 82 84, 108 72 L126 78 C114 114, 114 226, 126 262 L108 268 C82 256, 70 220, 70 170 Z"/>
+
+                <!-- ZONE: HEADLIGHTS (paired L+R) -->
+                <g class="car-zone" data-zone="headlights" tabindex="0" role="button" aria-pressed="false" aria-label="Фары">
+                  <path d="M98 86 C112 80, 134 80, 148 92 L134 108 C116 108, 102 102, 98 86 Z"/>
+                  <path d="M98 254 C112 260, 134 260, 148 248 L134 232 C116 232, 102 238, 98 254 Z"/>
+                </g>
+
+                <!-- ZONE: HOOD -->
+                <path class="car-zone" data-zone="hood" tabindex="0" role="button" aria-pressed="false" aria-label="Капот"
+                  d="M126 102 C164 96, 212 94, 248 96 L242 244 C212 246, 164 244, 126 238 C118 210, 118 130, 126 102 Z"/>
+
+                <!-- ZONE: FENDERS (Front & Rear wings L+R) -->
+                <g class="car-zone" data-zone="fenders" tabindex="0" role="button" aria-pressed="false" aria-label="Крылья">
+                  <path d="M128 70 C172 60, 224 58, 258 64 L252 92 C214 90, 168 92, 130 98 Z"/>
+                  <path d="M128 270 C172 280, 224 282, 258 276 L252 248 C214 250, 168 248, 130 242 Z"/>
+                  <path d="M498 64 C554 62, 608 66, 642 78 L632 102 C594 94, 544 90, 496 90 Z"/>
+                  <path d="M498 276 C554 278, 608 274, 642 262 L632 238 C594 246, 544 250, 496 250 Z"/>
+                </g>
+
+                <!-- ZONE: MIRRORS (L+R) -->
+                <g class="car-zone" data-zone="mirrors" tabindex="0" role="button" aria-pressed="false" aria-label="Зеркала">
+                  <path d="M262 60 C268 44, 290 42, 298 54 L290 68 L266 68 Z"/>
+                  <path d="M262 280 C268 296, 290 298, 298 286 L290 272 L266 272 Z"/>
+                </g>
+
+                <!-- ZONE: PILLARS (A/B/C pillars L+R) -->
+                <g class="car-zone" data-zone="pillars" tabindex="0" role="button" aria-pressed="false" aria-label="Стойки">
+                  <path d="M254 88 L328 92 L328 78 L260 76 Z"/>
+                  <path d="M254 252 L328 248 L328 262 L260 264 Z"/>
+                  <path d="M494 92 L564 106 L572 94 L498 78 Z"/>
+                  <path d="M494 248 L564 234 L572 246 L498 262 Z"/>
+                </g>
+
+                <!-- ZONE: ROOF -->
+                <path class="car-zone" data-zone="roof" tabindex="0" role="button" aria-pressed="false" aria-label="Крыша"
+                  d="M332 94 L490 94 L490 246 L332 246 Z"/>
+
+                <!-- ZONE: DOORS (L+R) -->
+                <g class="car-zone" data-zone="doors" tabindex="0" role="button" aria-pressed="false" aria-label="Двери">
+                  <path d="M264 64 L492 64 L490 78 L262 76 Z"/>
+                  <path d="M264 276 L492 276 L490 262 L262 264 Z"/>
+                  <line x1="382" y1="64" x2="382" y2="78" stroke="rgba(15,36,29,0.35)" stroke-width="1"/>
+                  <line x1="382" y1="262" x2="382" y2="276" stroke="rgba(15,36,29,0.35)" stroke-width="1"/>
+                </g>
+
+                <!-- ZONE: REAR BUMPER -->
+                <path class="car-zone" data-zone="rear-bumper" tabindex="0" role="button" aria-pressed="false" aria-label="Задний бампер"
+                  d="M644 78 C674 88, 688 124, 688 170 C688 216, 674 252, 644 262 L630 238 C638 206, 638 134, 630 102 Z"/>
+
+                <!-- Subtle Labels -->
+                <text x="184" y="174" class="svg-label" text-anchor="middle">КАПОТ</text>
+                <text x="411" y="174" class="svg-label" text-anchor="middle">КРЫША</text>
+                <text x="662" y="174" class="svg-label svg-label-vert" text-anchor="middle">БАМПЕР</text>
+              </svg>
+            </div>
+
+            <div class="zone-chips" id="zoneChips" aria-label="Быстрый выбор отдельных зон"></div>
+          </div>
+
+          <!-- Summary & Checkout Panel -->
+          <aside class="cfg-summary">
+            <div class="summary-head">
+              <span class="mono-label">СПЕЦИФИКАЦИЯ РАБОТ</span>
+              <span class="summary-badge" id="packageBadge">Зона риска · PPF 190 мкм</span>
+            </div>
+
+            <div class="summary-items" id="summaryItems"></div>
+
+            <label class="ceramic-addon">
+              <input type="checkbox" id="ceramicToggle">
+              <span class="addon-box" aria-hidden="true"></span>
+              <span class="addon-text">
+                <strong>Добавить керамику 9H + Антидождь</strong>
+                <small>Гидрофобный топ-слой поверх плёнки и стёкол</small>
+              </span>
+              <span class="addon-price tabular" id="ceramicAddonPrice">+24 000 ₽</span>
+            </label>
+
+            <div class="summary-totals">
+              <div class="total-row">
+                <span>Срок выполнения</span>
+                <strong class="tabular" id="totalDuration">1–2 дня</strong>
+              </div>
+              <div class="total-row total-main">
+                <span>Итого к расчёту</span>
+                <strong class="tabular" id="totalPrice">68 000 ₽</strong>
+              </div>
+            </div>
+
+            <div class="summary-actions">
+              <button type="button" class="btn btn-primary btn-block" id="bookWithoutPayBtn">
+                Записаться без предоплаты
+              </button>
+              <button type="button" class="btn btn-brass btn-block" data-payment-action="Бронирование бокса с депозитом 5 000 ₽">
+                Забронировать с депозитом 5 000 ₽
+              </button>
+            </div>
+            <p class="summary-footnote">
+              Окончательный замер ЛКП и осмотр оптики проводятся при приёмке автомобиля в боксе.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- HYDROPHOBIC CANVAS LAB + 4 SERVICE CARDS -->
+    <section class="section-emerald section-pad" id="hydrophobic">
+      <div class="container">
+        <div class="section-head section-head-light">
+          <div>
+            <span class="mono-label mono-brass">03 / ЛАБОРАТОРИЯ ГИДРОФОБНОСТИ</span>
+            <h2 class="section-title text-light">Эффект лотоса на 2D-поверхности</h2>
+          </div>
+          <p class="section-note text-light-muted">
+            Проведите курсором или пальцем по поверхности под углом смачивания 112°: капли собираются в сферы и скатываются без следа, унося дорожную плёнку.
+          </p>
+        </div>
+
+        <div class="hydro-stage">
+          <canvas id="hydroCanvas" aria-label="Интерактивная симуляция гидрофобного покрытия"></canvas>
+          <div class="hydro-overlay-ui">
+            <div class="hydro-pill">
+              <span class="hydro-dot"></span>
+              <span>КОНТАКТНЫЙ УГОЛ 112° · ПОВЕДИТЕ КУРСОРОМ</span>
+            </div>
+            <button type="button" class="hydro-splash-btn" id="hydroSplashBtn">Тест ливнем</button>
+          </div>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <span class="mono-label mono-brass">01 · PPF</span>
+            <h3>Полиуретановая защита кузова</h3>
+            <p>Самовосстанавливающийся топкоут толщиной 190 мкм, полная подгибка краёв без стыков и вырезов по кузову.</p>
+            <div class="service-meta">
+              <span class="tabular">от 68 000 ₽</span>
+              <span>7 лет гарантии</span>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <span class="mono-label mono-brass">02 · CORRECTION</span>
+            <h3>Восстановительная полировка</h3>
+            <p>Бережная трёхэтапная коррекция пастами без силикона. Убираем голограммы, риску и окисление лака.</p>
+            <div class="service-meta">
+              <span class="tabular">от 26 000 ₽</span>
+              <span>1–2 дня</span>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <span class="mono-label mono-brass">03 · CERAMIC 9H</span>
+            <h3>Кварцевая керамика и антидождь</h3>
+            <p>Двухкомпонентные составы SiO₂ для глубины цвета, защиты от реагентов Петербурга и лёгкой мойки.</p>
+            <div class="service-meta">
+              <span class="tabular">от 32 000 ₽</span>
+              <span>до 3 лет стойкости</span>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <span class="mono-label mono-brass">04 · ACOUSTIC</span>
+            <h3>Премиальная шумоизоляция</h3>
+            <p>Многослойная вибро- и звукоизоляция арок, дверей и пола с сохранением заводской массы и зазоров.</p>
+            <div class="service-meta">
+              <span class="tabular">от 54 000 ₽</span>
+              <span>−6.5 дБ в салоне</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- GIFT CERTIFICATES -->
+    <section class="section-limestone section-pad" id="certificates">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="mono-label">04 / ПРИВИЛЕГИЯ В ПОДАРОК</span>
+            <h2 class="section-title">Подарочные сертификаты APEX GARAGE</h2>
+          </div>
+          <p class="section-note">
+            Именной сертификат в тиснёном футляре или электронном формате. Действует 12 месяцев на любые услуги детейлинга, оклейки и шумоизоляции.
+          </p>
+        </div>
+
+        <div class="cert-grid">
+          <article class="cert-card">
+            <div class="cert-card-top">
+              <span class="mono-label">EDITION 01 · CARE</span>
+              <span class="cert-emblem">APEX</span>
+            </div>
+            <div class="cert-value tabular">15 000 ₽</div>
+            <h3 class="cert-name">Кварцевый уход и антидождь</h3>
+            <p class="cert-desc">Подходит для деликатной двухфазной мойки, гидрофобной обработки стёкол и защиты кожи салона.</p>
+            <button type="button" class="btn btn-outline btn-block" data-payment-action="Подарочный сертификат 15 000 ₽">
+              Купить сертификат
+            </button>
+          </article>
+
+          <article class="cert-card cert-card-featured">
+            <div class="cert-card-top">
+              <span class="mono-label mono-brass">EDITION 02 · SIGNATURE</span>
+              <span class="cert-emblem">APEX</span>
+            </div>
+            <div class="cert-value tabular">35 000 ₽</div>
+            <h3 class="cert-name">Коррекция блеска или оптика PPF</h3>
+            <p class="cert-desc">Покрывает восстановительную полировку кузова либо защиту фар, стоек и кромок дверей полиуретаном.</p>
+            <button type="button" class="btn btn-brass btn-block" data-payment-action="Подарочный сертификат 35 000 ₽">
+              Купить сертификат
+            </button>
+          </article>
+
+          <article class="cert-card">
+            <div class="cert-card-top">
+              <span class="mono-label">EDITION 03 · BESPOKE</span>
+              <span class="cert-emblem">APEX</span>
+            </div>
+            <div class="cert-value tabular">75 000 ₽</div>
+            <h3 class="cert-name">Комплексная защита зоны риска</h3>
+            <p class="cert-desc">Полноценный депозит на оклейку передней части автомобиля плёнкой 190 мкм или шумоизоляцию.</p>
+            <button type="button" class="btn btn-outline btn-block" data-payment-action="Подарочный сертификат 75 000 ₽">
+              Купить сертификат
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY & REVIEWS -->
+    <section class="section-alabaster section-pad" id="studio">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="mono-label">05 / ПРОСТРАНСТВО И РЕПУТАЦИЯ</span>
+            <h2 class="section-title">Боксы на Крестовском и отзывы владельцев</h2>
+          </div>
+          <p class="section-note">
+            Закрытый тёплый бокс с климат-контролем +22 °C, фильтрацией воздуха и освещением 4500K для контроля микродефектов.
+          </p>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="gallery-card gallery-wide">
+            <img src="./assets/studio-bay.jpg" alt="Чистый бокс APEX GARAGE с травертиновыми стенами и освещением для детейлинга" loading="lazy">
+            <figcaption>
+              <strong>Чистая зона оклейки · Бокс 01</strong>
+              <span>Поддерживаем влажность 45% и температуру +22 °C для идеальной адгезии полиуретановой плёнки.</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card">
+            <img src="./assets/ceramic-detail.jpg" alt="Макросъёмка капель воды на кузове после нанесения керамики 9H" loading="lazy">
+            <figcaption>
+              <strong>Контроль гидрофобности</strong>
+              <span>Выдержка каждого слоя керамики под инфракрасной сушкой перед выдачей автомобиля.</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div class="review-meta">
+              <span class="review-author">Александр В.</span>
+              <span class="mono-label tabular">PORSCHE TAYCAN 4S</span>
+            </div>
+            <p class="review-body">
+              «Оклеивали весь кузов матовым полиуретаном с полным разбором ручек и молдингов. За полгода ни одного отслоения на мойках, стыки вообще не читаются глазом.»
+            </p>
+            <span class="review-service">Услуга: Кузов целиком + Антидождь</span>
+          </article>
+
+          <article class="review-card">
+            <div class="review-meta">
+              <span class="review-author">Екатерина М.</span>
+              <span class="mono-label tabular">RANGE ROVER AUTOBIOGRAPHY</span>
+            </div>
+            <p class="review-body">
+              «Делали шумоизоляцию четырёх дверей и арок перед трассой в Карелию. На стыках асфальта стало ощутимо тише, обшивки поставили обратно идеально без единого скрипа.»
+            </p>
+            <span class="review-service">Услуга: Шумоизоляция + Керамика салона</span>
+          </article>
+
+          <article class="review-card">
+            <div class="review-meta">
+              <span class="review-author">Дмитрий Р.</span>
+              <span class="mono-label tabular">BMW M5 COMPETITION</span>
+            </div>
+            <p class="review-body">
+              «Забрал машину после трёхэтапной полировки и керамики 9H — тёмный лак наконец-то заиграл без паутинки под фонарями. При приёмке выдали карту замеров ЛКП.»
+            </p>
+            <span class="review-service">Услуга: Полировка + Керамика 9H</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTS -->
+    <section class="section-limestone section-pad" id="contacts">
+      <div class="container contacts-grid">
+        <div class="contacts-info">
+          <span class="mono-label">06 / ВИЗИТ В СТУДИЮ</span>
+          <h2 class="section-title">Санкт-Петербург,<br>Южная дорога, 14</h2>
+          <p class="contacts-lead">
+            Охраняемая закрытая парковка у Приморского парка Победы. Принимаем автомобили по предварительной записи, чтобы выделить отдельный бокс и мастера на всё время работ.
+          </p>
+
+          <div class="contact-rows">
+            <div class="contact-row">
+              <span>Телефон студии</span>
+              <a href="tel:+78124097218" class="tabular">+7 (812) 409-72-18</a>
+            </div>
+            <div class="contact-row">
+              <span>График работы</span>
+              <strong class="tabular">Ежедневно, 10:00 – 21:00</strong>
+            </div>
+            <div class="contact-row">
+              <span>Координаты</span>
+              <strong class="tabular">59.9721° N, 30.2289° E</strong>
+            </div>
+          </div>
+
+          <div class="contacts-cta">
+            <button type="button" class="btn btn-primary" data-open-booking>Записаться на осмотр</button>
+            <a href="#configurator" class="btn btn-outline">К расчёту стоимости</a>
+          </div>
+        </div>
+
+        <div class="contacts-map-card" aria-label="Схема расположения студии APEX GARAGE">
+          <svg viewBox="0 0 560 380" class="map-svg" role="img" aria-label="Схема проезда на Южную дорогу, 14">
+            <rect width="560" height="380" fill="#E6E1D6"/>
+            <!-- Water / Neva -->
+            <path d="M0 295 C140 278, 320 315, 560 282 L560 380 L0 380 Z" fill="#CFD9D4"/>
+            <path d="M0 0 L150 0 C115 80, 62 128, 0 154 Z" fill="#CFD9D4"/>
+            <!-- Park greenery -->
+            <rect x="160" y="34" width="260" height="145" rx="14" fill="#DCE2D9"/>
+            <text x="290" y="112" class="map-park-label" text-anchor="middle">ПРИМОРСКИЙ ПАРК ПОБЕДЫ</text>
+            <!-- Roads -->
+            <path d="M40 232 L520 232" stroke="#F6F4EF" stroke-width="14" stroke-linecap="round"/>
+            <path d="M40 232 L520 232" stroke="#C8C0B0" stroke-width="1"/>
+            <path d="M210 20 L210 285" stroke="#F6F4EF" stroke-width="10"/>
+            <path d="M415 55 L415 268" stroke="#F6F4EF" stroke-width="10"/>
+            <text x="280" y="236" class="map-road-label" text-anchor="middle">ЮЖНАЯ ДОРОГА</text>
+            <!-- Pin -->
+            <g transform="translate(362, 214)">
+              <circle cx="0" cy="0" r="24" fill="rgba(184,147,90,0.22)"/>
+              <circle cx="0" cy="0" r="9" fill="#0F241D" stroke="#F6F4EF" stroke-width="2.5"/>
+              <rect x="-64" y="-44" width="128" height="28" rx="4" fill="#0F241D"/>
+              <text x="0" y="-26" fill="#F6F4EF" font-size="10.5" font-family="JetBrains Mono, monospace" text-anchor="middle">APEX GARAGE · 14</text>
+            </g>
+            <text x="48" y="344" class="map-water-label">МАЛАЯ НЕВКА · КРЕСТОВСКИЙ ОСТРОВ</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>APEX GARAGE</strong>
+        <span>Санкт-Петербург, Южная дорога, 14</span>
+      </div>
+      <div class="footer-links">
+        <a href="#before-after">Полировка</a>
+        <a href="#configurator">Конфигуратор</a>
+        <a href="#hydrophobic">Керамика 9H</a>
+        <a href="#certificates">Сертификаты</a>
+      </div>
+      <div class="footer-copy tabular">
+        © 2026 APEX GARAGE · +7 (812) 409-72-18
+      </div>
+    </div>
+  </footer>
+
+  <!-- PAYMENT SPINNER OVERLAY -->
+  <div class="spinner-backdrop" id="paymentSpinner" hidden aria-live="polite" aria-label="Соединение с платёжным шлюзом">
+    <div class="spinner-box">
+      <div class="spinner-ring" aria-hidden="true"></div>
+      <span class="mono-label">ПОДКЛЮЧЕНИЕ К ПЛАТЁЖНОМУ ШЛЮЗУ…</span>
+    </div>
+  </div>
+
+  <!-- PAYMENT ERROR MODAL -->
+  <div class="modal-backdrop" id="paymentErrorModal" hidden role="dialog" aria-modal="true" aria-labelledby="payErrTitle">
+    <div class="modal-card modal-error">
+      <div class="modal-header">
+        <span class="error-code mono-label">ERR_PAYMENT_GATEWAY_503</span>
+        <button type="button" class="modal-close" data-close-modal="paymentErrorModal" aria-label="Закрыть окно">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M6 6L18 18M18 6L6 18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="error-icon" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M12 8v5M12 16.2v.1"/>
+        </svg>
+      </div>
+      <h3 class="modal-title" id="payErrTitle">Онлайн-оплата временно недоступна</h3>
+      <p class="modal-text">
+        Платёжный шлюз проходит плановые технические работы (код <code>ERR_PAYMENT_GATEWAY_503</code>). Выбранная позиция: <strong id="paymentContextLabel">Оплата услуги</strong>.
+      </p>
+      <p class="modal-subtext">
+        Вы можете повторить попытку позже или закрепить удобное время в боксе без предоплаты — расчёт на месте при выдаче автомобиля.
+      </p>
+      <div class="modal-actions-stack">
+        <button type="button" class="btn btn-primary btn-block" id="errorSwitchToBooking">
+          Записаться без предоплаты
+        </button>
+        <div class="modal-actions-row">
+          <button type="button" class="btn btn-outline" id="errorRetryBtn">Повторить</button>
+          <button type="button" class="btn btn-ghost" data-close-modal="paymentErrorModal">Закрыть</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOOKING MODAL -->
+  <div class="modal-backdrop" id="bookingModal" hidden role="dialog" aria-modal="true" aria-labelledby="bookingTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span class="mono-label">БРОНИРОВАНИЕ БОКСА · БЕЗ ПРЕДОПЛАТЫ</span>
+        <button type="button" class="modal-close" data-close-modal="bookingModal" aria-label="Закрыть форму">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M6 6L18 18M18 6L6 18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div id="bookingFormState">
+        <h3 class="modal-title" id="bookingTitle">Запись в студию APEX GARAGE</h3>
+        <p class="modal-text">Оставьте контакты — мастер-приёмщик подтвердит свободное окно и подготовит бокс на Южной дороге, 14.</p>
+
+        <div class="booking-summary-chip" id="bookingSummaryChip">
+          Седан · Зона риска · 68 000 ₽
+        </div>
+
+        <form id="bookingForm" class="booking-form" novalidate>
+          <div class="field">
+            <label for="clientName">Ваше имя</label>
+            <input type="text" id="clientName" name="name" placeholder="Например, Михаил" required>
+          </div>
+          <div class="field">
+            <label for="clientPhone">Телефон для связи</label>
+            <input type="tel" id="clientPhone" name="phone" placeholder="+7 (921) 000-00-00" required>
+          </div>
+          <div class="field">
+            <label for="clientCar">Марка и модель автомобиля</label>
+            <input type="text" id="clientCar" name="car" placeholder="Porsche 911 / BMW X5">
+          </div>
+          <p class="form-error" id="bookingFormError" hidden>Укажите имя и корректный номер телефона.</p>
+          <button type="submit" class="btn btn-primary btn-block">Подтвердить запись</button>
+        </form>
+      </div>
+
+      <div id="bookingSuccessState" hidden>
+        <div class="success-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M5 13l4 4L19 7"/>
+          </svg>
+        </div>
+        <h3 class="modal-title">Заявка принята</h3>
+        <p class="modal-text" id="bookingSuccessMessage">
+          Мастер-приёмщик APEX GARAGE свяжется с вами в течение 15 минут для подтверждения времени визита.
+        </p>
+        <button type="button" class="btn btn-primary btn-block" data-close-modal="bookingModal">Вернуться на сайт</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

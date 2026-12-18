@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>KINETIX — Монетизация, биллинг и API-аналитика для IT-продуктов</title>
+  <meta name="description" content="Подписки, usage-based биллинг AI-токенов, выдача лицензий и вебхуки — единый API для IT-продуктов.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="ktx-progress" id="ktx-scroll-progress" aria-hidden="true"></div>
+
+  <!-- Sticky Glass Navbar -->
+  <header class="ktx-nav" id="ktx-nav">
+    <div class="ktx-container ktx-nav__inner">
+      <div class="ktx-nav__left">
+        <a href="#top" class="ktx-brand" aria-label="Kinetix — наверх">
+          <svg class="ktx-brand__mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="24" height="24" rx="6" fill="url(#ktxLogoBg)" stroke="rgba(255,255,255,0.22)"/>
+            <path d="M9.5 8.5V19.5M9.5 14L17.5 8.5M12.5 12L18.5 19.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="ktxLogoBg" x1="2" y1="2" x2="26" y2="26" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#1d4ed8"/>
+                <stop offset="1" stop-color="#0ea5e9"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <span class="ktx-brand__name">KINETIX</span>
+        </a>
+      </div>
+
+      <nav class="ktx-nav__links" aria-label="Навигация по разделу">
+        <a href="#features" class="ktx-nav__link">Возможности</a>
+        <a href="#sdk" class="ktx-nav__link">SDK</a>
+        <a href="#pipeline" class="ktx-nav__link">Архитектура</a>
+        <a href="#pricing" class="ktx-nav__link">Тарифы</a>
+      </nav>
+
+      <div class="ktx-nav__actions">
+        <a href="#live-stage" class="ktx-btn ktx-btn--ghost ktx-nav__sandbox">Песочница</a>
+        <button type="button" class="ktx-btn ktx-btn--primary" data-open-modal="start">Начать бесплатно</button>
+        <button type="button" class="ktx-burger" id="ktx-burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="ktx-mobile-drawer">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="ktx-drawer" id="ktx-mobile-drawer" hidden>
+      <div class="ktx-drawer__inner">
+        <a href="#features" class="ktx-drawer__link">Возможности</a>
+        <a href="#sdk" class="ktx-drawer__link">SDK и API</a>
+        <a href="#pipeline" class="ktx-drawer__link">Архитектура</a>
+        <a href="#pricing" class="ktx-drawer__link">Тарифы</a>
+        <a href="#live-stage" class="ktx-drawer__link">Живая песочница</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero + Live Interactive Dashboard -->
+    <section class="ktx-hero">
+      <canvas class="ktx-hero__canvas" id="hero-aurora-canvas" aria-hidden="true"></canvas>
+      <div class="ktx-hero__vignette" aria-hidden="true"></div>
+
+      <div class="ktx-container ktx-hero__content">
+        <div class="ktx-status-pill reveal-in">
+          <span class="ktx-dot ktx-dot--live" aria-hidden="true"></span>
+          <span>Kinetix Engine 2.4 · Учёт AI-токенов и мгновенный биллинг</span>
+        </div>
+
+        <h1 class="ktx-hero__title reveal-in">
+          Монетизация и биллинг для IT&#8209;продуктов за 5 минут
+        </h1>
+
+        <p class="ktx-hero__lead reveal-in">
+          Подписки, usage-based биллинг AI&#8209;токенов, выдача лицензий и надёжные вебхуки — единый API вместо месяцев собственной разработки.
+        </p>
+
+        <div class="ktx-hero__cta reveal-in">
+          <a href="#live-stage" class="ktx-btn ktx-btn--primary ktx-btn--lg ktx-shimmer">
+            Открыть песочницу <span aria-hidden="true">→</span>
+          </a>
+          <a href="#sdk" class="ktx-btn ktx-btn--glass ktx-btn--lg">
+            Смотреть SDK
+          </a>
+        </div>
+
+        <!-- Living Interactive Product Stage -->
+        <div class="ktx-stage-wrap reveal-in" id="live-stage">
+          <div class="ktx-stage-glow" aria-hidden="true"></div>
+          <div class="ktx-stage">
+            <!-- Window Chrome -->
+            <div class="ktx-stage__chrome">
+              <div class="ktx-chrome__dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="ktx-chrome__url">
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 7V5.5a3 3 0 1 1 6 0V7m-7 0h8a1 1 0 0 1 1 1v4.5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.3"/></svg>
+                <span>app.kinetix.dev / live-sandbox</span>
+              </div>
+              <div class="ktx-chrome__controls">
+                <span class="ktx-live-badge" title="Интерактивная телеметрия песочницы">
+                  <span class="ktx-dot ktx-dot--live"></span>
+                  LIVE · <span id="kpi-latency-pill">24 ms</span>
+                </span>
+                <div class="ktx-seg" role="group" aria-label="Период графика">
+                  <button type="button" class="ktx-seg__btn is-active" data-tf="7d">7Д</button>
+                  <button type="button" class="ktx-seg__btn" data-tf="30d">30Д</button>
+                  <button type="button" class="ktx-seg__btn" data-tf="90d">90Д</button>
+                </div>
+                <button type="button" class="ktx-btn ktx-btn--accent-sm" id="btn-inject-event">
+                  + Тест-событие
+                </button>
+              </div>
+            </div>
+
+            <!-- 4 KPI Cards -->
+            <div class="ktx-kpis">
+              <div class="ktx-kpi">
+                <div class="ktx-kpi__label">MRR (песочница)</div>
+                <div class="ktx-kpi__value" id="kpi-mrr">1 284 500 ₽</div>
+                <div class="ktx-kpi__delta is-up" id="kpi-mrr-delta">+18.4% за период</div>
+              </div>
+              <div class="ktx-kpi">
+                <div class="ktx-kpi__label">Запросы / мин</div>
+                <div class="ktx-kpi__value" id="kpi-rpm">14 820</div>
+                <div class="ktx-kpi__delta is-cyan">Учёт токенов активен</div>
+              </div>
+              <div class="ktx-kpi">
+                <div class="ktx-kpi__label">P99 Задержка</div>
+                <div class="ktx-kpi__value" id="kpi-p99">24 мс</div>
+                <div class="ktx-kpi__delta">Edge Gateway RU / EU</div>
+              </div>
+              <div class="ktx-kpi">
+                <div class="ktx-kpi__label">Успешные оплаты</div>
+                <div class="ktx-kpi__value" id="kpi-paid">99.4%</div>
+                <div class="ktx-kpi__delta is-up" id="kpi-paid-count">342 транзакции</div>
+              </div>
+            </div>
+
+            <!-- Dashboard Split: Interactive Chart + Live Event Feed -->
+            <div class="ktx-stage__grid">
+              <div class="ktx-chart-panel">
+                <div class="ktx-panel-head">
+                  <div>
+                    <div class="ktx-panel-head__title">Динамика биллинга и нагрузки</div>
+                    <div class="ktx-panel-head__sub">Наведите курсор на график для детализации точки</div>
+                  </div>
+                  <div class="ktx-seg ktx-seg--sm" role="group" aria-label="Метрика графика">
+                    <button type="button" class="ktx-seg__btn is-active" data-metric="revenue">Выручка ₽</button>
+                    <button type="button" class="ktx-seg__btn" data-metric="requests">API-вызовы</button>
+                  </div>
+                </div>
+                <div class="ktx-chart-box">
+                  <canvas id="revenue-chart" aria-label="Интерактивный график выручки и API-вызовов"></canvas>
+                  <div class="ktx-chart-tooltip" id="chart-tooltip" hidden>
+                    <div class="ktx-chart-tooltip__date" id="tt-date">14 Дек</div>
+                    <div class="ktx-chart-tooltip__val" id="tt-val">48 200 ₽</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ktx-feed-panel">
+                <div class="ktx-panel-head">
+                  <div>
+                    <div class="ktx-panel-head__title">Поток событий</div>
+                    <div class="ktx-panel-head__sub">Режим симуляции API</div>
+                  </div>
+                  <button type="button" class="ktx-mini-toggle" id="btn-feed-toggle" aria-pressed="false">
+                    Пауза
+                  </button>
+                </div>
+                <ul class="ktx-feed" id="event-feed" aria-live="polite"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tech Stack Marquee -->
+    <section class="ktx-marquee-sec" aria-label="Поддерживаемый стек разработчика">
+      <div class="ktx-container">
+        <div class="ktx-marquee-label">НАТИВНЫЕ SDK И ГОТОВЫЕ АДАПТЕРЫ ДЛЯ ПРОДАКШЕНА</div>
+      </div>
+      <div class="ktx-marquee">
+        <div class="ktx-marquee__track">
+          <span class="ktx-stack-pill"><span class="ktx-stack-dot"></span>TypeScript SDK</span>
+          <span class="ktx-stack-pill"><span class="ktx-stack-dot"></span>Python / FastAPI</span>
+          <span class="ktx-stack-pill"><span class="ktx-stack-dot"></span>Next.js App Router</span>
+          <span class="ktx-stack-pill"><span class="ktx-stack-dot"></span>Go Client</span>
+          <span class="ktx-stack-pill"><span class="ktx-stack-dot"></span>PostgreSQL Sync</span>
+          <span class="ktx-stack-pill"><span class="ktx-stack-dot"></span>Edge Workers</span>
+          <span class="ktx-stack-pill"><span class="ktx-stack-dot"></span>HMAC Webhooks</span>
+          <span class="ktx-stack-pill"><span class="ktx-stack-dot"></span>OpenAPI 3.1</span>
+          <span class="ktx-stack-pill" aria-hidden="true"><span class="ktx-stack-dot"></span>TypeScript SDK</span>
+          <span class="ktx-stack-pill" aria-hidden="true"><span class="ktx-stack-dot"></span>Python / FastAPI</span>
+          <span class="ktx-stack-pill" aria-hidden="true"><span class="ktx-stack-dot"></span>Next.js App Router</span>
+          <span class="ktx-stack-pill" aria-hidden="true"><span class="ktx-stack-dot"></span>Go Client</span>
+          <span class="ktx-stack-pill" aria-hidden="true"><span class="ktx-stack-dot"></span>PostgreSQL Sync</span>
+          <span class="ktx-stack-pill" aria-hidden="true"><span class="ktx-stack-dot"></span>Edge Workers</span>
+          <span class="ktx-stack-pill" aria-hidden="true"><span class="ktx-stack-dot"></span>HMAC Webhooks</span>
+          <span class="ktx-stack-pill" aria-hidden="true"><span class="ktx-stack-dot"></span>OpenAPI 3.1</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bento Capabilities Grid -->
+    <section class="ktx-section" id="features">
+      <div class="ktx-container">
+        <div class="ktx-sec-head reveal-in">
+          <span class="ktx-eyebrow">МОДУЛЬНАЯ ПЛАТФОРМА</span>
+          <h2 class="ktx-sec-title">Всё для монетизации — в единой системе</h2>
+          <p class="ktx-sec-sub">Управляйте монетизацией прямо из интерфейса: настраивайте тарифы, рассчитывайте квоту AI-токенов, генерируйте ключи доступа и тестируйте SDK-запросы.</p>
+        </div>
+
+        <div class="ktx-bento">
+          <!-- Card 1 (7 cols): Smart Checkout & Subscriptions -->
+          <article class="bento-card bento-card--7 reveal-in">
+            <div class="bento-card__head">
+              <div>
+                <span class="bento-tag">01 · CHECKOUT</span>
+                <h3 class="bento-title">Умный Checkout и подписки</h3>
+                <p class="bento-desc">Встроенный платёжный виджет с промокодами, апгрейдом тарифа на лету и мгновенной выдачей доступа после подтверждения.</p>
+              </div>
+              <div class="ktx-seg ktx-seg--sm" role="group" aria-label="Цикл оплаты в виджете">
+                <button type="button" class="ktx-seg__btn is-active" data-co-cycle="month">Месяц</button>
+                <button type="button" class="ktx-seg__btn" data-co-cycle="year">Год −20%</button>
+              </div>
+            </div>
+
+            <div class="co-widget">
+              <div class="co-plans" role="radiogroup" aria-label="Выбор тарифа">
+                <button type="button" class="co-plan is-selected" data-co-plan="pro">
+                  <div class="co-plan__name">Pro Workspace</div>
+                  <div class="co-plan__meta">До 5M AI-токенов · Webhook SLA</div>
+                  <div class="co-plan__price" id="co-price-pro">2 900 ₽<span>/мес</span></div>
+                </button>
+                <button type="button" class="co-plan" data-co-plan="scale">
+                  <div class="co-plan__name">Scale Cluster</div>
+                  <div class="co-plan__meta">Безлимит мест · Выделенный Edge</div>
+                  <div class="co-plan__price" id="co-price-scale">7 900 ₽<span>/мес</span></div>
+                </button>
+              </div>
+
+              <div class="co-summary">
+                <div class="co-summary__row">
+                  <span>Итого к списанию</span>
+                  <strong id="co-total">2 900 ₽</strong>
+                </div>
+                <div class="co-action-row">
+                  <button type="button" class="ktx-btn ktx-btn--primary ktx-btn--full" id="btn-co-pay">
+                    Оплатить
+                  </button>
+                  <button type="button" class="ktx-btn ktx-btn--glass" id="btn-co-reset" hidden>
+                    Сбросить
+                  </button>
+                </div>
+                <div class="co-status" id="co-status" aria-live="polite">
+                  <span class="ktx-mono">KINETIX PAY · ЗАЩИЩЁННОЕ СОЕДИНЕНИЕ TLS 1.3</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2 (5 cols): Usage-Based & AI Tokens -->
+          <article class="bento-card bento-card--5 reveal-in">
+            <div class="bento-card__head">
+              <div>
+                <span class="bento-tag">02 · METERING</span>
+                <h3 class="bento-title">Usage-Based и AI&#8209;токены</h3>
+                <p class="bento-desc">Потоковый биллинг по реальному расходу токенов, секунд GPU или API-вызовов с точностью до события.</p>
+              </div>
+            </div>
+
+            <div class="meter-widget">
+              <div class="meter-slider-head">
+                <span>Нагрузка в месяц</span>
+                <strong class="ktx-mono" id="meter-tokens-label">25M токенов</strong>
+              </div>
+              <input type="range" id="meter-slider" class="ktx-range" min="1" max="100" value="25" aria-label="Объём AI-токенов в миллионах">
+
+              <div class="meter-bars">
+                <div class="meter-row">
+                  <div class="meter-row__top">
+                    <span>LLM-токены</span>
+                    <span class="ktx-mono" id="meter-val-llm">25.0M / 100M</span>
+                  </div>
+                  <div class="meter-track"><div class="meter-fill meter-fill--blue" id="meter-bar-llm" style="width: 25%"></div></div>
+                </div>
+                <div class="meter-row">
+                  <div class="meter-row__top">
+                    <span>API-вызовы</span>
+                    <span class="ktx-mono" id="meter-val-api">312k / 1.2M</span>
+                  </div>
+                  <div class="meter-track"><div class="meter-fill meter-fill--cyan" id="meter-bar-api" style="width: 26%"></div></div>
+                </div>
+                <div class="meter-row">
+                  <div class="meter-row__top">
+                    <span>Вебхук-события</span>
+                    <span class="ktx-mono" id="meter-val-wh">48k / 200k</span>
+                  </div>
+                  <div class="meter-track"><div class="meter-fill meter-fill--emerald" id="meter-bar-wh" style="width: 24%"></div></div>
+                </div>
+              </div>
+
+              <div class="meter-total">
+                <span>Расчётный чек биллинга</span>
+                <strong id="meter-cost">3 750 ₽ / мес</strong>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3 (5 cols): License Keys & Access -->
+          <article class="bento-card bento-card--5 reveal-in">
+            <div class="bento-card__head">
+              <div>
+                <span class="bento-tag">03 · ENTITLEMENTS</span>
+                <h3 class="bento-title">Лицензии и выдачи доступа</h3>
+                <p class="bento-desc">Автоматическая генерация ключей, квоты команд и выдача прав в сторонние сервисы за миллисекунды.</p>
+              </div>
+            </div>
+
+            <div class="license-widget">
+              <div class="license-key-box">
+                <div class="license-key-box__label">АКТИВНЫЙ КЛЮЧ ЛИЦЕНЗИИ</div>
+                <div class="license-key-box__row">
+                  <code id="license-key-code">KTX-LIVE-8F4A-92C1-X70B</code>
+                  <button type="button" class="ktx-copy-mini" id="btn-copy-key" title="Копировать ключ">Копировать</button>
+                </div>
+              </div>
+
+              <button type="button" class="ktx-btn ktx-btn--glass ktx-btn--full" id="btn-gen-key">
+                Сгенерировать ключ
+              </button>
+
+              <div class="benefit-list">
+                <label class="benefit-item">
+                  <span>API Gateway · Rate Limit 10k/s</span>
+                  <input type="checkbox" checked data-benefit="gateway">
+                  <span class="ktx-switch" aria-hidden="true"></span>
+                </label>
+                <label class="benefit-item">
+                  <span>Private GitHub / NPM Registry</span>
+                  <input type="checkbox" checked data-benefit="repo">
+                  <span class="ktx-switch" aria-hidden="true"></span>
+                </label>
+                <label class="benefit-item">
+                  <span>Telegram-доступ в закрытый чат</span>
+                  <input type="checkbox" data-benefit="telegram">
+                  <span class="ktx-switch" aria-hidden="true"></span>
+                </label>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 4 (7 cols, #sdk): 6 lines of SDK -->
+          <article class="bento-card bento-card--7 reveal-in" id="sdk">
+            <div class="bento-card__head">
+              <div>
+                <span class="bento-tag">04 · DEVELOPER EXPERIENCE</span>
+                <h3 class="bento-title">Интеграция за 6 строк кода</h3>
+                <p class="bento-desc">Строгая типизация из коробки, идемпотентные запросы и мгновенная проверка прямо в интерфейсе.</p>
+              </div>
+              <div class="ktx-seg ktx-seg--sm" role="tablist" aria-label="Язык SDK">
+                <button type="button" class="ktx-seg__btn is-active" data-sdk="ts" role="tab" aria-selected="true">TypeScript</button>
+                <button type="button" class="ktx-seg__btn" data-sdk="py" role="tab" aria-selected="false">Python</button>
+                <button type="button" class="ktx-seg__btn" data-sdk="curl" role="tab" aria-selected="false">cURL</button>
+                <button type="button" class="ktx-seg__btn" data-sdk="wh" role="tab" aria-selected="false">Webhook</button>
+              </div>
+            </div>
+
+            <div class="sdk-box">
+              <div class="sdk-box__bar">
+                <span class="ktx-mono" id="sdk-filename">billing.ts</span>
+                <div class="sdk-box__actions">
+                  <button type="button" class="ktx-copy-mini" id="btn-copy-sdk">Копировать</button>
+                  <button type="button" class="ktx-btn ktx-btn--accent-sm" id="btn-run-sdk">▶ Выполнить запрос</button>
+                </div>
+              </div>
+              <pre class="sdk-code" id="sdk-code"></pre>
+              <div class="sdk-response" id="sdk-response" hidden>
+                <div class="sdk-response__head">
+                  <span class="ktx-status-ok">HTTP 200 OK · 26 ms</span>
+                  <span class="ktx-mono">sandbox-eu-central-1</span>
+                </div>
+                <pre class="sdk-response__body" id="sdk-response-body"></pre>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Architecture Pipeline -->
+    <section class="ktx-section ktx-section--alt" id="pipeline">
+      <div class="ktx-container">
+        <div class="ktx-sec-head reveal-in">
+          <span class="ktx-eyebrow">АРХИТЕКТУРА ПОТОКА</span>
+          <h2 class="ktx-sec-title">От вызова SDK до события за 24 мс</h2>
+          <p class="ktx-sec-sub">Нажмите на любой этап конвейера, чтобы посмотреть гарантии доставки, задержку и структуру полезной нагрузки.</p>
+        </div>
+
+        <div class="pipeline-wrap reveal-in">
+          <div class="pipeline-track" aria-hidden="true">
+            <div class="pipeline-pulse"></div>
+          </div>
+          <div class="pipeline-nodes" role="tablist" aria-label="Этапы архитектуры">
+            <button type="button" class="pipe-node is-active" data-stage="0" role="tab" aria-selected="true">
+              <span class="pipe-node__num">01</span>
+              <span class="pipe-node__title">Ваш SDK</span>
+              <span class="pipe-node__sub">Батчинг без блокировки</span>
+            </button>
+            <button type="button" class="pipe-node" data-stage="1" role="tab" aria-selected="false">
+              <span class="pipe-node__num">02</span>
+              <span class="pipe-node__title">Edge Gateway</span>
+              <span class="pipe-node__sub">Дедупликация и TLS</span>
+            </button>
+            <button type="button" class="pipe-node" data-stage="2" role="tab" aria-selected="false">
+              <span class="pipe-node__num">03</span>
+              <span class="pipe-node__title">Биллинг и лимиты</span>
+              <span class="pipe-node__sub">Атомарный учёт квот</span>
+            </button>
+            <button type="button" class="pipe-node" data-stage="3" role="tab" aria-selected="false">
+              <span class="pipe-node__num">04</span>
+              <span class="pipe-node__title">Вебхук и доступ</span>
+              <span class="pipe-node__sub">HMAC + ретраи ×12</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="pipe-inspector reveal-in" id="pipe-inspector">
+          <div class="pipe-inspector__info">
+            <div class="pipe-inspector__badge" id="pipe-badge">ЭТАП 01 · CLIENT SDK</div>
+            <h3 class="pipe-inspector__title" id="pipe-title">Неблокирующий сбор телеметрии в приложении</h3>
+            <p class="pipe-inspector__desc" id="pipe-desc">SDK накапливает события в памяти и отправляет компактный батч с идемпотентным ключом, не замедляя ответ вашему пользователю.</p>
+            <div class="pipe-metrics">
+              <div class="pipe-metric">
+                <span>Задержка</span>
+                <strong id="pipe-latency">~ 1.2 мс (async)</strong>
+              </div>
+              <div class="pipe-metric">
+                <span>Гарантия</span>
+                <strong id="pipe-guarantee">Exactly-once key</strong>
+              </div>
+              <div class="pipe-metric">
+                <span>Протокол</span>
+                <strong id="pipe-proto">HTTPS / HTTP3</strong>
+              </div>
+            </div>
+          </div>
+          <pre class="pipe-payload" id="pipe-payload"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Transparent Pricing -->
+    <section class="ktx-section" id="pricing">
+      <div class="ktx-container">
+        <div class="ktx-sec-head ktx-sec-head--center reveal-in">
+          <span class="ktx-eyebrow">ПРОЗРАЧНЫЕ ТАРИФЫ</span>
+          <h2 class="ktx-sec-title">Растите без скрытых комиссий</h2>
+          <p class="ktx-sec-sub">Переключайте период оплаты, чтобы сравнить ежемесячную и годовую модель для запуска MVP или масштабируемого SaaS.</p>
+
+          <div class="pricing-toggle" role="group" aria-label="Выбор периода тарифа">
+            <button type="button" class="pricing-toggle__btn is-active" data-cycle="month">Ежемесячно</button>
+            <button type="button" class="pricing-toggle__btn" data-cycle="year">
+              Ежегодно <span class="pricing-discount">−20%</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="pricing-grid reveal-in">
+          <article class="price-card">
+            <div class="price-card__head">
+              <h3>Старт</h3>
+              <p>Для пет-проектов, MVP и первых платящих клиентов</p>
+            </div>
+            <div class="price-card__amount">
+              <span class="price-val" data-month="0 ₽" data-year="0 ₽">0 ₽</span>
+              <span class="price-period">/ мес</span>
+            </div>
+            <div class="price-card__note">+ 3.5% только с успешных оплат</div>
+            <ul class="price-list">
+              <li>До 1 000 000 AI-токенов в учёт</li>
+              <li>Готовый Checkout и ссылки оплаты</li>
+              <li>Генерация до 500 лицензионных ключей</li>
+              <li>Базовые вебхуки и песочница</li>
+            </ul>
+            <button type="button" class="ktx-btn ktx-btn--glass ktx-btn--full" data-open-modal="start">Начать бесплатно</button>
+          </article>
+
+          <article class="price-card price-card--featured">
+            <div class="price-card__glow" aria-hidden="true"></div>
+            <div class="price-card__popular">Популярный</div>
+            <div class="price-card__head">
+              <h3>Рост</h3>
+              <p>Для коммерческих SaaS-сервисов и AI-продуктов</p>
+            </div>
+            <div class="price-card__amount">
+              <span class="price-val" data-month="4 900 ₽" data-year="3 920 ₽">4 900 ₽</span>
+              <span class="price-period">/ мес</span>
+            </div>
+            <div class="price-card__note" id="note-growth">Счёт выставляется ежемесячно</div>
+            <ul class="price-list">
+              <li>До 50 000 000 событий и AI-токенов</li>
+              <li>Мультитарифы, промокоды и апгрейды</li>
+              <li>Бесконечные лицензии и права доступа</li>
+              <li>Приоритетная доставка вебхуков (12 ретраев)</li>
+            </ul>
+            <button type="button" class="ktx-btn ktx-btn--primary ktx-btn--full" data-open-modal="growth">Выбрать Рост</button>
+          </article>
+
+          <article class="price-card">
+            <div class="price-card__head">
+              <h3>Масштаб</h3>
+              <p>Для высоких нагрузок, команд и кастомного SLA</p>
+            </div>
+            <div class="price-card__amount">
+              <span class="price-val" data-month="18 900 ₽" data-year="15 120 ₽">18 900 ₽</span>
+              <span class="price-period">/ мес</span>
+            </div>
+            <div class="price-card__note" id="note-scale">Счёт выставляется ежемесячно</div>
+            <ul class="price-list">
+              <li>Неограниченный поток биллинга (Edge Cluster)</li>
+              <li>Dedicated SLA 99.99% и аудит-логи</li>
+              <li>Прямая синхронизация с вашим PostgreSQL</li>
+              <li>Личный инженер интеграции в Telegram</li>
+            </ul>
+            <button type="button" class="ktx-btn ktx-btn--glass ktx-btn--full" data-open-modal="scale">Обсудить условия</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA Banner -->
+    <section class="ktx-section">
+      <div class="ktx-container">
+        <div class="cta-banner reveal-in">
+          <div class="cta-banner__aurora" aria-hidden="true"></div>
+          <span class="ktx-eyebrow">ГОТОВО К ПРОДАКШЕНУ</span>
+          <h2 class="cta-banner__title">Запустите биллинг за один вечер</h2>
+          <p class="cta-banner__sub">Разверните готовую схему подписок, учёта токенов и вебхуков одной командой в терминале.</p>
+
+          <div class="cli-pill">
+            <span class="cli-pill__prompt" aria-hidden="true">$</span>
+            <code id="cli-command">npx create-kinetix@latest</code>
+            <button type="button" class="ktx-copy-mini" id="btn-copy-cli">Копировать</button>
+          </div>
+
+          <div class="cta-banner__actions">
+            <button type="button" class="ktx-btn ktx-btn--primary ktx-btn--lg" data-open-modal="start">Открыть песочницу</button>
+            <a href="#sdk" class="ktx-btn ktx-btn--glass ktx-btn--lg">Изучить SDK</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="ktx-footer">
+    <div class="ktx-container">
+      <div class="ktx-footer__grid">
+        <div class="ktx-footer__brand">
+          <div class="ktx-brand">
+            <svg class="ktx-brand__mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <rect x="2" y="2" width="24" height="24" rx="6" fill="url(#ktxLogoFooter)" stroke="rgba(255,255,255,0.22)"/>
+              <path d="M9.5 8.5V19.5M9.5 14L17.5 8.5M12.5 12L18.5 19.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <defs>
+                <linearGradient id="ktxLogoFooter" x1="2" y1="2" x2="26" y2="26" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#1d4ed8"/>
+                  <stop offset="1" stop-color="#0ea5e9"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <span class="ktx-brand__name">KINETIX</span>
+          </div>
+          <p class="ktx-footer__tag">Платформа монетизации, подписок и учёта AI-токенов для IT-продуктов и SaaS-сервисов.</p>
+        </div>
+
+        <div class="ktx-footer__col">
+          <h4>Продукт</h4>
+          <a href="#live-stage">Живая песочница</a>
+          <a href="#features">Умный Checkout</a>
+          <a href="#features">Биллинг AI-токенов</a>
+          <a href="#pricing">Тарифы</a>
+        </div>
+
+        <div class="ktx-footer__col">
+          <h4>Разработчикам</h4>
+          <a href="#sdk">TypeScript &amp; Python SDK</a>
+          <a href="#pipeline">Архитектура 24 мс</a>
+          <a href="#sdk">HMAC Вебхуки</a>
+        </div>
+
+        <div class="ktx-footer__col">
+          <h4>Платформа</h4>
+          <a href="#features">Возможности</a>
+          <a href="#pricing">Тарифы и квоты</a>
+          <a href="#live-stage">Статус · 99.99% SLA</a>
+        </div>
+      </div>
+
+      <div class="ktx-footer__bottom">
+        <div class="ktx-footer__copy">© 2026 KINETIX. Все права защищены.</div>
+        <div class="ktx-footer__meta ktx-mono">Edge Gateway RU / EU · TLS 1.3</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Modal -->
+  <div class="ktx-modal" id="sandbox-modal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="ktx-modal-title">
+    <div class="ktx-modal__backdrop" data-modal-close></div>
+    <div class="ktx-modal__dialog" id="ktx-modal-dialog">
+      <button type="button" class="ktx-modal__close" data-modal-close aria-label="Закрыть окно">×</button>
+      <span class="bento-tag" id="ktx-modal-badge">KINETIX · БЫСТРЫЙ СТАРТ</span>
+      <h3 class="ktx-modal__title" id="ktx-modal-title">Запустите Kinetix в вашем проекте</h3>
+      <p class="ktx-modal__desc" id="ktx-modal-desc">
+        Установите SDK одной командой и подключите подписки, учёт AI-токенов и вебхуки за 5 минут.
+      </p>
+      <div class="cli-pill cli-pill--modal" id="ktx-modal-cli">
+        <span class="cli-pill__prompt" aria-hidden="true">$</span>
+        <code>npx create-kinetix@latest</code>
+        <button type="button" class="ktx-copy-mini" id="btn-copy-modal-cli">Копировать</button>
+      </div>
+      <div class="ktx-modal__actions">
+        <a href="#live-stage" class="ktx-btn ktx-btn--primary" id="ktx-modal-primary" data-modal-close>Перейти в песочницу</a>
+        <button type="button" class="ktx-btn ktx-btn--glass" data-modal-close>Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="ktx-toast" id="ktx-toast" role="alert" aria-live="assertive" hidden>
+    <span class="ktx-toast__icon" aria-hidden="true">!</span>
+    <span class="ktx-toast__text" id="ktx-toast-text">Оплата в данный момент недоступна, попробуйте позже.</span>
+    <button type="button" class="ktx-toast__close" id="ktx-toast-close" aria-label="Закрыть уведомление">×</button>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

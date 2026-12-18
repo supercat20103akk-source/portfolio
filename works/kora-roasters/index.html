@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KÓRA ROASTERS — Ремесленная обжарка спешелти-кофе</title>
+  <meta name="description" content="Свежеобжаренный спешелти-кофе из микролотов Эфиопии, Кении, Бразилии и Колумбии. Зерно, дрип-пакеты и подписка с доставкой.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Onest:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="KÓRA ROASTERS — На главную">
+        <svg class="brand-mark" width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <path d="M5 31V17C5 9.8203 10.8203 4 18 4C25.1797 4 31 9.8203 31 17V31" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <ellipse cx="18" cy="19.5" rx="6.5" ry="8.5" transform="rotate(-14 18 19.5)" stroke="#C84B24" stroke-width="1.8"/>
+          <path d="M16.2 12.1C18.3 15.8 17.5 22.8 19.7 26.8" stroke="#C84B24" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">KÓRA</span>
+          <span class="brand-sub">ROASTERS</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="#roast-lab">Профили</a>
+        <a href="#matcher">Подбор вкуса</a>
+        <a href="#catalog">Каталог</a>
+        <a href="#subscription">Подписка</a>
+        <a href="#story">Обжарка</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="cart-trigger" id="open-cart-btn" aria-label="Открыть корзину">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 7H18L19.2 20H4.8L6 7Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M9 7V6C9 4.34315 10.3431 3 12 3C13.6569 3 15 4.34315 15 6V7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+          <span class="cart-label">Корзина</span>
+          <span class="cart-badge tabular" id="header-cart-count">0</span>
+        </button>
+
+        <button type="button" class="menu-toggle" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-nav" aria-label="Открыть меню">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <div class="container mobile-nav-inner">
+        <a href="#roast-lab">Профили обжарки</a>
+        <a href="#matcher">Подбор вкуса</a>
+        <a href="#catalog">Каталог кофе</a>
+        <a href="#subscription">Подписка −15%</a>
+        <a href="#story">Наша обжарка</a>
+        <a href="#contacts">Контакты</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="roast-lab">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="dot-olive"></span>
+            <span>Свежая обжарка каждый вторник и пятницу</span>
+          </div>
+
+          <h1 class="hero-title">
+            Кофе с <em>живым</em> характером терруара
+          </h1>
+
+          <p class="hero-lead">
+            Обжариваем микролоты спешелти на чугунном ростере малыми партиями, чтобы сохранить чистоту ягоды, цветов и карамельной сладости в каждой чашке.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#catalog" class="btn btn-primary">Выбрать зерно</a>
+            <a href="#matcher" class="btn btn-outline">Подобрать по вкусу</a>
+          </div>
+
+          <dl class="hero-metrics">
+            <div>
+              <dt>Оценка Q-грейдера</dt>
+              <dd class="tabular">86.5–89.0</dd>
+            </div>
+            <div>
+              <dt>От обжарки до отправки</dt>
+              <dd class="tabular">24 часа</dd>
+            </div>
+            <div>
+              <dt>Бесплатная доставка</dt>
+              <dd class="tabular">от 3 500 ₽</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-visual">
+          <figure class="hero-photo-arch">
+            <img src="./assets/hero-coffee.jpg" alt="Свежесваренный спешелти-кофе и обжаренное зерно KÓRA ROASTERS" width="760" height="880">
+            <figcaption class="photo-tag">
+              <span class="mono">LOT № 26-04</span>
+              <span>Урожай текущего сезона</span>
+            </figcaption>
+          </figure>
+
+          <div class="roast-panel" aria-label="Интерактивный график кривой обжарки">
+            <div class="roast-panel-head">
+              <div>
+                <span class="mono panel-kicker">ТЕЛЕМЕТРИЯ ОБЖАРКИ</span>
+                <h2 class="panel-title">Кривая развития зерна</h2>
+              </div>
+              <div class="roast-tabs" role="tablist" aria-label="Профиль обжарки">
+                <button type="button" class="roast-tab is-active" role="tab" aria-selected="true" data-profile="espresso">Эспрессо</button>
+                <button type="button" class="roast-tab" role="tab" aria-selected="false" data-profile="filter">Фильтр</button>
+                <button type="button" class="roast-tab" role="tab" aria-selected="false" data-profile="drip">Дрип</button>
+              </div>
+            </div>
+
+            <div class="canvas-wrap">
+              <canvas id="roast-curve" width="560" height="230" aria-label="График температуры обжарки во времени"></canvas>
+            </div>
+
+            <div class="roast-telemetry">
+              <div class="telemetry-item">
+                <span class="telemetry-label">Первый крэк</span>
+                <strong class="mono tabular" id="roast-fc">08:45 · 196 °C</strong>
+              </div>
+              <div class="telemetry-item">
+                <span class="telemetry-label">Время развития</span>
+                <strong class="mono tabular" id="roast-dtr">18.5% (1:55)</strong>
+              </div>
+              <div class="telemetry-item">
+                <span class="telemetry-label">Выгрузка</span>
+                <strong class="mono tabular" id="roast-drop">209 °C</strong>
+              </div>
+            </div>
+
+            <div class="roast-notes" id="roast-notes">
+              <span class="note-pill">Тёмный шоколад</span>
+              <span class="note-pill">Жареный фундук</span>
+              <span class="note-pill">Сладкая карамель</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FLAVOR MATCHER -->
+    <section class="section matcher-section" id="matcher">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="mono section-kicker">ИНДИВИДУАЛЬНЫЙ ПОДБОР</span>
+            <h2 class="section-title">Найдите свой идеальный лот за два шага</h2>
+          </div>
+          <p class="section-desc">
+            Выберите привычный способ приготовления и вкусовую палитру — мы подберём лот с точной обжаркой и сбалансированным профилем.
+          </p>
+        </div>
+
+        <div class="matcher-layout">
+          <div class="matcher-controls">
+            <div class="matcher-group">
+              <span class="matcher-step-label"><span class="mono">01</span> Как будете заваривать?</span>
+              <div class="choice-grid" role="group" aria-label="Способ заваривания">
+                <button type="button" class="choice-chip is-selected" data-brew="espresso">
+                  <span class="choice-title">Эспрессо</span>
+                  <span class="choice-sub">Рожковая кофеварка</span>
+                </button>
+                <button type="button" class="choice-chip" data-brew="v60">
+                  <span class="choice-title">Воронка V60</span>
+                  <span class="choice-sub">Фильтр, кемекс, капельная</span>
+                </button>
+                <button type="button" class="choice-chip" data-brew="turka">
+                  <span class="choice-title">Турка / Гейзер</span>
+                  <span class="choice-sub">Плотная классическая чашка</span>
+                </button>
+                <button type="button" class="choice-chip" data-brew="auto">
+                  <span class="choice-title">Автомат</span>
+                  <span class="choice-sub">Быстро на каждый день</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="matcher-group">
+              <span class="matcher-step-label"><span class="mono">02</span> Какой вкус ближе?</span>
+              <div class="choice-grid choice-grid-3" role="group" aria-label="Желаемая палитра вкуса">
+                <button type="button" class="choice-chip is-selected" data-flavor="berry">
+                  <span class="choice-title">Ягоды и цветы</span>
+                  <span class="choice-sub">Яркая сочность и аромат</span>
+                </button>
+                <button type="button" class="choice-chip" data-flavor="choco">
+                  <span class="choice-title">Шоколад и орех</span>
+                  <span class="choice-sub">Бархат и низкая кислотность</span>
+                </button>
+                <button type="button" class="choice-chip" data-flavor="caramel">
+                  <span class="choice-title">Карамель и баланс</span>
+                  <span class="choice-sub">Мягкая сладость на каждый день</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <article class="matcher-result" aria-live="polite">
+            <div class="result-top">
+              <span class="result-badge" id="match-badge">Рекомендация для эспрессо</span>
+              <span class="mono result-origin" id="match-origin">Эфиопия / Колумбия</span>
+            </div>
+
+            <h3 class="result-title" id="match-title">Колумбия Уила Пинк Бурбон</h3>
+            <p class="result-desc" id="match-desc">
+              Сочный эспрессо с нотами спелой вишни, какао-бобов и цветочного мёда. Отлично раскрывается как в чистом виде, так и в капучино.
+            </p>
+
+            <div class="taste-bars">
+              <div class="bar-row">
+                <div class="bar-head">
+                  <span>Кислотность</span>
+                  <span class="mono tabular" id="bar-acidity-val">7/10</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill" id="bar-acidity" style="width: 70%"></div></div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-head">
+                  <span>Сладость</span>
+                  <span class="mono tabular" id="bar-sweetness-val">9/10</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill bar-fill-gold" id="bar-sweetness" style="width: 90%"></div></div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-head">
+                  <span>Плотность</span>
+                  <span class="mono tabular" id="bar-body-val">8/10</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill bar-fill-olive" id="bar-body" style="width: 80%"></div></div>
+              </div>
+            </div>
+
+            <div class="result-footer">
+              <div class="result-price-box">
+                <span class="result-weight mono" id="match-meta">250 г · помол подберём под метод</span>
+                <strong class="result-price tabular" id="match-price">960 ₽</strong>
+              </div>
+              <div class="result-actions">
+                <button type="button" class="btn btn-outline" id="match-add-btn">В корзину</button>
+                <button type="button" class="btn btn-primary pay-trigger" id="match-buy-btn" data-action-label="Купить сейчас">Купить сейчас</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATALOG -->
+    <section class="section catalog-section" id="catalog">
+      <div class="container">
+        <div class="section-head catalog-head">
+          <div>
+            <span class="mono section-kicker">ВИТРИНА ОБЖАРКИ</span>
+            <h2 class="section-title">Свежие лоты и аксессуары</h2>
+          </div>
+
+          <div class="catalog-filters" role="tablist" aria-label="Категории каталога">
+            <button type="button" class="filter-pill is-active" data-category="all">Все</button>
+            <button type="button" class="filter-pill" data-category="filter">Фильтр</button>
+            <button type="button" class="filter-pill" data-category="espresso">Эспрессо</button>
+            <button type="button" class="filter-pill" data-category="drip">Дрип-пакеты</button>
+            <button type="button" class="filter-pill" data-category="accessories">Аксессуары</button>
+          </div>
+        </div>
+
+        <div class="catalog-grid" id="catalog-grid">
+          <!-- Карточки рендерятся из app.js для точной синхронизации с корзиной -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SUBSCRIPTION BUILDER -->
+    <section class="section subscription-section" id="subscription">
+      <div class="container">
+        <div class="sub-card">
+          <div class="sub-info">
+            <span class="mono sub-kicker">РЕГУЛЯРНАЯ ДОСТАВКА · ВЫГОДА 15%</span>
+            <h2 class="sub-title">Кофейная подписка без забот</h2>
+            <p class="sub-lead">
+              Свежая обжарка приезжает к вам по графику раньше, чем закончится текущая пачка. В любой момент можно поставить на паузу или сменить профиль.
+            </p>
+
+            <ul class="sub-perks">
+              <li>
+                <span class="perk-dot"></span>
+                <span>Скидка 15% на каждый заказ в подписке</span>
+              </li>
+              <li>
+                <span class="perk-dot"></span>
+                <span>Свежие сезонные микролоты в приоритетном доступе</span>
+              </li>
+              <li>
+                <span class="perk-dot"></span>
+                <span>Бесплатный подбор помола под вашу кофеварку</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="sub-builder">
+            <div class="sub-field">
+              <span class="sub-label">Частота доставки</span>
+              <div class="sub-options" id="sub-frequency">
+                <button type="button" class="sub-opt is-active" data-freq="Раз в 2 недели">Раз в 2 недели</button>
+                <button type="button" class="sub-opt" data-freq="Раз в месяц">Раз в месяц</button>
+                <button type="button" class="sub-opt" data-freq="Каждую неделю">Каждую неделю</button>
+              </div>
+            </div>
+
+            <div class="sub-field">
+              <span class="sub-label">Количество пачек по 250 г</span>
+              <div class="sub-options" id="sub-packs">
+                <button type="button" class="sub-opt" data-packs="2">2 пачки (500 г)</button>
+                <button type="button" class="sub-opt is-active" data-packs="4">4 пачки (1 кг)</button>
+                <button type="button" class="sub-opt" data-packs="6">6 пачек (1.5 кг)</button>
+              </div>
+            </div>
+
+            <div class="sub-field">
+              <span class="sub-label">Профиль зерна</span>
+              <div class="sub-options" id="sub-profile">
+                <button type="button" class="sub-opt is-active" data-sub-profile="Микс фильтр + эспрессо">Микс лотов</button>
+                <button type="button" class="sub-opt" data-sub-profile="Только фильтр">Фильтр</button>
+                <button type="button" class="sub-opt" data-sub-profile="Только эспрессо">Эспрессо</button>
+              </div>
+            </div>
+
+            <div class="sub-summary">
+              <div>
+                <div class="sub-summary-meta" id="sub-summary-text">4 пачки · Раз в 2 недели · скидка 15%</div>
+                <div class="sub-price-line">
+                  <span class="sub-old-price tabular" id="sub-old-price">3 480 ₽</span>
+                  <strong class="sub-final-price tabular" id="sub-final-price">2 958 ₽</strong>
+                  <span class="sub-save-badge mono tabular" id="sub-save-badge">−522 ₽</span>
+                </div>
+              </div>
+
+              <button type="button" class="btn btn-primary btn-lg pay-trigger" id="sub-submit-btn" data-action-label="Оформить подписку">
+                Оформить подписку
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROASTERY STORY -->
+    <section class="section story-section" id="story">
+      <div class="container">
+        <div class="story-grid">
+          <div class="story-media">
+            <figure class="story-photo-main">
+              <img src="./assets/roastery-drum.jpg" alt="Барабан ростера и свежеобжаренное зерно в цехе KÓRA ROASTERS" width="700" height="520" loading="lazy">
+            </figure>
+            <figure class="story-photo-accent">
+              <img src="./assets/coffee-bags.jpg" alt="Крафтовая упаковка спешелти-кофе KÓRA ROASTERS с дегазационным клапаном" width="520" height="420" loading="lazy">
+            </figure>
+          </div>
+
+          <div class="story-content">
+            <span class="mono section-kicker">ФИЛОСОФИЯ ОБЖАРКИ</span>
+            <h2 class="section-title">Тёплый чугун, точные графики и ноль пережаренного зерна</h2>
+            <p class="story-text">
+              В KÓRA ROASTERS мы работаем на ростерах с толстостенным чугунным барабаном. Он отдаёт тепло мягко и равномерно, позволяя зерну раскрыть природную сладость тростника и ягод без горечи и дымного привкуса.
+            </p>
+            <p class="story-text">
+              Каждая партия проходит колориметрический контроль, каппинг вслепую и упаковывается в плотные пакеты с односторонним клапаном дегазации в течение часа после охлаждения.
+            </p>
+
+            <div class="story-pillars">
+              <div class="pillar">
+                <span class="mono pillar-num">01</span>
+                <h3>Прямой отбор лотов</h3>
+                <p>Покупаем зелёное зерно свежих урожаев с понятной прослеживаемостью до станции обработки.</p>
+              </div>
+              <div class="pillar">
+                <span class="mono pillar-num">02</span>
+                <h3>Своя вода для тестов</h3>
+                <p>Настраиваем профиль под реальную минерализацию городской воды, чтобы кофе был сладким и дома.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section class="section reviews-section" id="reviews">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="mono section-kicker">ОТЗЫВЫ ПОКУПАТЕЛЕЙ</span>
+            <h2 class="section-title">Что говорят о нашей чашке</h2>
+          </div>
+        </div>
+
+        <div class="reviews-grid">
+          <blockquote class="review-card">
+            <div class="review-stars" aria-label="Оценка 5 из 5">★★★★★</div>
+            <p class="review-quote">
+              «Эфиопия Гуджи в воронке V60 просто невероятная — чистый жасмин и персик без лишней кислоты. Впервые за долгое время даже без сахара сладко.»
+            </p>
+            <footer class="review-author">
+              <strong>Марина С.</strong>
+              <span class="mono">Подписка 4 пачки · Москва</span>
+            </footer>
+          </blockquote>
+
+          <blockquote class="review-card">
+            <div class="review-stars" aria-label="Оценка 5 из 5">★★★★★</div>
+            <p class="review-quote">
+              «Брал Бразилию Можиану под домашний рожок. Стабильная крема, плотный орехово-шоколадный вкус, идеальная свежесть обжарки — дата была двухдневной.»
+            </p>
+            <footer class="review-author">
+              <strong>Арсений К.</strong>
+              <span class="mono">Эспрессо · Санкт-Петербург</span>
+            </footer>
+          </blockquote>
+
+          <blockquote class="review-card">
+            <div class="review-stars" aria-label="Оценка 5 из 5">★★★★★</div>
+            <p class="review-quote">
+              «Дрип-пакеты спасли в командировке и походах. Аромат на весь номер, заваривается за пару минут, и по вкусу не уступает кофейне.»
+            </p>
+            <footer class="review-author">
+              <strong>Дарья В.</strong>
+              <span class="mono">Дрип-бокс · Казань</span>
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER & CONTACTS -->
+  <footer class="site-footer" id="contacts">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#top" class="brand brand-light">
+          <svg class="brand-mark" width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <path d="M5 31V17C5 9.8203 10.8203 4 18 4C25.1797 4 31 9.8203 31 17V31" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <ellipse cx="18" cy="19.5" rx="6.5" ry="8.5" transform="rotate(-14 18 19.5)" stroke="#D88B3A" stroke-width="1.8"/>
+            <path d="M16.2 12.1C18.3 15.8 17.5 22.8 19.7 26.8" stroke="#D88B3A" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <span class="brand-text">
+            <span class="brand-name">KÓRA</span>
+            <span class="brand-sub">ROASTERS</span>
+          </span>
+        </a>
+        <p class="footer-about">
+          Ремесленный цех обжарки спешелти-кофе. Отправляем заказы по всей России курьером и в пункты выдачи.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Магазин</h3>
+        <ul>
+          <li><a href="#catalog">Каталог зерна</a></li>
+          <li><a href="#matcher">Подбор по вкусу</a></li>
+          <li><a href="#subscription">Кофейная подписка</a></li>
+          <li><a href="#roast-lab">Профили обжарки</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Цех и контакты</h3>
+        <ul>
+          <li>Москва, Хлебозаводский проезд, 7с9</li>
+          <li><a href="tel:+74958421930" class="tabular">+7 (495) 842-19-30</a></li>
+          <li><a href="mailto:hello@koraroasters.ru">hello@koraroasters.ru</a></li>
+          <li>Пн–Сб: 09:00–20:00</li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Связь по заказам</h3>
+        <p class="footer-note">Поможем подобрать помол, собрать корпоративный набор или оформить заказ по телефону.</p>
+        <div class="footer-contact-links">
+          <a href="tel:+74958421930" class="btn btn-footer-call">Позвонить</a>
+          <a href="https://wa.me/74958421930" target="_blank" rel="noopener noreferrer" class="btn btn-footer-wa">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>© 2026 KÓRA ROASTERS. Все права защищены.</span>
+      <span class="mono">Промокод для первой покупки: KORA10</span>
+    </div>
+  </footer>
+
+  <!-- CART DRAWER -->
+  <div class="drawer-backdrop" id="cart-backdrop" hidden></div>
+  <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" hidden>
+    <div class="cart-drawer-head">
+      <div>
+        <span class="mono panel-kicker">ВАШ ЗАКАЗ</span>
+        <h2 class="cart-title" id="cart-title">Корзина</h2>
+      </div>
+      <button type="button" class="icon-close" id="close-cart-btn" aria-label="Закрыть корзину">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="shipping-meter">
+      <div class="shipping-meter-text" id="shipping-text">До бесплатной доставки осталось 3 500 ₽</div>
+      <div class="shipping-track">
+        <div class="shipping-fill" id="shipping-fill" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <div class="cart-body" id="cart-items-container">
+      <!-- Элементы корзины рендерятся JS -->
+    </div>
+
+    <div class="cart-drawer-foot" id="cart-footer">
+      <form class="promo-form" id="promo-form" novalidate>
+        <input type="text" id="promo-input" class="promo-input" placeholder="Промокод (например, KORA10)" aria-label="Промокод">
+        <button type="submit" class="btn btn-outline btn-sm">Применить</button>
+      </form>
+      <p class="promo-status" id="promo-status" aria-live="polite"></p>
+
+      <div class="cart-totals">
+        <div class="total-row">
+          <span>Товары</span>
+          <span class="tabular" id="cart-subtotal">0 ₽</span>
+        </div>
+        <div class="total-row total-discount" id="cart-discount-row" hidden>
+          <span>Скидка по промокоду KORA10 (−10%)</span>
+          <span class="tabular" id="cart-discount">−0 ₽</span>
+        </div>
+        <div class="total-row">
+          <span>Доставка</span>
+          <span class="tabular" id="cart-shipping">350 ₽</span>
+        </div>
+        <div class="total-row total-grand">
+          <span>Итого</span>
+          <strong class="tabular" id="cart-total">0 ₽</strong>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-primary btn-block pay-trigger" id="checkout-btn" data-action-label="Оплатить заказ">
+        Оплатить заказ
+      </button>
+    </div>
+  </aside>
+
+  <!-- PAYMENT ERROR MODAL -->
+  <div class="modal-backdrop" id="error-modal-backdrop" hidden>
+    <div class="modal-card" id="payment-error-modal" role="alertdialog" aria-modal="true" aria-labelledby="error-modal-title" aria-describedby="error-modal-desc">
+      <button type="button" class="icon-close modal-close" id="error-modal-x" aria-label="Закрыть окно">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <div class="modal-icon" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="9.5" stroke="#C84B24" stroke-width="1.7"/>
+          <path d="M12 7.5V13" stroke="#C84B24" stroke-width="1.9" stroke-linecap="round"/>
+          <circle cx="12" cy="16.5" r="1.1" fill="#C84B24"/>
+        </svg>
+      </div>
+
+      <span class="mono modal-kicker">КОД ШЛЮЗА · MAINTENANCE_503</span>
+      <h2 class="modal-title" id="error-modal-title">Оплата временно недоступна</h2>
+      <p class="modal-desc" id="error-modal-desc">
+        Платёжный шлюз эквайринга сейчас находится на плановой профилактике. Мы сохранили вашу корзину и выбранные параметры — вы можете повторить попытку через пару минут или оформить заказ напрямую с нашим менеджером.
+      </p>
+
+      <div class="modal-contact-box">
+        <span class="modal-contact-label">Быстрое оформление заказа:</span>
+        <div class="modal-contact-links">
+          <a href="tel:+74958421930" class="tabular">+7 (495) 842-19-30</a>
+          <span>·</span>
+          <a href="https://wa.me/74958421930" target="_blank" rel="noopener noreferrer">Написать в WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" id="error-modal-close">Закрыть</button>
+        <button type="button" class="btn btn-primary" id="error-modal-retry">Повторить попытку</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

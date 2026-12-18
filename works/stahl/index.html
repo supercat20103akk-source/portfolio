@@ -1,0 +1,828 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>STAHL Moscow — Инженерный автосервис полного цикла</title>
+  <meta name="description" content="STAHL Moscow — диагностика, ремонт ДВС и трансмиссии, 3D сход-развал, доработка тормозных систем и чип-тюнинг в Москве. 3-й Силикатный проезд, 10.">
+  <meta name="theme-color" content="#09090c">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Фиксированный хедер в эстетике simeon.sh с мягким верхним fade-градиентом -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand" aria-label="STAHL Moscow — наверх">
+        <svg class="brand-mark" viewBox="0 0 46 21" fill="none" aria-hidden="true">
+          <polygon points="6,2 24,2 18,19 0,19" fill="#F7F7F9"/>
+          <polygon points="28,2 46,2 40,19 22,19" fill="#E11D2A"/>
+        </svg>
+        <span class="brand-word">STAHL <span class="brand-city">MSK</span></span>
+      </a>
+
+      <nav class="header-nav" aria-label="Навигация по сайту">
+        <a href="#hero-stage" class="nav-link">3D-разбор</a>
+        <a href="#services" class="nav-link">Услуги</a>
+        <a href="#diagnostics" class="nav-link">Диагностика</a>
+        <a href="#reviews" class="nav-link">Отзывы</a>
+        <a href="#contacts" class="nav-link">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-crimson btn-sm" data-open-booking>Записаться</button>
+        <button type="button" class="burger-btn" id="burger-btn" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <div class="mobile-menu-inner">
+        <a href="#hero-stage" class="mobile-link">3D-разбор узлов</a>
+        <a href="#services" class="mobile-link">Услуги и цены</a>
+        <a href="#diagnostics" class="mobile-link">Телеметрия и диностенд</a>
+        <a href="#reviews" class="mobile-link">Отзывы владельцев</a>
+        <a href="#contacts" class="mobile-link">Контакты · СЗАО</a>
+        <div class="mobile-menu-foot">
+          <button type="button" class="btn btn-crimson" data-open-booking>Записаться в бокс</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- =================================================================
+         СЕКЦИЯ 1: HERO + STICKY 3D EXPLODED CAR ON SCROLL
+         ================================================================= -->
+    <section class="hero-track" id="hero-stage" aria-label="Интерактивный 3D-разбор автомобиля">
+      <div class="stage-sticky">
+        <!-- Студийный фон с глубоким карминным свечением -->
+        <div class="stage-backdrop" aria-hidden="true">
+          <div class="stage-glow-top"></div>
+          <div class="stage-glow-crimson"></div>
+          <div class="stage-grid-floor"></div>
+        </div>
+
+        <!-- Полноэкранный WebGL Canvas -->
+        <canvas id="car-canvas" class="car-canvas" aria-label="3D-модель автомобиля, разбирающаяся по узлам при прокрутке"></canvas>
+
+        <!-- Прелоадер 3D-модели -->
+        <div class="car-loader" id="car-loader" role="status" aria-live="polite">
+          <div class="car-loader-card">
+            <div class="car-loader-head">
+              <span class="loader-dot"></span>
+              <span>Загрузка 3D-сборки шасси</span>
+              <span id="car-loader-pct" class="tabular-nums">0%</span>
+            </div>
+            <div class="car-loader-track">
+              <div class="car-loader-bar" id="car-loader-bar"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Стартовый Hero-слой (плавно уходит при начале скролла) -->
+        <div class="hero-overlay" id="hero-overlay">
+          <div class="hero-copy">
+            <a href="#contacts" class="chip appear" style="--delay: 0s">
+              <span class="chip-dot" aria-hidden="true"></span>
+              <span class="chip-text">Москва · 3-й Силикатный пр., 10 · Открыто до 22:00</span>
+              <span class="chip-arrow" aria-hidden="true">→</span>
+            </a>
+
+            <h1 class="hero-title appear" style="--delay: 0.08s">
+              Ваш автомобиль.<br>Инженерная <span class="text-crimson">точность.</span>
+            </h1>
+
+            <p class="hero-sub appear" style="--delay: 0.14s">
+              Профильный техцентр для немецких, британских и премиальных электромобилей.
+              Дилерская диагностика, моторика, тормоза и софт — с фотоотчётом каждого узла.
+            </p>
+
+            <div class="hero-actions appear" style="--delay: 0.2s">
+              <button type="button" class="btn btn-crimson btn-lg" data-open-booking>
+                Записаться в сервис
+              </button>
+              <button
+                type="button"
+                class="btn-sound"
+                id="btn-ambient-sound"
+                aria-pressed="false"
+                aria-label="Включить звук двигателя в студии"
+                title="Звук двигателя в боксе"
+              >
+                <span class="sound-eq" aria-hidden="true">
+                  <i></i><i></i><i></i><i></i>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <div class="scroll-cue appear" style="--delay: 0.28s">
+            <span class="scroll-cue-line" aria-hidden="true"></span>
+            <span>Прокрутите вниз — автомобиль разберётся по узлам</span>
+            <span class="scroll-cue-arrow" aria-hidden="true">↓</span>
+          </div>
+        </div>
+
+        <!-- Инженерный HUD во время разбора (22% — 100%) -->
+        <div class="explode-hud" id="explode-hud">
+          <div class="chapters-stack">
+            <article class="chapter-card" data-chapter="0">
+              <div class="chapter-kicker">
+                <span class="chapter-idx tabular-nums">01 / 03</span>
+                <span>ДВС И ТУРБОНАДДУВ</span>
+              </div>
+              <h2 class="chapter-title">Силовая установка и охлаждение</h2>
+              <p class="chapter-desc">
+                Видеоэндоскопия цилиндров, замена цепей ГРМ и маслосъёмных колпачков,
+                ремонт турбин и опрессовка впуска под давлением с замером компрессии.
+              </p>
+              <div class="chapter-meta">
+                <span>От 18 500 ₽</span>
+                <button type="button" class="chapter-action" data-open-booking data-service="Эндоскопия и диагностика ДВС">Записаться на диагностику ДВС →</button>
+              </div>
+            </article>
+
+            <article class="chapter-card" data-chapter="1">
+              <div class="chapter-kicker">
+                <span class="chapter-idx tabular-nums">02 / 03</span>
+                <span>ХОДОВАЯ И ТОРМОЗА</span>
+              </div>
+              <h2 class="chapter-title">Подвеска, диски и суппорты</h2>
+              <p class="chapter-desc">
+                Стенд 3D сход-развал Hunter HawkEye, замена пневмобаллонов и активных
+                стабилизаторов, апгрейд тормозных систем и замер биения дисков индикатором.
+              </p>
+              <div class="chapter-meta">
+                <span>От 5 400 ₽</span>
+                <button type="button" class="chapter-action" data-open-booking data-service="3D сход-развал и ревизия тормозов">Проверить ходовую →</button>
+              </div>
+            </article>
+
+            <article class="chapter-card" data-chapter="2">
+              <div class="chapter-kicker">
+                <span class="chapter-idx tabular-nums">03 / 03</span>
+                <span>КУЗОВ, САЛОН И ЭЛЕКТРИКА</span>
+              </div>
+              <h2 class="chapter-title">Полный инжиниринг и софт</h2>
+              <p class="chapter-desc">
+                Диагностика CAN/FlexRay-шин, калибровка камер и радаров ADAS после ремонта,
+                шумоизоляция дверей и комплексная подготовка авто к сезону.
+              </p>
+              <div class="chapter-meta">
+                <span>От 4 500 ₽</span>
+                <button type="button" class="chapter-action" data-open-booking data-service="Комплексная диагностика 142 пункта">Комплексная проверка →</button>
+              </div>
+            </article>
+          </div>
+
+          <!-- Нижняя панель управления 3D-сценой -->
+          <div class="hud-controls">
+            <div class="hud-slider-wrap">
+              <label for="explode-range" class="hud-label">
+                <span>Разбор</span>
+                <strong id="explode-pct" class="tabular-nums">0%</strong>
+              </label>
+              <input type="range" id="explode-range" class="hud-range" min="0" max="100" value="0" aria-label="Степень разбора автомобиля">
+            </div>
+
+            <div class="hud-divider" aria-hidden="true"></div>
+
+            <div class="hud-swatches" role="group" aria-label="Цвет кузова">
+              <button type="button" class="swatch-btn is-active" data-paint="carmine" title="Карминно-красный">
+                <span class="swatch-dot" style="background:#C81020"></span>
+                <span>Кармин</span>
+              </button>
+              <button type="button" class="swatch-btn" data-paint="graphite" title="Графитовый металлик">
+                <span class="swatch-dot" style="background:#2A2E39"></span>
+                <span>Графит</span>
+              </button>
+              <button type="button" class="swatch-btn" data-paint="titanium" title="Титановое серебро">
+                <span class="swatch-dot" style="background:#D4D8E0"></span>
+                <span>Титан</span>
+              </button>
+            </div>
+
+            <div class="hud-divider" aria-hidden="true"></div>
+
+            <button type="button" class="hud-orbit-btn" id="btn-orbit-toggle" aria-pressed="false">
+              <span class="orbit-dot" aria-hidden="true"></span>
+              <span>Осмотр 360°</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         СЕКЦИЯ 2: МАНИФЕСТ С ПОДСВЕТКОЙ ПРИ СКРОЛЛЕ + ТИКЕР МАРОК
+         ================================================================= -->
+    <section class="manifesto-section" id="manifesto">
+      <div class="container manifesto-wrap">
+        <p class="manifesto-p" data-active="true">
+          STAHL объединяет заводские регламенты, дилерскую телеметрию и <span class="hl">прозрачную смету</span> в одном техцентре на Силикатном проезде.
+        </p>
+        <p class="manifesto-p" data-active="false">
+          Мы показываем каждый снятый узел в боксе, присылаем видео замеров толщины дисков и <span class="hl">согласовываем работы</span> до того, как мастер возьмёт ключ.
+        </p>
+        <p class="manifesto-p" data-active="false">
+          Создан для владельцев, которые хотят обслуживать автомобиль <span class="hl">как инженерный механизм</span> — без навязанных услуг и догадок.
+        </p>
+      </div>
+
+      <!-- Бесконечный тикер поддерживаемых марок (mask-gradient как в simeon.sh) -->
+      <div class="ticker-shell" aria-label="Обслуживаемые марки автомобилей">
+        <div class="ticker-track">
+          <div class="ticker-group">
+            <span class="brand-pill">BMW</span>
+            <span class="brand-pill">MERCEDES-BENZ</span>
+            <span class="brand-pill">PORSCHE</span>
+            <span class="brand-pill">AUDI</span>
+            <span class="brand-pill">VOLKSWAGEN</span>
+            <span class="brand-pill">VOLVO</span>
+            <span class="brand-pill">LAND ROVER</span>
+            <span class="brand-pill">LEXUS</span>
+            <span class="brand-pill">LI AUTO</span>
+            <span class="brand-pill">ZEEKR</span>
+          </div>
+          <div class="ticker-group" aria-hidden="true">
+            <span class="brand-pill">BMW</span>
+            <span class="brand-pill">MERCEDES-BENZ</span>
+            <span class="brand-pill">PORSCHE</span>
+            <span class="brand-pill">AUDI</span>
+            <span class="brand-pill">VOLKSWAGEN</span>
+            <span class="brand-pill">VOLVO</span>
+            <span class="brand-pill">LAND ROVER</span>
+            <span class="brand-pill">LEXUS</span>
+            <span class="brand-pill">LI AUTO</span>
+            <span class="brand-pill">ZEEKR</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         СЕКЦИЯ 3: УСЛУГИ И ПРОЗРАЧНЫЙ РЕГЛАМЕНТ
+         ================================================================= -->
+    <section class="services-section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">РЕГЛАМЕНТ И ПРАЙС</span>
+            <h2 class="section-title">Работы с фиксированной сметой</h2>
+          </div>
+          <div class="selected-tray" id="selected-tray" hidden>
+            <span class="selected-tray-text">В заявке: <strong id="selected-count" class="tabular-nums">0</strong></span>
+            <button type="button" class="btn btn-crimson btn-sm" data-open-booking>Оформить запись</button>
+          </div>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Фильтр услуг">
+          <button type="button" class="filter-tab is-active" data-filter="all" role="tab" aria-selected="true">Все работы</button>
+          <button type="button" class="filter-tab" data-filter="engine" role="tab" aria-selected="false">ДВС и АКПП</button>
+          <button type="button" class="filter-tab" data-filter="chassis" role="tab" aria-selected="false">Ходовая и тормоза</button>
+          <button type="button" class="filter-tab" data-filter="electric" role="tab" aria-selected="false">Электрика и софт</button>
+          <button type="button" class="filter-tab" data-filter="maintenance" role="tab" aria-selected="false">ТО и диагностика</button>
+        </div>
+
+        <div class="services-grid" id="services-grid">
+          <article class="service-card" data-category="maintenance">
+            <div class="service-top">
+              <span class="service-tag">ТО И ДИАГНОСТИКА</span>
+              <span class="service-time tabular-nums">1.5 часа</span>
+            </div>
+            <h3 class="service-name">Комплексное ТО по регламенту</h3>
+            <p class="service-desc">Замена моторного масла и 4 фильтров, инспекция 48 точек подвески, сброс сервисных интервалов и электронная сервисная книга.</p>
+            <div class="service-foot">
+              <div class="service-price tabular-nums">от 9 800 ₽</div>
+              <button type="button" class="btn-add-service" data-service-name="Комплексное ТО по регламенту">+ В заявку</button>
+            </div>
+          </article>
+
+          <article class="service-card" data-category="maintenance">
+            <div class="service-top">
+              <span class="service-tag">ТО И ДИАГНОСТИКА</span>
+              <span class="service-time tabular-nums">1 час</span>
+            </div>
+            <h3 class="service-name">Диагностика по 142 пунктам</h3>
+            <p class="service-desc">Чтение блоков ISTA / ODIS / PIWIS / Xentry, проверка ЛКП, тест АКБ, замер остатка тормозных дисков и отчёт в Telegram.</p>
+            <div class="service-foot">
+              <div class="service-price tabular-nums">4 500 ₽</div>
+              <button type="button" class="btn-add-service" data-service-name="Диагностика по 142 пунктам">+ В заявку</button>
+            </div>
+          </article>
+
+          <article class="service-card" data-category="engine">
+            <div class="service-top">
+              <span class="service-tag">ДВС И АКПП</span>
+              <span class="service-time tabular-nums">2 часа</span>
+            </div>
+            <h3 class="service-name">Видеоэндоскопия и замер компрессии</h3>
+            <p class="service-desc">Осмотр стенок цилиндров, клапанов и поршней HD-эндоскопом с сохранением снимков для владельца или перед покупкой авто.</p>
+            <div class="service-foot">
+              <div class="service-price tabular-nums">от 6 900 ₽</div>
+              <button type="button" class="btn-add-service" data-service-name="Видеоэндоскопия и замер компрессии">+ В заявку</button>
+            </div>
+          </article>
+
+          <article class="service-card" data-category="engine">
+            <div class="service-top">
+              <span class="service-tag">ДВС И АКПП</span>
+              <span class="service-time tabular-nums">1–2 дня</span>
+            </div>
+            <h3 class="service-name">Замена цепей ГРМ и фазорегуляторов</h3>
+            <p class="service-desc">Профильные моторы BMW B48/B58/N63, VAG EA888/3.0 TFSI и Mercedes M276. Специнструмент фиксации валов, оригинальные комплекты.</p>
+            <div class="service-foot">
+              <div class="service-price tabular-nums">от 48 000 ₽</div>
+              <button type="button" class="btn-add-service" data-service-name="Замена цепей ГРМ и фазорегуляторов">+ В заявку</button>
+            </div>
+          </article>
+
+          <article class="service-card" data-category="engine">
+            <div class="service-top">
+              <span class="service-tag">ДВС И АКПП</span>
+              <span class="service-time tabular-nums">2.5 часа</span>
+            </div>
+            <h3 class="service-name">Аппаратное обслуживание АКПП ZF / DSG</h3>
+            <p class="service-desc">Замена поддона-фильтра и масла с выставлением теплового уровня по сканеру при 35–40 °C, сброс адаптаций мехатроника.</p>
+            <div class="service-foot">
+              <div class="service-price tabular-nums">от 22 400 ₽</div>
+              <button type="button" class="btn-add-service" data-service-name="Аппаратное обслуживание АКПП ZF / DSG">+ В заявку</button>
+            </div>
+          </article>
+
+          <article class="service-card" data-category="chassis">
+            <div class="service-top">
+              <span class="service-tag">ХОДОВАЯ И ТОРМОЗА</span>
+              <span class="service-time tabular-nums">1 час</span>
+            </div>
+            <h3 class="service-name">3D сход-развал Hunter HawkEye</h3>
+            <p class="service-desc">Регулировка углов на двух осях с нагрузочными балластами по стандарту производителя и распечаткой «до / после».</p>
+            <div class="service-foot">
+              <div class="service-price tabular-nums">5 400 ₽</div>
+              <button type="button" class="btn-add-service" data-service-name="3D сход-развал Hunter HawkEye">+ В заявку</button>
+            </div>
+          </article>
+
+          <article class="service-card" data-category="chassis">
+            <div class="service-top">
+              <span class="service-tag">ХОДОВАЯ И ТОРМОЗА</span>
+              <span class="service-time tabular-nums">2 часа</span>
+            </div>
+            <h3 class="service-name">Ревизия тормозной системы и дисков</h3>
+            <p class="service-desc">Замена дисков и колодок, обслуживание направляющих, замер биения ступицы микрометром, прокачка жидкости DOT 4 LV.</p>
+            <div class="service-foot">
+              <div class="service-price tabular-nums">от 7 200 ₽</div>
+              <button type="button" class="btn-add-service" data-service-name="Ревизия тормозной системы">+ В заявку</button>
+            </div>
+          </article>
+
+          <article class="service-card" data-category="electric">
+            <div class="service-top">
+              <span class="service-tag">ЭЛЕКТРИКА И СОФТ</span>
+              <span class="service-time tabular-nums">3 часа</span>
+            </div>
+            <h3 class="service-name">Чип-тюнинг Stage 1 и настройка на стенде</h3>
+            <p class="service-desc">Индивидуальная калибровка ЭБУ и АКПП без удаления экологии, снятие логов детонации и замеры разгона до и после.</p>
+            <div class="service-foot">
+              <div class="service-price tabular-nums">от 29 000 ₽</div>
+              <button type="button" class="btn-add-service" data-service-name="Чип-тюнинг Stage 1">+ В заявку</button>
+            </div>
+          </article>
+
+          <article class="service-card" data-category="electric">
+            <div class="service-top">
+              <span class="service-tag">ЭЛЕКТРИКА И СОФТ</span>
+              <span class="service-time tabular-nums">2 часа</span>
+            </div>
+            <h3 class="service-name">Русификация, CarPlay и калибровка ADAS</h3>
+            <p class="service-desc">Прошивка мультимедиа (Li Auto, Zeekr, BMW iDrive, MBUX), активация скрытых ассистентов и юстировка камер кругового обзора.</p>
+            <div class="service-foot">
+              <div class="service-price tabular-nums">от 14 000 ₽</div>
+              <button type="button" class="btn-add-service" data-service-name="Русификация и калибровка ADAS">+ В заявку</button>
+            </div>
+          </article>
+        </div>
+
+        <div class="warranty-strip">
+          <span class="warranty-badge">ГАРАНТИЯ STAHL</span>
+          <p>24 месяца или 40 000 км на все слесарные работы и установленные оригинальные комплектующие — фиксируется в заказ-наряде.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         СЕКЦИЯ 4: ЦИФРОВАЯ КАРТА СЕРВИСА И ДИНОСТЕНД (В ДУХЕ ДАШБОРДОВ SIMEON)
+         ================================================================= -->
+    <section class="telemetry-section" id="diagnostics">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">STAHL LIVE TELEMETRY</span>
+            <h2 class="section-title">Цифровая карта автомобиля и диностенд</h2>
+          </div>
+          <p class="section-note">Пример отчёта, который клиент получает после диагностики и настройки в боксе.</p>
+        </div>
+
+        <div class="telemetry-window">
+          <div class="telemetry-topbar">
+            <div class="telemetry-brand">
+              <span class="telemetry-dot"></span>
+              <span>STAHL OS · БОКС №2</span>
+            </div>
+            <div class="car-switcher" role="tablist" aria-label="Выбор автомобиля в боксе">
+              <button type="button" class="car-tab is-active" data-car="bmw" role="tab" aria-selected="true">BMW M340i G20</button>
+              <button type="button" class="car-tab" data-car="porsche" role="tab" aria-selected="false">Porsche Macan S</button>
+              <button type="button" class="car-tab" data-car="audi" role="tab" aria-selected="false">Audi Q8 55 TFSI</button>
+            </div>
+          </div>
+
+          <div class="telemetry-body">
+            <!-- Левая панель: 142-пунктовый чек-лист -->
+            <div class="telemetry-checklist">
+              <div class="panel-head">
+                <span class="panel-title">Чек-лист приёмки · 142 точки</span>
+                <span class="panel-badge" id="telemetry-vin">WBA5U91000FK4821</span>
+              </div>
+              <ul class="check-list" id="telemetry-list">
+                <!-- Заполняется из app.js -->
+              </ul>
+              <div class="checklist-summary">
+                <span>Вердикт мастера-приёмщика:</span>
+                <strong id="telemetry-verdict">Узлы в допуске, рекомендована замена передних колодок через 4 000 км</strong>
+              </div>
+            </div>
+
+            <!-- Правая панель: Canvas-график диностенда -->
+            <div class="telemetry-dyno">
+              <div class="panel-head">
+                <div>
+                  <span class="panel-title">Диностенд · Кривая мощности и момента</span>
+                  <div class="dyno-subtitle" id="dyno-subtitle">B58B30O1 · 3.0L TwinPower Turbo · АИ-100</div>
+                </div>
+                <div class="dyno-mode-switch" role="group" aria-label="Режим калибровки">
+                  <button type="button" class="dyno-btn" data-dyno="stock">Stock</button>
+                  <button type="button" class="dyno-btn is-active" data-dyno="stage1">STAHL Stage 1</button>
+                </div>
+              </div>
+
+              <div class="dyno-metrics">
+                <div class="dyno-stat">
+                  <span class="dyno-stat-label">Мощность</span>
+                  <strong class="dyno-stat-val tabular-nums" id="dyno-hp">462 л.с.</strong>
+                  <span class="dyno-stat-delta tabular-nums" id="dyno-hp-delta">+88 л.с.</span>
+                </div>
+                <div class="dyno-stat">
+                  <span class="dyno-stat-label">Крутящий момент</span>
+                  <strong class="dyno-stat-val tabular-nums" id="dyno-nm">635 Н·м</strong>
+                  <span class="dyno-stat-delta tabular-nums" id="dyno-nm-delta">+135 Н·м</span>
+                </div>
+                <div class="dyno-stat">
+                  <span class="dyno-stat-label">0–100 км/ч</span>
+                  <strong class="dyno-stat-val tabular-nums" id="dyno-accel">3.6 с</strong>
+                  <span class="dyno-stat-delta tabular-nums" id="dyno-accel-delta">-0.8 с</span>
+                </div>
+              </div>
+
+              <div class="dyno-canvas-wrap">
+                <canvas id="dyno-canvas" aria-label="График мощности и крутящего момента на диностенде"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         СЕКЦИЯ 5: ОТЗЫВЫ ВЛАДЕЛЬЦЕВ
+         ================================================================= -->
+    <section class="reviews-section" id="reviews">
+      <div class="container">
+        <div class="reviews-head">
+          <div>
+            <span class="section-eyebrow">РЕПУТАЦИЯ В МОСКВЕ</span>
+            <h2 class="section-title">Отзывы владельцев</h2>
+          </div>
+
+          <div class="rating-summary">
+            <div class="rating-score">
+              <strong class="tabular-nums">4.9</strong>
+              <span>/ 5.0 · 598 отзывов</span>
+            </div>
+            <div class="rating-sources">
+              <button type="button" class="source-pill is-active" data-review-source="all">Все площадки</button>
+              <button type="button" class="source-pill" data-review-source="yandex">Яндекс Карты · 4.9 (318)</button>
+              <button type="button" class="source-pill" data-review-source="2gis">2ГИС · 4.9 (194)</button>
+              <button type="button" class="source-pill" data-review-source="drive2">Drive2 · 5.0 (86)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="reviews-grid" id="reviews-grid">
+          <article class="review-card" data-source="yandex">
+            <div class="review-top">
+              <div>
+                <h3 class="review-author">Дмитрий В.</h3>
+                <span class="review-car">BMW X5 G05 40i · 2021</span>
+              </div>
+              <span class="review-rating tabular-nums">5.0 ★</span>
+            </div>
+            <p class="review-text">
+              Приехал на плановое ТО-60 с подозрением на стук в передней подвеске. Через час прислали видео с подъёмника: люфт в поперечном рычаге и износ тормозных шлангов. Поменяли в тот же день, лишнего не навязали, старые детали положили в багажник.
+            </p>
+            <div class="review-foot">
+              <span class="review-order">Заказ-наряд #4812 · Яндекс Карты</span>
+              <span class="review-date">Ноябрь 2026</span>
+            </div>
+          </article>
+
+          <article class="review-card" data-source="drive2">
+            <div class="review-top">
+              <div>
+                <h3 class="review-author">Артём К.</h3>
+                <span class="review-car">Audi S5 B9 · 2019</span>
+              </div>
+              <span class="review-rating tabular-nums">5.0 ★</span>
+            </div>
+            <p class="review-text">
+              Делал эндоскопию и замену рокеров плюс Stage 1 на 100-м бензине. Очень редкий для Москвы сервис, где моторист спокойно объясняет логи коррекции зажигания и показывает график со стенда без сказок про «+150 сил за 15 минут».
+            </p>
+            <div class="review-foot">
+              <span class="review-order">Заказ-наряд #4790 · Drive2</span>
+              <span class="review-date">Ноябрь 2026</span>
+            </div>
+          </article>
+
+          <article class="review-card" data-source="2gis">
+            <div class="review-top">
+              <div>
+                <h3 class="review-author">Екатерина С.</h3>
+                <span class="review-car">Mercedes-Benz GLC 300 · 2022</span>
+              </div>
+              <span class="review-rating tabular-nums">5.0 ★</span>
+            </div>
+            <p class="review-text">
+              После лёгкого бордюра начало тянуть руль вправо. Сделали 3D сход-развал на Hunter, откалибровали радар дистроника и сразу проверили толщину дисков. Очень чистая ремзона и понятный счёт, по времени уложились ровно в час.
+            </p>
+            <div class="review-foot">
+              <span class="review-order">Заказ-наряд #4744 · 2ГИС</span>
+              <span class="review-date">Октябрь 2026</span>
+            </div>
+          </article>
+
+          <article class="review-card" data-source="yandex">
+            <div class="review-top">
+              <div>
+                <h3 class="review-author">Илья М.</h3>
+                <span class="review-car">Porsche Cayenne 9Y0 · 2020</span>
+              </div>
+              <span class="review-rating tabular-nums">5.0 ★</span>
+            </div>
+            <p class="review-text">
+              Меняли масло в ZF 8HP и в раздатке, плюс обслуживали панорамную крышу. Всё строго по температуре через PIWIS, без спешки. Нашли мелкую течь помпы на ранней стадии — сэкономили мне эвакуатор перед поездкой в Сочи.
+            </p>
+            <div class="review-foot">
+              <span class="review-order">Заказ-наряд #4701 · Яндекс Карты</span>
+              <span class="review-date">Октябрь 2026</span>
+            </div>
+          </article>
+
+          <article class="review-card" data-source="2gis">
+            <div class="review-top">
+              <div>
+                <h3 class="review-author">Максим Р.</h3>
+                <span class="review-car">Li Auto L9 · 2024</span>
+              </div>
+              <span class="review-rating tabular-nums">5.0 ★</span>
+            </div>
+            <p class="review-text">
+              Искал техцентр в СЗАО, кто реально понимает в последовательных гибридах, а не просто сбрасывает ошибки. Сделали ТО генератора, обновили софт, выставили углы колёс и проверили контур охлаждения батареи.
+            </p>
+            <div class="review-foot">
+              <span class="review-order">Заказ-наряд #4658 · 2ГИС</span>
+              <span class="review-date">Сентябрь 2026</span>
+            </div>
+          </article>
+
+          <article class="review-card" data-source="drive2">
+            <div class="review-top">
+              <div>
+                <h3 class="review-author">Никита Л.</h3>
+                <span class="review-car">Volkswagen Touareg CR · 2021</span>
+              </div>
+              <span class="review-rating tabular-nums">4.9 ★</span>
+            </div>
+            <p class="review-text">
+              Заезжал на комплексную проверку перед покупкой. 142 пункта заняли около часа с копейками: нашли скрученный пробег в блоке коробки и подкрас заднего крыла. От покупки отказался, в итоге пригнал им другой экземпляр — и обслуживаюсь здесь.
+            </p>
+            <div class="review-foot">
+              <span class="review-order">Заказ-наряд #4619 · Drive2</span>
+              <span class="review-date">Сентябрь 2026</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         СЕКЦИЯ 6: НИЖНИЙ АСИММЕТРИЧНЫЙ CTA + КАРТОЧКА ТЕХЦЕНТРА МОСКВЫ
+         ================================================================= -->
+    <section class="cta-section" id="contacts">
+      <div class="cta-glow" aria-hidden="true"></div>
+      <div class="container cta-grid">
+        <div class="cta-copy">
+          <span class="section-eyebrow">ЗАПИСЬ В БОКС · СЗАО</span>
+          <h2 class="cta-title">Запишитесь на диагностику сегодня</h2>
+          <p class="cta-desc">
+            При первом визите или проведении планового ТО компьютерная диагностика систем и осмотр ходовой — бесплатно.
+            Фиксируем стоимость работ до заезда в бокс.
+          </p>
+          <div class="cta-actions">
+            <button type="button" class="btn btn-crimson btn-lg" data-open-booking>Записаться онлайн</button>
+          </div>
+        </div>
+
+        <div class="hub-card">
+          <div class="hub-head">
+            <div>
+              <div class="hub-status">
+                <span class="live-dot" aria-hidden="true"></span>
+                <span>Открыто сейчас · 09:00 — 22:00 ежедневно</span>
+              </div>
+              <h3 class="hub-address">Москва, 3-й Силикатный проезд, 10, стр. 2</h3>
+              <p class="hub-metro">м. Полежаевская / Хорошёвская · 7 минут от ТТК и Звенигородского шоссе</p>
+            </div>
+            <button type="button" class="btn-copy-addr" id="btn-copy-addr" data-addr="Москва, 3-й Силикатный проезд, 10, стр. 2">
+              Копировать адрес
+            </button>
+          </div>
+
+          <!-- Архитектурная векторная схема расположения и подъезда -->
+          <div class="hub-map" aria-hidden="true">
+            <svg viewBox="0 0 640 220" fill="none" class="hub-map-svg">
+              <defs>
+                <pattern id="stahlGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+                  <path d="M 24 0 L 0 0 0 24" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+                </pattern>
+                <radialGradient id="pinGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="rgba(225,29,42,0.55)"/>
+                  <stop offset="100%" stop-color="rgba(225,29,42,0)"/>
+                </radialGradient>
+              </defs>
+              <rect width="640" height="220" fill="url(#stahlGrid)"/>
+              <!-- Дороги и развязки -->
+              <path d="M 0 165 Q 200 155 340 110 T 640 72" stroke="rgba(255,255,255,0.14)" stroke-width="10" stroke-linecap="round"/>
+              <path d="M 110 0 L 145 220" stroke="rgba(255,255,255,0.10)" stroke-width="6"/>
+              <path d="M 480 0 L 455 220" stroke="rgba(255,255,255,0.08)" stroke-width="5"/>
+              <path d="M 135 152 L 325 102" stroke="#E11D2A" stroke-width="2.5" stroke-dasharray="6 5"/>
+              <!-- Подписи магистралей -->
+              <text x="28" y="150" fill="rgba(255,255,255,0.45)" font-family="JetBrains Mono, monospace" font-size="10">ЗВЕНИГОРОДСКОЕ Ш.</text>
+              <text x="492" y="34" fill="rgba(255,255,255,0.45)" font-family="JetBrains Mono, monospace" font-size="10">ТТК · 7 МИН</text>
+              <text x="155" y="198" fill="rgba(255,255,255,0.45)" font-family="JetBrains Mono, monospace" font-size="10">М. ПОЛЕЖАЕВСКАЯ</text>
+              <!-- Маркер STAHL -->
+              <circle cx="325" cy="102" r="46" fill="url(#pinGlow)"/>
+              <circle cx="325" cy="102" r="14" fill="rgba(225,29,42,0.22)" stroke="#E11D2A" stroke-width="1.5"/>
+              <circle cx="325" cy="102" r="5.5" fill="#E11D2A"/>
+              <rect x="346" y="84" width="142" height="34" rx="4" fill="#14141A" stroke="rgba(225,29,42,0.5)"/>
+              <text x="357" y="105" fill="#F7F7F9" font-family="Manrope, sans-serif" font-weight="700" font-size="12">STAHL · 6 БОКСОВ</text>
+            </svg>
+          </div>
+
+          <div class="hub-stats">
+            <div class="hub-stat">
+              <strong class="tabular-nums">12 лет</strong>
+              <span>опыт команды</span>
+            </div>
+            <div class="hub-stat">
+              <strong class="tabular-nums">6 постов</strong>
+              <span>2 свободны сегодня</span>
+            </div>
+            <div class="hub-stat">
+              <strong class="tabular-nums">4 800+</strong>
+              <span>обслуженных авто</span>
+            </div>
+            <div class="hub-stat">
+              <strong class="tabular-nums">24 мес.</strong>
+              <span>гарантия по договору</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =================================================================
+       ФУТЕР (В ЭСТЕТИКЕ SIMEON.SH)
+       ================================================================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-row">
+        <a href="#top" class="brand" aria-label="STAHL Moscow">
+          <svg class="brand-mark" viewBox="0 0 46 21" fill="none" aria-hidden="true">
+            <polygon points="6,2 24,2 18,19 0,19" fill="#F7F7F9"/>
+            <polygon points="28,2 46,2 40,19 22,19" fill="#E11D2A"/>
+          </svg>
+          <span class="brand-word">STAHL <span class="brand-city">MSK</span></span>
+        </a>
+
+        <nav class="footer-nav" aria-label="Навигация в подвале">
+          <a href="#hero-stage">3D-разбор</a>
+          <a href="#services">Услуги</a>
+          <a href="#diagnostics">Диагностика</a>
+          <a href="#reviews">Отзывы</a>
+          <a href="#contacts">Контакты</a>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 STAHL Moscow · Инженерный автосервис · 3-й Силикатный пр., 10</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =================================================================
+       НАТИВНЫЙ ДИАЛОГ ЗАПИСИ (В ДУХЕ WAITLIST DIALOG SIMEON.SH)
+       ================================================================= -->
+  <dialog class="booking-dialog" id="booking-dialog" aria-labelledby="booking-title">
+    <button type="button" class="dialog-close" id="dialog-close" aria-label="Закрыть окно">✕</button>
+
+    <div class="dialog-panel" id="booking-form-wrap">
+      <div class="dialog-kicker">
+        <span class="chip-dot" aria-hidden="true"></span>
+        <span>ЗАПИСЬ В ТЕХЦЕНТР STAHL</span>
+      </div>
+      <h2 class="dialog-title" id="booking-title">Забронировать подъёмник</h2>
+      <p class="dialog-desc">Оставьте контакты и марку автомобиля — мастер-приёмщик перезвонит за 10 минут и подготовит предварительную смету.</p>
+
+      <form id="booking-form" class="dialog-form" novalidate>
+        <div class="form-field">
+          <label for="inp-name">Ваше имя</label>
+          <input type="text" id="inp-name" name="name" placeholder="Алексей" required autocomplete="name">
+        </div>
+
+        <div class="form-field">
+          <label for="inp-phone">Телефон</label>
+          <input type="tel" id="inp-phone" name="phone" placeholder="+7 (999) 123-45-67" required autocomplete="tel">
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="inp-car">Автомобиль</label>
+            <input type="text" id="inp-car" name="car" placeholder="BMW X5 G05" required>
+          </div>
+          <div class="form-field">
+            <label for="inp-time">Желаемое время</label>
+            <select id="inp-time" name="time">
+              <option value="Сегодня (ближайшее)">Сегодня (ближайшее)</option>
+              <option value="Завтра, 10:00 — 13:00">Завтра, 10:00 — 13:00</option>
+              <option value="Завтра, 14:00 — 18:00">Завтра, 14:00 — 18:00</option>
+              <option value="В выходные">В выходные</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="inp-service">Работы или жалоба</label>
+          <input type="text" id="inp-service" name="service" placeholder="Диагностика по 142 пунктам / ТО">
+        </div>
+
+        <div class="form-error" id="booking-error" hidden></div>
+
+        <button type="submit" class="btn btn-crimson btn-lg btn-full">Подтвердить запись</button>
+      </form>
+    </div>
+
+    <div class="dialog-panel dialog-success" id="booking-success" hidden>
+      <div class="success-badge">ЗАЯВКА ПРИНЯТА</div>
+      <h2 class="dialog-title">Запись <span id="booking-order-id" class="tabular-nums text-crimson">STH-2026-409</span></h2>
+      <p class="dialog-desc" id="booking-success-desc">
+        Бокс предварительно зарезервирован. Мастер-приёмщик свяжется с вами в течение 10 минут для подтверждения времени.
+      </p>
+      <div class="success-box">
+        <div><strong>Адрес:</strong> Москва, 3-й Силикатный пр., 10, стр. 2</div>
+        <div><strong>Режим:</strong> Ежедневно с 09:00 до 22:00</div>
+      </div>
+      <div class="success-actions">
+        <button type="button" class="btn btn-crimson btn-lg" id="btn-success-done">Готово</button>
+        <button type="button" class="btn btn-glass btn-lg" id="btn-success-copy" data-addr="Москва, 3-й Силикатный проезд, 10, стр. 2">Скопировать адрес</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

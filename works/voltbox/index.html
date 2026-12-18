@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VOLTBOX — Техцентр электромобилей, гибридов и автоэлектрики в Москве</title>
+  <meta name="description" content="Сервисный центр VOLTBOX в Москве (ул. Рябиновая, 43А): диагностика и балансировка высоковольтных батарей 800V, ТО Zeekr, Li Auto, Tesla, Voyah, BYD, русификация, впайка SIM, магазин EV-оборудования.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Industrial Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand-logo" aria-label="VOLTBOX — на главную">
+        <svg class="brand-mark" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="0.75" y="0.75" width="30.5" height="30.5" fill="#111315" stroke="#111315" stroke-width="1.5"/>
+          <path d="M17.5 5L9.5 17.5H15.5L14 27L22.5 14H16.5L17.5 5Z" fill="#C8FF00"/>
+          <rect x="3" y="3" width="3" height="1" fill="#FF4D00"/>
+          <rect x="26" y="28" width="3" height="1" fill="#C8FF00"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">VOLTBOX</span>
+          <span class="brand-sub">EV // HV SERVICE MSK</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="#diagnostics" class="nav-link">Диагностика</a>
+        <a href="#calculator" class="nav-link">Калькулятор ТО</a>
+        <a href="#bays" class="nav-link">Посты</a>
+        <a href="#shop" class="nav-link">Магазин</a>
+        <a href="#cases" class="nav-link">Кейсы</a>
+        <a href="#contacts" class="nav-link">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="bay-status-pill" title="Текущая загрузка техцентра">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="mono-label">4 ПОСТА // ОНЛАЙН</span>
+        </div>
+
+        <button type="button" class="btn-icon-cart" id="openCartBtn" aria-label="Открыть корзину">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M2 3H4.5L6.5 13.5H16.5L18.5 6H5.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/>
+            <circle cx="7.5" cy="17" r="1.4" fill="currentColor"/>
+            <circle cx="15.5" cy="17" r="1.4" fill="currentColor"/>
+          </svg>
+          <span class="cart-label">Корзина</span>
+          <span class="cart-badge tabular" id="cartCountBadge">0</span>
+        </button>
+
+        <button type="button" class="btn btn-primary btn-sm header-cta" data-open-booking>
+          Записаться
+        </button>
+
+        <button type="button" class="burger-btn" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileDrawer">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" hidden>
+    <div class="mobile-drawer-inner">
+      <div class="mobile-drawer-meta">
+        <span class="mono-tag">МОСКВА // РЯБИНОВАЯ, 43А</span>
+        <span class="mono-tag status-online">4 ПОСТА // ОНЛАЙН</span>
+      </div>
+      <nav class="mobile-nav" aria-label="Мобильное меню">
+        <a href="#diagnostics" class="mobile-nav-link">01 / Диагностика и HV-симулятор</a>
+        <a href="#calculator" class="mobile-nav-link">02 / Калькулятор ТО</a>
+        <a href="#bays" class="mobile-nav-link">03 / Расписание постов</a>
+        <a href="#shop" class="mobile-nav-link">04 / Магазин EV-оборудования</a>
+        <a href="#cases" class="mobile-nav-link">05 / Кейсы и ремзона</a>
+        <a href="#contacts" class="mobile-nav-link">06 / Контакты</a>
+      </nav>
+      <div class="mobile-drawer-footer">
+        <a href="tel:+74956418820" class="mobile-phone tabular">+7 (495) 641-88-20</a>
+        <button type="button" class="btn btn-accent btn-block" data-open-booking>Записаться на сервис</button>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- Hero + 2D Canvas Battery Balancing Simulator -->
+    <section class="hero-section" id="diagnostics">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow-row">
+            <span class="code-chip">SYS // 400V–800V ARCHITECTURE</span>
+            <span class="code-chip">ZEEKR · LI AUTO · TESLA · VOYAH · BYD</span>
+          </div>
+
+          <h1 class="hero-title">
+            ТЕХЦЕНТР<br>
+            ЭЛЕКТРОМОБИЛЕЙ<br>
+            И ГИБРИДОВ
+          </h1>
+
+          <p class="hero-lead">
+            Инженерная диагностика высоковольтных батарей, балансировка ячеек, плановое ТО редукторов и ДВС-генераторов, русификация и телематика в Москве.
+          </p>
+
+          <div class="hero-cta-row">
+            <button type="button" class="btn btn-primary" data-open-booking>
+              Записаться в бокс
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.6"/>
+              </svg>
+            </button>
+            <a href="#calculator" class="btn btn-outline">Рассчитать ТО</a>
+          </div>
+
+          <div class="hero-specs-grid">
+            <div class="spec-cell">
+              <span class="spec-label">ДИАПАЗОН HV</span>
+              <strong class="spec-value tabular">350–880 V</strong>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-label">ТОЧНОСТЬ БАЛАНСА</span>
+              <strong class="spec-value tabular">&lt; 4 mV</strong>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-label">ПОРТОВ ЗАРЯДКИ</span>
+              <strong class="spec-value">GB/T · CCS2</strong>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-label">ГАРАНТИЯ РАБОТ</span>
+              <strong class="spec-value tabular">12 МЕС.</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2D Canvas Battery Simulator Panel -->
+        <div class="sim-panel" aria-label="Интерактивный симулятор балансировки высоковольтной батареи">
+          <div class="sim-header">
+            <div class="sim-title-group">
+              <span class="sim-kicker">TELEMETRY // BMS-24S LIVE MONITOR</span>
+              <h2 class="sim-title">Симулятор балансировки HV-батареи</h2>
+            </div>
+            <span class="sim-badge sim-badge-warn" id="simStateBadge">РАЗБАЛАНС</span>
+          </div>
+
+          <div class="sim-metrics-bar">
+            <div class="sim-metric">
+              <span class="metric-key">PACK VOLTAGE</span>
+              <span class="metric-val tabular" id="simPackVoltage">791.4 V</span>
+            </div>
+            <div class="sim-metric">
+              <span class="metric-key">MAX DELTA</span>
+              <span class="metric-val metric-warn tabular" id="simDelta">168 mV</span>
+            </div>
+            <div class="sim-metric">
+              <span class="metric-key">SOH</span>
+              <span class="metric-val tabular" id="simSoh">93.4%</span>
+            </div>
+            <div class="sim-metric">
+              <span class="metric-key">TEMP</span>
+              <span class="metric-val tabular" id="simTemp">31.8 °C</span>
+            </div>
+          </div>
+
+          <div class="canvas-wrap">
+            <canvas id="battery-sim" width="620" height="330" aria-label="График напряжения 24 ячеек и осциллограмма 800V батареи"></canvas>
+          </div>
+
+          <div class="sim-footer">
+            <div class="sim-legend">
+              <span class="legend-item"><i class="swatch swatch-lime"></i>Норма 3.84 V</span>
+              <span class="legend-item"><i class="swatch swatch-orange"></i>Отклонение ячеек</span>
+            </div>
+            <div class="sim-controls">
+              <button type="button" class="btn btn-accent btn-sm" id="balanceBtn">
+                Запустить балансировку
+              </button>
+              <button type="button" class="btn btn-dark-outline btn-sm" id="resetSimBtn" title="Смоделировать новый разбаланс">
+                Сброс
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Ticker -->
+    <div class="ticker-band" aria-hidden="true">
+      <div class="ticker-track">
+        <span>ZEEKR 001 / 009 // LI AUTO L7 / L9 // TESLA // VOYAH // BYD // 800V // SOH // GB/T</span>
+        <span>ZEEKR 001 / 009 // LI AUTO L7 / L9 // TESLA // VOYAH // BYD // 800V // SOH // GB/T</span>
+        <span>ZEEKR 001 / 009 // LI AUTO L7 / L9 // TESLA // VOYAH // BYD // 800V // SOH // GB/T</span>
+        <span>ZEEKR 001 / 009 // LI AUTO L7 / L9 // TESLA // VOYAH // BYD // 800V // SOH // GB/T</span>
+      </div>
+    </div>
+
+    <!-- Interactive Maintenance Calculator -->
+    <section class="section-block" id="calculator">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-index">01 // РЕГЛАМЕНТ И РАСЧЁТ</span>
+            <h2 class="section-title">Калькулятор ТО и диагностики</h2>
+          </div>
+          <p class="section-desc">
+            Выберите марку, текущий пробег и дополнительные работы — расчёт регламента, нормо-часов и стоимости обновляется мгновенно.
+          </p>
+        </div>
+
+        <div class="calc-grid">
+          <div class="calc-controls-card">
+            <!-- Brand Tabs -->
+            <div class="calc-group">
+              <label class="calc-label">01. ПЛАТФОРМА АВТОМОБИЛЯ</label>
+              <div class="brand-tabs" role="tablist" aria-label="Выбор марки автомобиля">
+                <button type="button" class="brand-tab is-active" role="tab" aria-selected="true" data-brand="zeekr">Zeekr</button>
+                <button type="button" class="brand-tab" role="tab" aria-selected="false" data-brand="liauto">Li Auto</button>
+                <button type="button" class="brand-tab" role="tab" aria-selected="false" data-brand="tesla">Tesla</button>
+                <button type="button" class="brand-tab" role="tab" aria-selected="false" data-brand="voyah">Voyah</button>
+                <button type="button" class="brand-tab" role="tab" aria-selected="false" data-brand="byd">BYD</button>
+              </div>
+            </div>
+
+            <!-- Mileage Slider -->
+            <div class="calc-group">
+              <div class="slider-head">
+                <label class="calc-label" for="mileageRange">02. ТЕКУЩИЙ ПРОБЕГ</label>
+                <span class="mileage-readout tabular" id="mileageValue">40 000 км</span>
+              </div>
+              <input type="range" id="mileageRange" class="range-input" min="10000" max="150000" step="5000" value="40000">
+              <div class="range-scale tabular">
+                <span>10 000 км</span>
+                <span>50 000 км</span>
+                <span>100 000 км</span>
+                <span>150 000 км</span>
+              </div>
+            </div>
+
+            <!-- Additional Options -->
+            <div class="calc-group">
+              <span class="calc-label">03. ДОПОЛНИТЕЛЬНЫЕ РАБОТЫ И СОФТ</span>
+              <div class="addon-list">
+                <label class="addon-item">
+                  <input type="checkbox" class="addon-checkbox" value="rus" data-name="Русификация мультимедиа" data-price="18500" data-hours="2.0">
+                  <span class="addon-box" aria-hidden="true"></span>
+                  <span class="addon-text">
+                    <strong>Русификация мультимедиа</strong>
+                    <small>Локализация интерфейса, навигация, голосовые пакеты</small>
+                  </span>
+                  <span class="addon-price tabular">+18 500 ₽</span>
+                </label>
+
+                <label class="addon-item">
+                  <input type="checkbox" class="addon-checkbox" value="sim" data-name="Впайка SIM-карты" data-price="14900" data-hours="2.5">
+                  <span class="addon-box" aria-hidden="true"></span>
+                  <span class="addon-text">
+                    <strong>Впайка SIM-карты</strong>
+                    <small>Разборка блока T-Box, установка eSIM/nano-SIM, тест LTE</small>
+                  </span>
+                  <span class="addon-price tabular">+14 900 ₽</span>
+                </label>
+
+                <label class="addon-item">
+                  <input type="checkbox" class="addon-checkbox" value="air" data-name="Калибровка пневмоподвески" data-price="6500" data-hours="1.0">
+                  <span class="addon-box" aria-hidden="true"></span>
+                  <span class="addon-text">
+                    <strong>Калибровка пневмоподвески</strong>
+                    <small>Выставление нулевых точек датчиков высоты и давления</small>
+                  </span>
+                  <span class="addon-price tabular">+6 500 ₽</span>
+                </label>
+
+                <label class="addon-item">
+                  <input type="checkbox" class="addon-checkbox" value="align" data-name="Сход-развал 3D" data-price="5800" data-hours="1.0">
+                  <span class="addon-box" aria-hidden="true"></span>
+                  <span class="addon-text">
+                    <strong>Сход-развал 3D</strong>
+                    <small>Геометрия двух осей с калибровкой угла поворота руля</small>
+                  </span>
+                  <span class="addon-price tabular">+5 800 ₽</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Summary Output Card -->
+          <aside class="calc-summary-card" aria-live="polite">
+            <div class="summary-top">
+              <span class="mono-kicker">СПЕЦИФИКАЦИЯ РАБОТ</span>
+              <span class="summary-brand-tag" id="calcBrandTag">ZEEKR</span>
+            </div>
+
+            <div class="reglament-box">
+              <span class="reg-label">РЕКОМЕНДУЕМЫЙ РЕГЛАМЕНТ</span>
+              <h3 class="reg-title" id="calcRegTitle">ТО-40: Редукторы + HV-контроль</h3>
+              <ul class="reg-list" id="calcRegItems"></ul>
+            </div>
+
+            <div class="summary-addons" id="calcSelectedAddonsWrap" hidden>
+              <span class="reg-label">ДОПОЛНИТЕЛЬНО ВЫБРАНО</span>
+              <ul class="reg-list" id="calcSelectedAddons"></ul>
+            </div>
+
+            <div class="summary-totals">
+              <div class="total-row">
+                <span>Трудоёмкость</span>
+                <strong class="tabular" id="calcTotalHours">3.0 ч</strong>
+              </div>
+              <div class="total-row total-price-row">
+                <span>Итого ориентировочно</span>
+                <strong class="tabular" id="calcTotalPrice">24 800 ₽</strong>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-accent btn-block" id="calcBookBtn">
+              Записаться на ТО
+            </button>
+            <p class="summary-note">
+              Точная смета фиксируется мастером-приёмщиком после входной компьютерной диагностики.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Service Bay Schedule -->
+    <section class="section-block section-dark" id="bays">
+      <div class="container">
+        <div class="section-head section-head-dark">
+          <div>
+            <span class="section-index">02 // ЗАГРУЗКА РЕМЗОНЫ НА СЕГОДНЯ</span>
+            <h2 class="section-title">Живое расписание постов</h2>
+          </div>
+          <div class="bays-legend">
+            <span class="bay-leg-item"><i class="dot-free"></i>Свободный слот (нажмите для записи)</span>
+            <span class="bay-leg-item"><i class="dot-busy"></i>Занято</span>
+          </div>
+        </div>
+
+        <div class="bays-grid" id="baysGrid">
+          <!-- Rendered / hydrated cleanly in JS or static + JS interactive -->
+        </div>
+      </div>
+    </section>
+
+    <!-- EV Equipment & Consumables Shop -->
+    <section class="section-block" id="shop">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-index">03 // СКЛАД И ОБОРУДОВАНИЕ</span>
+            <h2 class="section-title">Магазин EV-оборудования и расходников</h2>
+          </div>
+          <p class="section-desc">
+            Проверенные зарядные станции, силовые DC-адаптеры и оригинальные расходники в наличии на складе на Рябиновой, 43А.
+          </p>
+        </div>
+
+        <div class="shop-grid" id="shopGrid">
+          <!-- Product cards injected/bound via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Diagnostic Cases & Service Bay Photos -->
+    <section class="section-block section-bordered" id="cases">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-index">04 // ПРАКТИКА И РЕМЗОНА</span>
+            <h2 class="section-title">Кейсы диагностики и наш бокс</h2>
+          </div>
+          <p class="section-desc">
+            Реальные измерения по напряжению ячеек, термоменеджменту и восстановлению телематики на постах VOLTBOX.
+          </p>
+        </div>
+
+        <!-- Photo Showcase -->
+        <div class="photos-grid">
+          <figure class="photo-card">
+            <div class="photo-frame">
+              <img src="./assets/ev-bay.jpg" alt="Специализированный пост обслуживания электромобилей и подъёмник в техцентре VOLTBOX" loading="lazy">
+              <span class="photo-tag">BAY 01–04 // РЯБИНОВАЯ, 43А</span>
+            </div>
+            <figcaption class="photo-caption">
+              <strong>Изолированные HV-посты</strong>
+              <span>Диэлектрическое оснащение до 1000V, подъёмники для работы с батареями до 3.5 т и стенд 3D сход-развала.</span>
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card">
+            <div class="photo-frame">
+              <img src="./assets/ev-diagnostics.jpg" alt="Инженерная диагностика высоковольтной батареи и электроники в VOLTBOX" loading="lazy">
+              <span class="photo-tag">DIAGNOSTIC LAB // BMS &amp; CAN-FD</span>
+            </div>
+            <figcaption class="photo-caption">
+              <strong>Стенд осциллографии и BMS-анализа</strong>
+              <span>Чтение логов изоляции, поэлементная балансировка, перепрошивка блоков и ремонт блоков T-Box.</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Cases Grid -->
+        <div class="cases-grid">
+          <article class="case-card">
+            <div class="case-head">
+              <span class="case-id">CASE // VB-104</span>
+              <span class="case-brand">ZEEKR 001 (800V)</span>
+            </div>
+            <h3 class="case-title">Падение запаса хода и ограничение мощности после быстрой DC-зарядки</h3>
+            <p class="case-desc">
+              При входной диагностике выявлен разбаланс 14-й и 19-й секций (дельта 148 mV). Проведена поблочная балансировка и обновление ПО BMS.
+            </p>
+            <div class="case-telemetry tabular">
+              <div><span>ДО:</span> <strong>Δ 148 mV</strong></div>
+              <div><span>ПОСЛЕ:</span> <strong class="val-ok">Δ 3 mV</strong></div>
+              <div><span>ВРЕМЯ:</span> <strong>4.5 ч</strong></div>
+            </div>
+          </article>
+
+          <article class="case-card">
+            <div class="case-head">
+              <span class="case-id">CASE // VB-118</span>
+              <span class="case-brand">LI AUTO L9</span>
+            </div>
+            <h3 class="case-title">Потеря связи телематики, ошибка пневмоподвески после морозов</h3>
+            <p class="case-desc">
+              Выполнена впайка российской SIM в блок T-Box, осушение и продувка ресивера пневмосистемы, калибровка датчиков уровня кузова.
+            </p>
+            <div class="case-telemetry tabular">
+              <div><span>LTE:</span> <strong class="val-ok">СТАБИЛЬНО</strong></div>
+              <div><span>ПНЕВМА:</span> <strong class="val-ok">0.0 мм Δ</strong></div>
+              <div><span>ВРЕМЯ:</span> <strong>3.5 ч</strong></div>
+            </div>
+          </article>
+
+          <article class="case-card">
+            <div class="case-head">
+              <span class="case-id">CASE // VB-127</span>
+              <span class="case-brand">VOYAH FREE</span>
+            </div>
+            <h3 class="case-title">Гул заднего редуктора на 65 000 км и утечка изоляции контура подогрева</h3>
+            <p class="case-desc">
+              Заменено масло обоих редукторов с промывкой магнитных пробок, заменён клапан трёхходового контура термоменеджмента, тест изоляции 500 МΩ+.
+            </p>
+            <div class="case-telemetry tabular">
+              <div><span>ИЗОЛЯЦИЯ:</span> <strong class="val-ok">540 MΩ</strong></div>
+              <div><span>ШУМ:</span> <strong class="val-ok">УСТРАНЁН</strong></div>
+              <div><span>ВРЕМЯ:</span> <strong>4.0 ч</strong></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacts & Footer -->
+    <section class="section-block section-dark contacts-section" id="contacts">
+      <div class="container contacts-grid">
+        <div class="contacts-info">
+          <span class="section-index">05 // ЛОКАЦИЯ И СВЯЗЬ</span>
+          <h2 class="section-title">Техцентр VOLTBOX в Москве</h2>
+
+          <div class="contact-rows">
+            <div class="contact-row">
+              <span class="contact-key">АДРЕС БОКСА</span>
+              <strong class="contact-val">Москва, ул. Рябиновая, 43А</strong>
+              <span class="contact-sub">ЗАО, удобный заезд с МКАД и Можайского шоссе</span>
+            </div>
+
+            <div class="contact-row">
+              <span class="contact-key">ТЕЛЕФОН ПРИЁМКИ</span>
+              <a href="tel:+74956418820" class="contact-val contact-link tabular">+7 (495) 641-88-20</a>
+              <span class="contact-sub">Прямая связь с мастером-приёмщиком</span>
+            </div>
+
+            <div class="contact-row">
+              <span class="contact-key">РЕЖИМ РАБОТЫ</span>
+              <strong class="contact-val tabular">Ежедневно, 09:00 – 21:00</strong>
+              <span class="contact-sub">Бесплатная зарядка 22 кВт AC для клиентов на ТО</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="contacts-map-card">
+          <div class="map-schematic">
+            <div class="map-grid-bg" aria-hidden="true"></div>
+            <div class="map-pin">
+              <span class="pin-pulse"></span>
+              <span class="pin-core">VOLTBOX // 43А</span>
+            </div>
+            <div class="map-coords tabular">
+              <span>55.6914° N, 37.4238° E</span>
+              <span>МКАД 53 КМ · РЯБИНОВАЯ 43А</span>
+            </div>
+          </div>
+
+          <form class="quick-callback-form" id="quickCallbackForm">
+            <div class="quick-form-title">Быстрая заявка на обратный звонок</div>
+            <div class="quick-form-row">
+              <input type="tel" name="phone" class="input-field input-dark" placeholder="+7 (___) ___-__-__" required aria-label="Телефон для обратного звонка">
+              <button type="submit" class="btn btn-accent">Перезвонить</button>
+            </div>
+            <p class="form-feedback" id="quickFormFeedback" hidden></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="footer-brand">VOLTBOX</span>
+        <span class="footer-meta">Москва, ул. Рябиновая, 43А · +7 (495) 641-88-20</span>
+      </div>
+      <div class="footer-right">
+        <span class="footer-copy tabular">© 2026 VOLTBOX EV SERVICE</span>
+        <a href="#top" class="footer-top-link">НАВЕРХ ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-over Cart Drawer -->
+  <div class="drawer-backdrop" id="cartBackdrop" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Корзина оборудования" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <span class="mono-kicker">ORDER // CART-01</span>
+        <h2 class="drawer-title">Корзина</h2>
+      </div>
+      <button type="button" class="close-btn" id="closeCartBtn" aria-label="Закрыть корзину">✕</button>
+    </div>
+
+    <div class="drawer-body" id="cartItemsContainer">
+      <!-- Cart items rendered by JS -->
+    </div>
+
+    <div class="drawer-foot">
+      <div class="cart-total-row">
+        <span>Итого к оплате</span>
+        <strong class="tabular" id="cartTotalValue">0 ₽</strong>
+      </div>
+      <button type="button" class="btn btn-accent btn-block" id="checkoutPayBtn" disabled>
+        Оплатить заказ
+      </button>
+      <button type="button" class="btn btn-outline-dark btn-block" id="cartReserveBtn" disabled>
+        Забронировать без оплаты
+      </button>
+    </div>
+  </aside>
+
+  <!-- Service / Reservation Modal -->
+  <div class="modal-backdrop" id="bookingModal" hidden role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle">
+    <div class="modal-window">
+      <div class="modal-head">
+        <div>
+          <span class="mono-kicker" id="bookingModalKicker">BOOKING // SERVICE-SLOT</span>
+          <h2 class="modal-title" id="bookingModalTitle">Запись в техцентр VOLTBOX</h2>
+        </div>
+        <button type="button" class="close-btn" data-close-modal="bookingModal" aria-label="Закрыть окно">✕</button>
+      </div>
+
+      <form id="bookingForm" class="modal-body">
+        <div class="booking-context-box" id="bookingContextBox" hidden>
+          <span class="context-label">ВЫБРАННАЯ КОНФИГУРАЦИЯ</span>
+          <div class="context-text" id="bookingContextText"></div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field-group">
+            <label for="bookingName">Имя</label>
+            <input type="text" id="bookingName" name="name" class="input-field" placeholder="Александр" required>
+          </div>
+          <div class="field-group">
+            <label for="bookingPhone">Телефон</label>
+            <input type="tel" id="bookingPhone" name="phone" class="input-field" placeholder="+7 (999) 123-45-67" required>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field-group">
+            <label for="bookingCar">Автомобиль</label>
+            <input type="text" id="bookingCar" name="car" class="input-field" placeholder="Zeekr 001 / Li Auto L7">
+          </div>
+          <div class="field-group">
+            <label for="bookingSlot">Пост и время</label>
+            <input type="text" id="bookingSlot" name="slot" class="input-field" placeholder="Сегодня, 14:00 (или ближайшее)">
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="bookingComment">Комментарий</label>
+          <textarea id="bookingComment" name="comment" class="input-field" rows="2" placeholder="Опишите задачу, ошибку на приборке или состав заказа"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Подтвердить заявку</button>
+      </form>
+
+      <div class="modal-success" id="bookingSuccess" hidden>
+        <div class="success-code tabular" id="bookingOrderCode">ЗАЯВКА #VB-4082</div>
+        <h3>Заявка зафиксирована</h3>
+        <p id="bookingSuccessText">Мастер-приёмщик свяжется с вами в течение 10 минут для подтверждения поста на ул. Рябиновой, 43А.</p>
+        <button type="button" class="btn btn-primary btn-block" data-close-modal="bookingModal">Готово</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Payment Error Modal (ACQ-503) -->
+  <div class="modal-backdrop" id="paymentErrorModal" hidden role="dialog" aria-modal="true" aria-labelledby="paymentErrorTitle">
+    <div class="modal-window modal-window-dark">
+      <div class="modal-head modal-head-dark">
+        <div>
+          <span class="error-code-badge tabular">CODE: ACQ-503</span>
+          <h2 class="modal-title" id="paymentErrorTitle">Онлайн-оплата временно недоступна</h2>
+        </div>
+        <button type="button" class="close-btn close-btn-dark" data-close-modal="paymentErrorModal" aria-label="Закрыть окно ошибки">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="error-alert-panel">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3L22 20H2L12 3Z" stroke="#FF4D00" stroke-width="1.8"/>
+            <path d="M12 9V14" stroke="#FF4D00" stroke-width="1.8"/>
+            <circle cx="12" cy="17" r="1" fill="#FF4D00"/>
+          </svg>
+          <div>
+            <strong>Шлюз интернет-эквайринга не отвечает</strong>
+            <p>Транзакция не проведена, средства не списаны. Вы можете повторить попытку или оформить бронь товара на складе без предоплаты — оплата картой или по QR при получении в боксе.</p>
+          </div>
+        </div>
+
+        <div class="payment-target-summary" id="paymentTargetSummary"></div>
+
+        <div class="error-actions-stack">
+          <button type="button" class="btn btn-accent btn-block" id="reserveWithoutPayBtn">
+            Оформить бронь без оплаты
+          </button>
+          <div class="error-secondary-row">
+            <button type="button" class="btn btn-dark-outline" id="retryPayBtn">Повторить</button>
+            <button type="button" class="btn btn-dark-outline" data-close-modal="paymentErrorModal">Закрыть</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

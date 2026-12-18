@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SONORA — Студия кастомной Hi-Fi акустики и виниловых систем</title>
+  <meta name="description" content="SONORA — проектирование и производство кастомной Hi-Fi акустики, виниловых трактов и акустический расчёт помещений в Москве.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <!-- Аппаратная шапка -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand-logo" aria-label="SONORA — на главную">
+        <svg class="brand-mark" width="38" height="38" viewBox="0 0 38 38" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="36" height="36" rx="6" fill="#171920" stroke="#2D323E" stroke-width="1.5"/>
+          <circle cx="8" cy="8" r="1.1" fill="#4B5263"/>
+          <circle cx="30" cy="8" r="1.1" fill="#4B5263"/>
+          <circle cx="8" cy="30" r="1.1" fill="#4B5263"/>
+          <circle cx="30" cy="30" r="1.1" fill="#4B5263"/>
+          <path d="M8 19H11.5L14 12.5L17.2 25.5L20.8 10L24 24.5L26.5 19H30" stroke="#FF5C1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="19" cy="19" r="11.5" stroke="#38BDF8" stroke-opacity="0.28" stroke-dasharray="2 3"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">SONORA</span>
+          <span class="brand-sub">PRECISION AUDIO LAB</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="#console">Пульт АЧХ</a>
+        <a href="#room">Конфигуратор</a>
+        <a href="#catalog">Каталог</a>
+        <a href="#showroom">Шоурум</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="showroom-status" title="Шоурум на Нижней Сыромятнической, 10 открыт">
+          <span class="status-led" aria-hidden="true"></span>
+          <span class="status-text">ШОУРУМ · 11:00–21:00</span>
+        </div>
+
+        <button type="button" class="btn-icon-cart" id="cart-toggle" aria-label="Открыть корзину" aria-controls="cart-drawer" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 7h15l-1.5 9h-12z"/>
+            <path d="M6 7L5 3H2"/>
+            <circle cx="9.5" cy="20" r="1.5"/>
+            <circle cx="17.5" cy="20" r="1.5"/>
+          </svg>
+          <span class="cart-label">Корзина</span>
+          <span class="cart-count" id="cart-count">0</span>
+        </button>
+
+        <a href="#showroom" class="btn btn-primary btn-sm header-book-btn">Запись</a>
+
+        <button type="button" class="burger-btn" id="mobile-menu-toggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-nav">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <div class="container mobile-nav-inner">
+        <div class="mobile-status-row">
+          <span class="status-led" aria-hidden="true"></span>
+          <span>МОСКВА · СЫРОМЯТНИЧЕСКАЯ, 10 · ОТКРЫТО</span>
+        </div>
+        <a href="#console" class="mobile-nav-link">01 / Пульт АЧХ и VU-метры</a>
+        <a href="#room" class="mobile-nav-link">02 / Конфигуратор комнаты</a>
+        <a href="#catalog" class="mobile-nav-link">03 / Каталог акустики</a>
+        <a href="#showroom" class="mobile-nav-link">04 / Запись в шоурум</a>
+        <a href="#contacts" class="mobile-nav-link">05 / Контакты студии</a>
+        <div class="mobile-nav-footer">
+          <a href="tel:+74957221940" class="mobile-phone">+7 (495) 722-19-40</a>
+          <a href="#showroom" class="btn btn-primary btn-full mobile-book-cta">Забронировать прослушивание</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO С ЖИВЫМ ОСЦИЛЛОГРАФОМ -->
+    <section class="hero-section" id="hero">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <div class="hardware-eyebrow">
+            <span class="mono-tag">LAB // MSK-01</span>
+            <span class="eyebrow-sep"></span>
+            <span class="mono-dim">КАСТОМНАЯ АКУСТИКА И ВИНИЛОВЫЕ ТРАКТЫ</span>
+          </div>
+
+          <h1 class="hero-title">
+            Звук, откалиброванный под архитектуру вашей комнаты
+          </h1>
+
+          <p class="hero-lead">
+            Проектируем и собираем в Москве флагманские акустические системы из анодированного титана и массива ореха. Настраиваем фазовую линейность и АЧХ под геометрию конкретного помещения.
+          </p>
+
+          <div class="hero-modes" role="group" aria-label="Режимы звучания">
+            <span class="modes-label">ПРОФИЛЬ ОСЦИЛЛОГРАФА:</span>
+            <div class="mode-pills" id="hero-mode-pills">
+              <button type="button" class="mode-pill is-active" data-mode="vinyl">Винил · Лампа</button>
+              <button type="button" class="mode-pill" data-mode="studio">Студия · Flat</button>
+              <button type="button" class="mode-pill" data-mode="cinema">Кино · Sub</button>
+              <button type="button" class="mode-pill" data-mode="jazz">Джаз-зал</button>
+            </div>
+          </div>
+
+          <div class="hero-cta-row">
+            <a href="#room" class="btn btn-primary">Подобрать под комнату</a>
+            <a href="#catalog" class="btn btn-secondary">Каталог систем</a>
+          </div>
+
+          <div class="hero-telemetry-strip">
+            <div class="telemetry-cell">
+              <span class="telemetry-label">ДИАПАЗОН</span>
+              <span class="telemetry-val">24 Гц – 32 кГц</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">ЧУВСТВИТЕЛЬНОСТЬ</span>
+              <span class="telemetry-val">91.5 дБ / Вт·м</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">ТОЧНОСТЬ СБОРКИ</span>
+              <span class="telemetry-val">±0.35 дБ пара</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-stage">
+          <div class="hardware-frame hero-visual-frame">
+            <div class="frame-header">
+              <span class="frame-id">CH-01 // REFERENCE TOWER</span>
+              <span class="frame-status" id="hero-mode-readout">MODE: VINYL TUBE</span>
+            </div>
+            <div class="hero-photo-wrap">
+              <img src="./assets/hero-speaker.jpg" alt="Акустическая система SONORA Reference в студии" class="hero-photo">
+              <div class="hero-photo-vignette" aria-hidden="true"></div>
+            </div>
+            <div class="oscilloscope-panel">
+              <div class="osc-meta">
+                <span>LIVE SPECTRUM &amp; WAVEFORM · 60 FPS</span>
+                <span class="osc-cursor-hint" id="osc-telemetry">RESONANCE 1.00 kHz · 0.0°</span>
+              </div>
+              <canvas id="hero-oscilloscope" width="640" height="176" aria-label="Интерактивный 2D осциллограф и спектр частот"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ИНТЕРАКТИВНЫЙ ПУЛЬТ АЧХ И VU-МЕТРЫ -->
+    <section class="section console-section" id="console">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">01 / HARDWARE DSP CONSOLE</div>
+            <h2 class="section-title">Интерактивный пульт АЧХ и аналоговые VU-метры</h2>
+          </div>
+          <p class="section-desc">
+            Покрутите регуляторы мышью (перетаскивание вверх/вниз или колесо) либо кнопками <span class="mono-inline">− / +</span>, чтобы оценить характер коррекции кастомного предусилителя.
+          </p>
+        </div>
+
+        <div class="console-rack hardware-frame">
+          <div class="rack-screws" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <div class="rack-topbar">
+            <div class="rack-brand-strip">
+              <span class="led-indicator is-cobalt"></span>
+              <span class="mono-tag">SONORA PRE-AMP M-04 // REAL-TIME DSP MODELING</span>
+            </div>
+            <div class="rack-actions">
+              <span class="mono-dim" id="console-mode-badge">ПРОФИЛЬ: ВИНИЛ · ЛАМПА</span>
+              <button type="button" class="btn-reset-console" id="reset-console-btn">Сброс Flat</button>
+            </div>
+          </div>
+
+          <div class="console-grid">
+            <!-- Блок поворотных ручек -->
+            <div class="knobs-bank">
+              <div class="knob-unit" data-param="low">
+                <div class="knob-header">
+                  <span class="knob-label">НЧ 60 Гц</span>
+                  <span class="knob-value" id="val-low">+2.0 dB</span>
+                </div>
+                <div class="knob-dial-wrap">
+                  <svg class="knob-arc-svg" viewBox="0 0 120 120" aria-hidden="true">
+                    <path class="arc-track" d="M 24 96 A 48 48 0 1 1 96 96" />
+                    <path class="arc-fill" id="arc-low" d="M 24 96 A 48 48 0 1 1 96 96" />
+                  </svg>
+                  <div class="knob-cap" id="knob-low" role="slider" tabindex="0" aria-label="НЧ 60 Гц" aria-valuemin="-12" aria-valuemax="12" aria-valuenow="2">
+                    <div class="knob-knurl"></div>
+                    <div class="knob-pointer"></div>
+                  </div>
+                </div>
+                <div class="knob-steppers">
+                  <button type="button" class="step-btn" data-knob="low" data-delta="-1" aria-label="Уменьшить НЧ 60 Гц">−</button>
+                  <span class="knob-range">-12 .. +12</span>
+                  <button type="button" class="step-btn" data-knob="low" data-delta="1" aria-label="Увеличить НЧ 60 Гц">+</button>
+                </div>
+              </div>
+
+              <div class="knob-unit" data-param="mid">
+                <div class="knob-header">
+                  <span class="knob-label">СЧ 1 кГц</span>
+                  <span class="knob-value" id="val-mid">0.0 dB</span>
+                </div>
+                <div class="knob-dial-wrap">
+                  <svg class="knob-arc-svg" viewBox="0 0 120 120" aria-hidden="true">
+                    <path class="arc-track" d="M 24 96 A 48 48 0 1 1 96 96" />
+                    <path class="arc-fill" id="arc-mid" d="M 24 96 A 48 48 0 1 1 96 96" />
+                  </svg>
+                  <div class="knob-cap" id="knob-mid" role="slider" tabindex="0" aria-label="СЧ 1 кГц" aria-valuemin="-12" aria-valuemax="12" aria-valuenow="0">
+                    <div class="knob-knurl"></div>
+                    <div class="knob-pointer"></div>
+                  </div>
+                </div>
+                <div class="knob-steppers">
+                  <button type="button" class="step-btn" data-knob="mid" data-delta="-1" aria-label="Уменьшить СЧ 1 кГц">−</button>
+                  <span class="knob-range">-12 .. +12</span>
+                  <button type="button" class="step-btn" data-knob="mid" data-delta="1" aria-label="Увеличить СЧ 1 кГц">+</button>
+                </div>
+              </div>
+
+              <div class="knob-unit" data-param="high">
+                <div class="knob-header">
+                  <span class="knob-label">ВЧ 12 кГц</span>
+                  <span class="knob-value" id="val-high">+1.5 dB</span>
+                </div>
+                <div class="knob-dial-wrap">
+                  <svg class="knob-arc-svg" viewBox="0 0 120 120" aria-hidden="true">
+                    <path class="arc-track" d="M 24 96 A 48 48 0 1 1 96 96" />
+                    <path class="arc-fill" id="arc-high" d="M 24 96 A 48 48 0 1 1 96 96" />
+                  </svg>
+                  <div class="knob-cap" id="knob-high" role="slider" tabindex="0" aria-label="ВЧ 12 кГц" aria-valuemin="-12" aria-valuemax="12" aria-valuenow="1.5">
+                    <div class="knob-knurl"></div>
+                    <div class="knob-pointer"></div>
+                  </div>
+                </div>
+                <div class="knob-steppers">
+                  <button type="button" class="step-btn" data-knob="high" data-delta="-1" aria-label="Уменьшить ВЧ 12 кГц">−</button>
+                  <span class="knob-range">-12 .. +12</span>
+                  <button type="button" class="step-btn" data-knob="high" data-delta="1" aria-label="Увеличить ВЧ 12 кГц">+</button>
+                </div>
+              </div>
+
+              <div class="knob-unit" data-param="stage">
+                <div class="knob-header">
+                  <span class="knob-label">СЦЕНА</span>
+                  <span class="knob-value is-cobalt" id="val-stage">65%</span>
+                </div>
+                <div class="knob-dial-wrap">
+                  <svg class="knob-arc-svg" viewBox="0 0 120 120" aria-hidden="true">
+                    <path class="arc-track" d="M 24 96 A 48 48 0 1 1 96 96" />
+                    <path class="arc-fill is-cobalt" id="arc-stage" d="M 24 96 A 48 48 0 1 1 96 96" />
+                  </svg>
+                  <div class="knob-cap" id="knob-stage" role="slider" tabindex="0" aria-label="Ширина сцены" aria-valuemin="0" aria-valuemax="100" aria-valuenow="65">
+                    <div class="knob-knurl"></div>
+                    <div class="knob-pointer is-cobalt"></div>
+                  </div>
+                </div>
+                <div class="knob-steppers">
+                  <button type="button" class="step-btn" data-knob="stage" data-delta="-5" aria-label="Уменьшить сцену">−</button>
+                  <span class="knob-range">0 .. 100%</span>
+                  <button type="button" class="step-btn" data-knob="stage" data-delta="5" aria-label="Увеличить сцену">+</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- График АЧХ + двойные VU-метры -->
+            <div class="console-meters">
+              <div class="eq-canvas-box">
+                <div class="subpanel-bar">
+                  <span>АМПЛИТУДНО-ЧАСТОТНАЯ ХАРАКТЕРИСТИКА (20 Гц – 20 кГц)</span>
+                  <span class="mono-cobalt" id="eq-peak-readout">PEAK +2.0 dB</span>
+                </div>
+                <canvas id="eq-response-canvas" width="680" height="220" aria-label="График АЧХ от 20 Гц до 20 кГц"></canvas>
+              </div>
+
+              <div class="vu-meters-row">
+                <div class="vu-box">
+                  <div class="subpanel-bar">
+                    <span>VU-L // LEFT CH</span>
+                    <span class="vu-db" id="vu-left-db">-3.2 dB</span>
+                  </div>
+                  <canvas id="vu-left-canvas" width="320" height="128" aria-label="Аналоговый VU-метр левого канала"></canvas>
+                </div>
+                <div class="vu-box">
+                  <div class="subpanel-bar">
+                    <span>VU-R // RIGHT CH</span>
+                    <span class="vu-db" id="vu-right-db">-2.8 dB</span>
+                  </div>
+                  <canvas id="vu-right-canvas" width="320" height="128" aria-label="Аналоговый VU-метр правого канала"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. КОНФИГУРАТОР АКУСТИКИ ПОД КОМНАТУ -->
+    <section class="section room-section" id="room">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">02 / ROOM ACOUSTIC ARCHITECT</div>
+            <h2 class="section-title">Конфигуратор акустики под ваше помещение</h2>
+          </div>
+          <p class="section-desc">
+            Укажите площадь и преобладающую отделку стен — калькулятор рассчитает углы разворота колонок (toe-in), зону Sweet Spot и подберёт оптимальный комплект SONORA.
+          </p>
+        </div>
+
+        <div class="room-layout">
+          <!-- Параметры помещения -->
+          <div class="room-controls hardware-frame">
+            <div class="control-block">
+              <div class="control-label-row">
+                <label for="room-area-slider" class="control-label">Площадь помещения</label>
+                <span class="area-badge" id="room-area-value">46 м²</span>
+              </div>
+              <input type="range" id="room-area-slider" class="hardware-slider" min="18" max="120" value="46" step="1">
+              <div class="slider-scale">
+                <span>18 м²</span>
+                <span>45 м²</span>
+                <span>75 м²</span>
+                <span>120 м²</span>
+              </div>
+            </div>
+
+            <div class="control-block">
+              <span class="control-label">Материал стен и отделка</span>
+              <div class="wall-options" id="wall-options" role="radiogroup" aria-label="Материал стен">
+                <button type="button" class="wall-card is-active" data-wall="wood" role="radio" aria-checked="true">
+                  <span class="wall-title">Дерево и текстиль</span>
+                  <span class="wall-meta">Естественное поглощение · RT60 ~0.36 с</span>
+                </button>
+                <button type="button" class="wall-card" data-wall="concrete" role="radio" aria-checked="false">
+                  <span class="wall-title">Бетон и лофт</span>
+                  <span class="wall-meta">Ранние отражения · точный угол схождения</span>
+                </button>
+                <button type="button" class="wall-card" data-wall="glass" role="radio" aria-checked="false">
+                  <span class="wall-title">Панорамное стекло</span>
+                  <span class="wall-meta">Асимметрия сцены · DSP-коррекция ВЧ</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="room-recommendation">
+              <div class="rec-header">
+                <span class="mono-tag">РЕКОМЕНДОВАННАЯ СИСТЕМА</span>
+                <span class="rec-power" id="rec-power">260 Вт · Класс AB/A</span>
+              </div>
+              <h3 class="rec-model" id="rec-model">SONORA S3</h3>
+              <p class="rec-note" id="rec-note">
+                Оптимальная отдача по басу для средней гостиной с древесным демпфированием и чистой серединной панорамой.
+              </p>
+              <div class="rec-price-row">
+                <span class="rec-price-label">Стоимость комплекта</span>
+                <span class="rec-price" id="rec-price">890 000 ₽</span>
+              </div>
+              <div class="rec-actions">
+                <button type="button" class="btn btn-primary js-buy-trigger" id="room-buy-btn" data-source="configurator">
+                  Купить комплект
+                </button>
+                <button type="button" class="btn btn-secondary" id="room-book-btn">
+                  Записаться на прослушивание
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Интерактивная 2D SVG-схема комнаты -->
+          <div class="room-blueprint hardware-frame">
+            <div class="subpanel-bar">
+              <span>2D PLAN // SWEET SPOT &amp; TOE-IN GEOMETRY</span>
+              <span class="mono-cobalt" id="blueprint-telemetry">БАЗА 2.7 м · РАЗВОРОТ 16°</span>
+            </div>
+            <div class="svg-stage">
+              <svg id="room-svg" viewBox="0 0 640 460" width="640" height="460" role="img" aria-label="Схема расстановки акустики в комнате сверху">
+                <defs>
+                  <pattern id="bp-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+                    <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#1E2330" stroke-width="1"/>
+                  </pattern>
+                  <radialGradient id="sweet-glow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.34"/>
+                    <stop offset="65%" stop-color="#38BDF8" stop-opacity="0.08"/>
+                    <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+                  </radialGradient>
+                  <linearGradient id="cone-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#FF5C1A" stop-opacity="0.35"/>
+                    <stop offset="100%" stop-color="#FF5C1A" stop-opacity="0.02"/>
+                  </linearGradient>
+                </defs>
+
+                <rect x="0" y="0" width="640" height="460" fill="#0B0C10"/>
+                <rect x="0" y="0" width="640" height="460" fill="url(#bp-grid)"/>
+
+                <!-- Контур комнаты (динамически масштабируется JS) -->
+                <g id="svg-room-group">
+                  <rect id="svg-room-box" x="90" y="46" width="460" height="368" rx="4" fill="#12141B" stroke="#363C4B" stroke-width="3"/>
+                  <!-- Специальные стены для визуализации материала -->
+                  <line id="svg-wall-glass" x1="550" y1="66" x2="550" y2="394" stroke="#38BDF8" stroke-width="5" stroke-dasharray="14 6" opacity="0"/>
+                  <g id="svg-wall-wood" opacity="1">
+                    <line x1="118" y1="54" x2="522" y2="54" stroke="#8C5835" stroke-width="4" stroke-dasharray="6 6"/>
+                  </g>
+                  <g id="svg-wall-concrete" opacity="0">
+                    <rect x="92" y="48" width="456" height="364" fill="none" stroke="#687082" stroke-width="5" stroke-dasharray="2 0"/>
+                  </g>
+
+                  <!-- Зона Sweet Spot -->
+                  <circle id="svg-sweet-glow" cx="320" cy="312" r="82" fill="url(#sweet-glow)"/>
+                  <circle id="svg-sweet-ring" cx="320" cy="312" r="46" fill="none" stroke="#38BDF8" stroke-width="1.4" stroke-dasharray="4 4"/>
+
+                  <!-- Волны излучения колонок -->
+                  <polygon id="svg-cone-left" points="195,112 270,335 370,335" fill="url(#cone-grad)"/>
+                  <polygon id="svg-cone-right" points="445,112 270,335 370,335" fill="url(#cone-grad)"/>
+
+                  <!-- Оси на слушателя -->
+                  <line id="svg-axis-left" x1="195" y1="112" x2="320" y2="312" stroke="#FF5C1A" stroke-width="1.3" stroke-dasharray="5 5" opacity="0.8"/>
+                  <line id="svg-axis-right" x1="445" y1="112" x2="320" y2="312" stroke="#FF5C1A" stroke-width="1.3" stroke-dasharray="5 5" opacity="0.8"/>
+                  <line id="svg-base-line" x1="195" y1="112" x2="445" y2="112" stroke="#38BDF8" stroke-width="1" stroke-dasharray="3 3" opacity="0.6"/>
+
+                  <!-- Левая колонка -->
+                  <g id="svg-speaker-left" transform="translate(195, 112) rotate(16)">
+                    <rect x="-15" y="-12" width="30" height="24" rx="3" fill="#1E222D" stroke="#E6E8EE" stroke-width="1.6"/>
+                    <rect x="-11" y="8" width="22" height="4" rx="1" fill="#FF5C1A"/>
+                    <text x="0" y="-18" text-anchor="middle" fill="#949AA8" font-family="JetBrains Mono, monospace" font-size="10">L</text>
+                  </g>
+
+                  <!-- Правая колонка -->
+                  <g id="svg-speaker-right" transform="translate(445, 112) rotate(-16)">
+                    <rect x="-15" y="-12" width="30" height="24" rx="3" fill="#1E222D" stroke="#E6E8EE" stroke-width="1.6"/>
+                    <rect x="-11" y="8" width="22" height="4" rx="1" fill="#FF5C1A"/>
+                    <text x="0" y="-18" text-anchor="middle" fill="#949AA8" font-family="JetBrains Mono, monospace" font-size="10">R</text>
+                  </g>
+
+                  <!-- Кресло слушателя (Sweet Spot) -->
+                  <g id="svg-listener" transform="translate(320, 312)">
+                    <rect x="-22" y="-16" width="44" height="32" rx="8" fill="#1A1D26" stroke="#38BDF8" stroke-width="1.8"/>
+                    <path d="M -14 -8 L 14 -8" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="0" cy="2" r="5" fill="#38BDF8"/>
+                    <text x="0" y="32" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">SWEET SPOT</text>
+                  </g>
+                </g>
+
+                <!-- Подписи телеметрии в углах схемы -->
+                <text id="svg-dim-label" x="20" y="440" fill="#949AA8" font-family="JetBrains Mono, monospace" font-size="11">ROOM: 46 m² · RT60: 0.36s</text>
+                <text id="svg-toe-label" x="620" y="440" text-anchor="end" fill="#FF5C1A" font-family="JetBrains Mono, monospace" font-size="11">TOE-IN: 16° / 16°</text>
+              </svg>
+            </div>
+            <div class="blueprint-metrics">
+              <div class="bp-metric">
+                <span class="bp-k">БАЗА МЕЖДУ АС</span>
+                <span class="bp-v" id="bp-base-val">2.7 м</span>
+              </div>
+              <div class="bp-metric">
+                <span class="bp-k">ДИСТАНЦИЯ ПРОСЛУШИВАНИЯ</span>
+                <span class="bp-v" id="bp-dist-val">3.1 м</span>
+              </div>
+              <div class="bp-metric">
+                <span class="bp-k">УГОЛ РАЗВОРОТА</span>
+                <span class="bp-v" id="bp-angle-val">16°</span>
+              </div>
+              <div class="bp-metric">
+                <span class="bp-k">ВРЕМЯ РЕВЕРБЕРАЦИИ</span>
+                <span class="bp-v" id="bp-rt-val">0.36 с</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. КАТАЛОГ АУДИОСИСТЕМ -->
+    <section class="section catalog-section" id="catalog">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">03 / FLAGSHIP HARDWARE LINEUP</div>
+            <h2 class="section-title">Каталог акустических и виниловых систем</h2>
+          </div>
+          <p class="section-desc">
+            Каждая пара проходит 48-часовой прогрев и подбор динамиков с разбросом не более 0.35 дБ. Выберите отделку корпуса перед добавлением в заказ.
+          </p>
+        </div>
+
+        <div class="catalog-grid" id="catalog-grid">
+          <!-- Карточки заполняются и управляются из app.js, но с полноценной разметкой -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ШОУРУМ И ЗАПИСЬ НА ПЕРСОНАЛЬНОЕ ПРОСЛУШИВАНИЕ -->
+    <section class="section showroom-section" id="showroom">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">04 / PRIVATE LISTENING ROOM</div>
+            <h2 class="section-title">Персональное прослушивание в шоуруме</h2>
+          </div>
+          <p class="section-desc">
+            Акустически подготовленный зал в центре Москвы (Нижняя Сыромятническая, 10). Выберите виниловую пластинку и удобный слот — мы прогреем тракт за 40 минут до вашего приезда.
+          </p>
+        </div>
+
+        <div class="showroom-layout">
+          <div class="showroom-media">
+            <figure class="hardware-frame media-card-main">
+              <img src="./assets/listening-room.jpg" alt="Акустический шоурум SONORA с виниловым проигрывателем и напольными колонками" class="media-img">
+              <figcaption class="media-caption">
+                <span>ЗАЛ #1 · АКУСТИЧЕСКИЕ ДИФФУЗОРЫ И НАТУРАЛЬНЫЙ ОРЕХ</span>
+                <span class="mono-cobalt">48 м² · RT60 0.32 с</span>
+              </figcaption>
+            </figure>
+
+            <figure class="hardware-frame media-card-detail">
+              <img src="./assets/turntable-knob.jpg" alt="Прецизионный фрезерованный регулятор громкости и тонарм винилового проигрывателя SONORA" class="media-img">
+              <figcaption class="media-caption">
+                <span>АНАЛОГОВЫЙ ТРАКТ SONORA VINYL ONE · ФРЕЗЕРОВАННЫЙ ТИТАН</span>
+                <span class="mono-orange">CLASS A PRE</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="booking-panel hardware-frame">
+            <div class="subpanel-bar">
+              <span>BOOKING // STUDIO SESSION RESERVATION</span>
+              <span class="mono-orange">БЕЗ ПРЕДОПЛАТЫ</span>
+            </div>
+
+            <form id="booking-form" class="booking-form" novalidate>
+              <div class="form-group">
+                <span class="control-label">1. Пластинка для старта сессии</span>
+                <div class="vinyl-grid" id="vinyl-options">
+                  <button type="button" class="vinyl-chip is-active" data-vinyl="Miles Davis — Kind of Blue (180g LP)">
+                    <span class="vinyl-disc" aria-hidden="true"></span>
+                    <span class="vinyl-info">
+                      <strong>Miles Davis</strong>
+                      <small>Kind of Blue · 1959</small>
+                    </span>
+                  </button>
+                  <button type="button" class="vinyl-chip" data-vinyl="Pink Floyd — The Dark Side of the Moon">
+                    <span class="vinyl-disc" aria-hidden="true"></span>
+                    <span class="vinyl-info">
+                      <strong>Pink Floyd</strong>
+                      <small>Dark Side · UK Press</small>
+                    </span>
+                  </button>
+                  <button type="button" class="vinyl-chip" data-vinyl="Nils Frahm — Spaces (2xLP)">
+                    <span class="vinyl-disc" aria-hidden="true"></span>
+                    <span class="vinyl-info">
+                      <strong>Nils Frahm</strong>
+                      <small>Spaces · Modern Classic</small>
+                    </span>
+                  </button>
+                  <button type="button" class="vinyl-chip" data-vinyl="Своя виниловая пластинка">
+                    <span class="vinyl-disc is-custom" aria-hidden="true"></span>
+                    <span class="vinyl-info">
+                      <strong>Принесу свой винил</strong>
+                      <small>Мойка УЗ-станком включена</small>
+                    </span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="booking-date" class="control-label">2. Дата визита</label>
+                  <input type="date" id="booking-date" name="date" class="hardware-input" required>
+                </div>
+                <div class="form-group">
+                  <span class="control-label">3. Время сессии</span>
+                  <div class="time-slots" id="time-slots">
+                    <button type="button" class="time-slot is-active" data-time="11:30">11:30</button>
+                    <button type="button" class="time-slot" data-time="14:00">14:00</button>
+                    <button type="button" class="time-slot" data-time="16:30">16:30</button>
+                    <button type="button" class="time-slot" data-time="19:00">19:00</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="booking-system" class="control-label">Интересующая система или заказ</label>
+                <input type="text" id="booking-system" name="system" class="hardware-input" value="SONORA S3 (комната ~46 м²)" placeholder="Например: SONORA Reference или свой проект">
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="booking-name" class="control-label">Ваше имя</label>
+                  <input type="text" id="booking-name" name="name" class="hardware-input" placeholder="Алексей Соколов" required>
+                </div>
+                <div class="form-group">
+                  <label for="booking-phone" class="control-label">Телефон</label>
+                  <input type="tel" id="booking-phone" name="phone" class="hardware-input" placeholder="+7 (999) 123-45-67" required>
+                </div>
+              </div>
+
+              <p class="form-error-msg" id="booking-error" hidden>Пожалуйста, укажите имя, корректный телефон и дату визита.</p>
+
+              <button type="submit" class="btn btn-primary btn-full">Подтвердить запись в шоурум</button>
+            </form>
+
+            <div class="booking-confirmed" id="booking-confirmed" hidden>
+              <div class="confirmed-badge">
+                <span class="led-indicator is-cobalt"></span>
+                <span id="confirmed-code">SESSION #SNR-408</span>
+              </div>
+              <h3 class="confirmed-title">Сессия прослушивания забронирована</h3>
+              <p class="confirmed-details" id="confirmed-summary"></p>
+              <div class="confirmed-meta">
+                <span>Адрес: Москва, Нижняя Сыромятническая, 10</span>
+                <span>Инженер на связи: +7 (495) 722-19-40</span>
+              </div>
+              <button type="button" class="btn btn-secondary" id="new-booking-btn">Изменить время или создать новую запись</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- КОНТАКТЫ И ПОДВАЛ -->
+  <footer class="site-footer" id="contacts">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand-text">
+            <span class="brand-name">SONORA</span>
+            <span class="brand-sub">CUSTOM HI-FI &amp; ACOUSTIC ENGINEERING</span>
+          </div>
+          <p class="footer-copy">
+            Разработка и мелкосерийное производство акустических систем, лампово-транзисторного усиления и калибровка комнат прослушивания в Москве.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <span class="footer-heading">ШОУРУМ И ЛАБОРАТОРИЯ</span>
+          <p class="footer-line">Москва, Нижняя Сыромятническая, 10</p>
+          <p class="footer-line muted">Ежедневно с 11:00 до 21:00 по записи</p>
+        </div>
+
+        <div class="footer-col">
+          <span class="footer-heading">ПРЯМАЯ ЛИНИЯ</span>
+          <a href="tel:+74957221940" class="footer-phone">+7 (495) 722-19-40</a>
+          <a href="mailto:studio@sonora-audio.ru" class="footer-line">studio@sonora-audio.ru</a>
+        </div>
+
+        <div class="footer-col">
+          <span class="footer-heading">НАВИГАЦИЯ</span>
+          <div class="footer-links">
+            <a href="#console">Пульт АЧХ</a>
+            <a href="#room">Конфигуратор</a>
+            <a href="#catalog">Каталог</a>
+            <a href="#showroom">Шоурум</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 SONORA Audio Lab. Все права защищены.</span>
+        <span class="mono-dim">CALIBRATED IN MOSCOW · IEC 60268-5</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ВЫЕЗЖАЮЩАЯ КОРЗИНА (CART DRAWER) -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title" hidden>
+    <div class="drawer-header">
+      <div>
+        <span class="mono-tag">ORDER RACK // CART</span>
+        <h2 id="cart-drawer-title">Корзина оборудования</h2>
+      </div>
+      <button type="button" class="close-btn" id="cart-close" aria-label="Закрыть корзину">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer-body" id="cart-items-container">
+      <!-- Содержимое корзины -->
+    </div>
+
+    <div class="drawer-footer">
+      <div class="cart-total-row">
+        <span>Итого к оплате</span>
+        <strong id="cart-total-price">0 ₽</strong>
+      </div>
+      <button type="button" class="btn btn-primary btn-full js-buy-trigger" id="cart-pay-btn" data-source="cart" disabled>
+        Оплатить заказ
+      </button>
+      <p class="drawer-note">Персональная доставка и акустическая калибровка в пределах Москвы.</p>
+    </div>
+  </aside>
+
+  <!-- АППАРАТНАЯ МОДАЛКА ОШИБКИ ОПЛАТЫ -->
+  <div class="modal-backdrop" id="payment-modal-backdrop" hidden></div>
+  <div class="hardware-modal" id="payment-error-modal" role="alertdialog" aria-modal="true" aria-labelledby="payment-error-title" hidden>
+    <div class="modal-topbar">
+      <div class="modal-code-badge">
+        <span class="led-indicator is-error"></span>
+        <span>ERR_PAYMENT_OFFLINE</span>
+      </div>
+      <button type="button" class="close-btn" id="modal-close-x" aria-label="Закрыть окно">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <div class="modal-icon-box" aria-hidden="true">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FF5C1A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+          <line x1="12" y1="9" x2="12" y2="13"/>
+          <line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+      </div>
+
+      <h3 class="modal-title" id="payment-error-title">Оплата временно недоступна</h3>
+      <p class="modal-desc">
+        Платёжный шлюз временно не отвечает (<span class="mono-inline">ERR_PAYMENT_OFFLINE</span>). Онлайн-транзакции приостановлены на стороне процессинга, но выбранная конфигурация сохранена.
+      </p>
+
+      <div class="modal-telemetry-box">
+        <div><span>ОБЪЕКТ ЗАКАЗА</span><strong id="modal-order-item">SONORA S3</strong></div>
+        <div><span>СТАТУС ШЛЮЗА</span><strong class="text-orange">OFFLINE · TIMEOUT 503</strong></div>
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <button type="button" class="btn btn-primary btn-full" id="modal-reserve-btn">
+        Забронировать прослушивание / заказ без оплаты
+      </button>
+      <div class="modal-secondary-actions">
+        <button type="button" class="btn btn-secondary" id="modal-retry-btn">Повторить</button>
+        <button type="button" class="btn btn-ghost" id="modal-close-btn">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Глобальный мини-оверлей спиннера на ~400мс для мгновенной обратной связи -->
+  <div class="spinner-toast" id="payment-spinner" hidden aria-live="polite">
+    <span class="hw-spinner" aria-hidden="true"></span>
+    <span>Соединение с платёжным шлюзом...</span>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
