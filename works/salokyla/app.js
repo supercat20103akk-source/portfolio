@@ -2,7 +2,6 @@
 
 (() => {
   const STORAGE_KEY = "salokyla_demo_plan_v1";
-  const MONTHS_SHORT = ["Янв", "Фев", "Мар", "Апр", "Май", "Июн", "Июл", "Авг", "Сен", "Окт", "Ноя", "Дек"];
   const MONTHS_FULL = ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"];
 
   const STAY_DATA = {
@@ -12,14 +11,18 @@
       cap: "3 осн. + 2 доп.",
       checkin: "с 16:00 / до 13:00",
       minPrice: "от 3 800 ₽/сут",
-      notes: ["Печка-камин", "Терраса с мангалом", "Душ и WC в отдельном строении"],
       weekday: [3800, 3800, 3800, 3800, 5500, 7900, 9900, 9900, 6500, 4800, 3800, 3800],
       weekend: [5800, 5800, 5800, 5300, 7000, 8900, 9900, 9900, 8900, 7000, 5300, 5300],
-      promo: ["10%", "10%", "10%", "10%", "5%", "—", "—", "—", "—", "5%", "10%", "10%"],
       monthHint: {
+        0: "Тариф «на двоих» без детей — 3 800 ₽/сут; стандарт за 3 чел. — 4 800 ₽/сут",
+        1: "Тариф «на двоих» без детей — 3 800 ₽/сут; стандарт за 3 чел. — 4 800 ₽/сут",
+        2: "Тариф «на двоих» без детей — 3 800 ₽/сут; стандарт за 3 чел. — 4 800 ₽/сут",
+        3: "Тариф «на двоих» без детей — 3 800 ₽/сут; стандарт за 3 чел. — 4 800 ₽/сут",
         5: "С 14.06 тариф 9 900 ₽/сут",
-        8: "Тариф «на двоих» 6 500 / стандарт 7 900 ₽",
-        9: "Тариф «на двоих» 4 800 / стандарт 5 800 ₽"
+        8: "Тариф «на двоих» 6 500 ₽ / стандарт 7 900 ₽",
+        9: "Тариф «на двоих» 4 800 ₽ / стандарт 5 800 ₽",
+        10: "Тариф «на двоих» без детей — 3 800 ₽/сут; стандарт за 3 чел. — 4 800 ₽/сут",
+        11: "Тариф «на двоих» без детей — 3 800 ₽/сут; стандарт за 3 чел. — 4 800 ₽/сут"
       }
     },
     shale4: {
@@ -28,10 +31,8 @@
       cap: "4 осн. + 2 доп. (96 м²)",
       checkin: "с 15:00 / до 12:00",
       minPrice: "от 10 500 ₽/сут",
-      notes: ["2 спальни с балконами", "Тёплые полы и камин", "Душ и WC внутри дома"],
       weekday: [12600, 12600, 12600, 10500, 16900, 19900, 23900, 23900, 19900, 15500, 13500, 12500],
       weekend: [16900, 16900, 17600, 14600, 18900, 23900, 23900, 23900, 23900, 18900, 16900, 16900],
-      promo: ["5%", "5%", "5%", "5%", "—", "—", "—", "—", "—", "5%", "5%", "10%"],
       monthHint: {}
     },
     shale6: {
@@ -40,10 +41,8 @@
       cap: "6 осн. + 2 доп.",
       checkin: "с 15:00 / до 12:00",
       minPrice: "от 15 500 ₽/сут",
-      notes: ["3 спальни + балкон на Ладогу", "Посудомойка и кофемашина", "Душ и WC внутри дома"],
       weekday: [16900, 16900, 16900, 15500, 21900, 26900, 29900, 29900, 26900, 20900, 17900, 16900],
       weekend: [20900, 20900, 20900, 18900, 24900, 29900, 29900, 29900, 29900, 24900, 20900, 20900],
-      promo: ["5%", "5%", "5%", "5%", "—", "—", "—", "—", "—", "5%", "5%", "10%"],
       monthHint: {}
     },
     glamping: {
@@ -52,10 +51,8 @@
       cap: "2 осн. + 1 доп.",
       checkin: "с 15:00 / до 12:00",
       minPrice: "от 4 300 ₽/сут",
-      notes: ["Сезон 30.04–30.10.2026", "Кровати и мини-кухня", "Душ и WC на территории 24/7"],
       weekday: [null, null, null, null, 4300, 6800, 5800, 5800, 5800, 4300, null, null],
       weekend: [null, null, null, null, 5300, 7900, 8900, 8900, 8900, 4800, null, null],
-      promo: ["—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—"],
       monthHint: {
         5: "С 14.06: будни 5 800 ₽, вых. 8 900 ₽",
         8: "С 14.09: вых. 7 900 ₽"
@@ -164,7 +161,7 @@
       category: "banya",
       categoryLabel: "Бани и чан",
       capLabel: "2–5 человек · мин. 2 часа",
-      image: "./assets/hero-lake.jpg",
+      image: "./assets/banya-barrel.jpg",
       photoTag: "НА БЕРЕГУ ОЗЕРА",
       title: "Баня-бочка на берегу",
       notes: "Компактная парная с влажным паром прямо у воды. Растопка, простыни, полотенца, шапочки, тапочки и чай включены.",
@@ -179,7 +176,7 @@
       category: "boats",
       categoryLabel: "Лодки и SUP",
       capLabel: "9,9 л.с. · права не нужны",
-      image: "./assets/hero-forest.jpg",
+      image: "./assets/boat-wellboat.jpg",
       photoTag: "АЛЮМИНИЕВЫЙ КАТЕР",
       title: "Катер Wellboat-42 (9,9 л.с.)",
       notes: "Прогулки по Ладожским шхерам без капитана (от 2 суток, 5 л бензина на 2 сут.) или почасово с капитаном.",
@@ -194,7 +191,7 @@
       category: "boats",
       categoryLabel: "Лодки и SUP",
       capLabel: "Вёсла или мотор 2,5 / 5 л.с.",
-      image: "./assets/hero-cabins.jpg",
+      image: "./assets/boat-pella.jpg",
       photoTag: "ДЛЯ ПРОЖИВАЮЩИХ",
       title: "Лодка «Пелла» и ПВХ 380",
       notes: "Классическая вёсельная лодка «Пелла», варианты с мотором 2,5 и 5 л.с., а также ПВХ 380 (9,9 л.с., 5 400 ₽/сут).",
@@ -225,7 +222,7 @@
       category: "tours",
       categoryLabel: "Экскурсии",
       capLabel: "~4 часа · Лахденпохья",
-      image: "./assets/story-2.jpg",
+      image: "./assets/tour-1.jpg",
       photoTag: "ЛАХДЕНПОХСКИЙ РАЙОН",
       title: "Гора Филина / Этнопарк / «Мустанг»",
       notes: "Четырёхчасовые маршруты по г. Лахденпохья и окрестностям: музей «Гора Филина», этнопарк «Карелия — земля древних» или конный клуб.",
@@ -239,7 +236,7 @@
       category: "tours",
       categoryLabel: "Экскурсии",
       capLabel: "~8–10 часов · Сортавала",
-      image: "./assets/story-1.jpg",
+      image: "./assets/tour-2.jpg",
       photoTag: "РУСКЕАЛА И ВОДОПАДЫ",
       title: "Рускеала, Ахинкоски и Сортавала",
       notes: "Обзорные поездки по Сортавальскому району, водопады Ахинкоски, Карельский зоопарк (до 10 ч) или Койонсаари – Куркийоки (от 7 000 ₽).",
@@ -251,9 +248,7 @@
     }
   ];
 
-  // State
   const state = {
-    seasonStay: "domik",
     heroSlide: 0,
     matcherGuests: "small",
     matcherStyle: "hearth",
@@ -263,10 +258,7 @@
     calcMonth: 6,
     calcDaytype: "weekday",
     calcNights: 2,
-    calcAddons: new Set(),
-    plan: loadPlan(),
-    canvasAnimProgress: 1,
-    canvasHoverMonth: null
+    plan: loadPlan()
   };
 
   CATALOG_OFFERS.forEach((o) => {
@@ -301,38 +293,54 @@
     const el = document.getElementById("toast");
     if (!el) return;
     el.textContent = msg;
-    el.hidden = false;
+    el.classList.add("is-open");
+    el.setAttribute("aria-hidden", "false");
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => {
-      el.hidden = true;
+      el.classList.remove("is-open");
+      el.setAttribute("aria-hidden", "true");
     }, 2600);
   }
 
-  // 1. SCROLL PROGRESS & PARALLAX & REVEAL
+  // 1. SCROLL PROGRESS, DESKTOP PARALLAX & REVEAL
   function initMotion() {
     const progressEl = document.getElementById("scroll-progress");
     const parallaxEls = document.querySelectorAll("[data-parallax]");
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let rafPending = false;
 
-    const updateScroll = () => {
+    const applyScroll = () => {
+      rafPending = false;
       const scrollTop = window.scrollY;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       if (progressEl && docHeight > 0) {
         const pct = Math.min(100, Math.max(0, (scrollTop / docHeight) * 100));
         progressEl.style.width = `${pct.toFixed(1)}%`;
       }
-      if (!reduced) {
+      if (!reduced && window.innerWidth > 900) {
         parallaxEls.forEach((el) => {
           const factor = parseFloat(el.dataset.parallax || "0");
           const rect = el.getBoundingClientRect();
           const offset = (rect.top + rect.height / 2 - window.innerHeight / 2) * factor;
           el.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`;
         });
+      } else {
+        parallaxEls.forEach((el) => {
+          el.style.transform = "";
+        });
       }
     };
 
-    window.addEventListener("scroll", updateScroll, { passive: true });
-    updateScroll();
+    const onScroll = () => {
+      if (!rafPending) {
+        rafPending = true;
+        requestAnimationFrame(applyScroll);
+      }
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    applyScroll();
 
     const revealEls = document.querySelectorAll(".reveal");
     if (reduced || !("IntersectionObserver" in window)) {
@@ -347,7 +355,7 @@
             }
           });
         },
-        { threshold: 0.12 }
+        { threshold: 0.1 }
       );
       revealEls.forEach((el) => io.observe(el));
     }
@@ -367,13 +375,13 @@
     let rafId = null;
     let visible = true;
 
-    const particles = Array.from({ length: 26 }, () => ({
+    const particles = Array.from({ length: 24 }, () => ({
       x: Math.random(),
       y: Math.random(),
-      r: 1.4 + Math.random() * 2.8,
-      vx: (Math.random() - 0.5) * 0.00022,
-      vy: -0.00015 - Math.random() * 0.00025,
-      alpha: 0.14 + Math.random() * 0.24,
+      r: 1.4 + Math.random() * 2.6,
+      vx: (Math.random() - 0.5) * 0.0002,
+      vy: -0.00014 - Math.random() * 0.00022,
+      alpha: 0.13 + Math.random() * 0.22,
       hue: Math.random() > 0.45 ? "72, 107, 73" : "168, 91, 42"
     }));
 
@@ -451,271 +459,23 @@
     }
   }
 
-  // 4. INTERACTIVE 2026 SEASONAL PRICE CURVE CANVAS
-  function initSeasonCanvas() {
-    const canvas = document.getElementById("season-curve");
-    const tooltip = document.getElementById("canvas-tooltip");
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    const capEl = document.getElementById("season-cap");
-    const checkEl = document.getElementById("season-checkin");
-    const minEl = document.getElementById("season-min");
-    const notesEl = document.getElementById("season-notes");
-
-    let animRaf = null;
-
-    const drawCurveSeries = (pts, color, progress, fillBelow) => {
-      if (pts.length < 2) return;
-      ctx.save();
-      ctx.beginPath();
-      pts.forEach((p, idx) => {
-        if (idx === 0) ctx.moveTo(p.x, p.y);
-        else {
-          const prev = pts[idx - 1];
-          const cpx = (prev.x + p.x) / 2;
-          ctx.bezierCurveTo(cpx, prev.y, cpx, p.y, p.x, p.y);
-        }
-      });
-
-      const last = pts[pts.length - 1];
-      const first = pts[0];
-      const clipRight = first.x + (last.x - first.x) * progress;
-
-      ctx.save();
-      ctx.beginPath();
-      ctx.rect(0, 0, clipRight + 2, canvas.height);
-      ctx.clip();
-
-      ctx.beginPath();
-      pts.forEach((p, idx) => {
-        if (idx === 0) ctx.moveTo(p.x, p.y);
-        else {
-          const prev = pts[idx - 1];
-          const cpx = (prev.x + p.x) / 2;
-          ctx.bezierCurveTo(cpx, prev.y, cpx, p.y, p.x, p.y);
-        }
-      });
-      ctx.strokeStyle = color;
-      ctx.lineWidth = 2.6;
-      ctx.stroke();
-
-      if (fillBelow) {
-        ctx.lineTo(last.x, fillBelow);
-        ctx.lineTo(first.x, fillBelow);
-        ctx.closePath();
-        ctx.fillStyle = "rgba(168, 91, 42, 0.11)";
-        ctx.fill();
-      }
-      ctx.restore();
-      ctx.restore();
-    };
-
-    const render = () => {
-      const stay = STAY_DATA[state.seasonStay];
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const rect = canvas.getBoundingClientRect();
-      const w = Math.max(280, rect.width);
-      const h = 190;
-      canvas.width = Math.floor(w * dpr);
-      canvas.height = Math.floor(h * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      const pad = { left: 46, right: 16, top: 18, bottom: 28 };
-      const plotW = w - pad.left - pad.right;
-      const plotH = h - pad.top - pad.bottom;
-
-      const allVals = [...stay.weekday, ...stay.weekend].filter((v) => v !== null);
-      const maxVal = Math.max(...allVals);
-      const minVal = Math.min(...allVals);
-      const yMin = Math.max(0, Math.floor((minVal * 0.8) / 1000) * 1000);
-      const yMax = Math.ceil((maxVal * 1.08) / 1000) * 1000;
-
-      const xFor = (i) => pad.left + (plotW * i) / 11;
-      const yFor = (val) => pad.top + plotH - ((val - yMin) / Math.max(1, yMax - yMin)) * plotH;
-
-      // Grid lines
-      ctx.strokeStyle = "rgba(23, 36, 28, 0.08)";
-      ctx.lineWidth = 1;
-      ctx.font = '11px "JetBrains Mono", monospace';
-      ctx.fillStyle = "#657668";
-      ctx.textAlign = "right";
-
-      for (let step = 0; step <= 3; step++) {
-        const val = Math.round(yMin + ((yMax - yMin) * step) / 3);
-        const y = yFor(val);
-        ctx.beginPath();
-        ctx.moveTo(pad.left, y);
-        ctx.lineTo(w - pad.right, y);
-        ctx.stroke();
-        const label = val >= 1000 ? `${Math.round(val / 1000)}к` : `${val}`;
-        ctx.fillText(label, pad.left - 8, y + 4);
-      }
-
-      // Highlight Glamping May-Oct season
-      if (state.seasonStay === "glamping") {
-        const sx = xFor(4) - 8;
-        const ex = xFor(9) + 8;
-        ctx.fillStyle = "rgba(72, 107, 73, 0.09)";
-        ctx.fillRect(sx, pad.top, ex - sx, plotH);
-        ctx.fillStyle = "#486B49";
-        ctx.textAlign = "center";
-        ctx.fillText("сезон 30.04–30.10", (sx + ex) / 2, pad.top + 12);
-      }
-
-      // Month labels
-      ctx.textAlign = "center";
-      ctx.fillStyle = "#657668";
-      MONTHS_SHORT.forEach((m, i) => {
-        if (w < 420 && i % 2 === 1) return;
-        ctx.fillText(m, xFor(i), h - 9);
-      });
-
-      const wdPts = [];
-      const wePts = [];
-      for (let i = 0; i < 12; i++) {
-        if (stay.weekday[i] !== null) wdPts.push({ i, x: xFor(i), y: yFor(stay.weekday[i]) });
-        if (stay.weekend[i] !== null) wePts.push({ i, x: xFor(i), y: yFor(stay.weekend[i]) });
-      }
-
-      drawCurveSeries(wePts, "#A85B2A", state.canvasAnimProgress, pad.top + plotH);
-      drawCurveSeries(wdPts, "#486B49", state.canvasAnimProgress, null);
-
-      // Dots & hover crosshair
-      const drawDots = (pts, color) => {
-        pts.forEach((p) => {
-          const hovered = state.canvasHoverMonth === p.i;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, hovered ? 5 : 3, 0, Math.PI * 2);
-          ctx.fillStyle = hovered ? "#FCF9F2" : color;
-          ctx.fill();
-          if (hovered) {
-            ctx.lineWidth = 2.4;
-            ctx.strokeStyle = color;
-            ctx.stroke();
-          }
-        });
-      };
-
-      if (state.canvasHoverMonth !== null) {
-        const hx = xFor(state.canvasHoverMonth);
-        ctx.beginPath();
-        ctx.setLineDash([4, 4]);
-        ctx.moveTo(hx, pad.top);
-        ctx.lineTo(hx, pad.top + plotH);
-        ctx.strokeStyle = "rgba(23, 36, 28, 0.3)";
-        ctx.lineWidth = 1;
-        ctx.stroke();
-        ctx.setLineDash([]);
-      }
-
-      drawDots(wePts, "#A85B2A");
-      drawDots(wdPts, "#486B49");
-    };
-
-    const animateRender = () => {
-      cancelAnimationFrame(animRaf);
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        state.canvasAnimProgress = 1;
-        render();
-        return;
-      }
-      state.canvasAnimProgress = 0;
-      const start = performance.now();
-      const step = (now) => {
-        const t = Math.min(1, (now - start) / 480);
-        state.canvasAnimProgress = 1 - Math.pow(1 - t, 3);
-        render();
-        if (t < 1) animRaf = requestAnimationFrame(step);
-      };
-      animRaf = requestAnimationFrame(step);
-    };
-
-    const updatePanelMeta = () => {
-      const stay = STAY_DATA[state.seasonStay];
-      if (capEl) capEl.textContent = stay.cap;
-      if (checkEl) checkEl.textContent = stay.checkin;
-      if (minEl) minEl.textContent = stay.minPrice;
-      if (notesEl) {
-        notesEl.innerHTML = stay.notes.map((n) => `<span class="note-pill">${n}</span>`).join("");
-      }
-    };
-
-    document.querySelectorAll(".season-tab").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".season-tab").forEach((b) => {
-          b.classList.remove("is-active");
-          b.setAttribute("aria-selected", "false");
-        });
-        btn.classList.add("is-active");
-        btn.setAttribute("aria-selected", "true");
-        state.seasonStay = btn.dataset.stay;
-        state.canvasHoverMonth = null;
-        if (tooltip) tooltip.hidden = true;
-        updatePanelMeta();
-        animateRender();
-      });
-    });
-
-    const handlePointer = (clientX) => {
-      const rect = canvas.getBoundingClientRect();
-      const padLeft = 46;
-      const padRight = 16;
-      const plotW = rect.width - padLeft - padRight;
-      const rel = Math.max(0, Math.min(1, (clientX - rect.left - padLeft) / Math.max(1, plotW)));
-      const idx = Math.round(rel * 11);
-      state.canvasHoverMonth = idx;
-      render();
-
-      if (tooltip) {
-        const stay = STAY_DATA[state.seasonStay];
-        const wd = stay.weekday[idx];
-        const we = stay.weekend[idx];
-        const promo = stay.promo[idx];
-        if (wd === null) {
-          tooltip.innerHTML = `<strong>${MONTHS_FULL[idx]}</strong><br>Не в сезоне (работает 30.04–30.10)`;
-        } else {
-          const promoText = promo && promo !== "—" ? ` · Акция ${promo}` : "";
-          tooltip.innerHTML = `<strong>${MONTHS_FULL[idx]}</strong>${promoText}<br>Будни: ${formatRub(wd)} · Вых: ${formatRub(we)}`;
-        }
-        tooltip.hidden = false;
-      }
-    };
-
-    canvas.addEventListener("mousemove", (e) => handlePointer(e.clientX));
-    canvas.addEventListener("touchstart", (e) => {
-      if (e.touches[0]) handlePointer(e.touches[0].clientX);
-    }, { passive: true });
-    canvas.addEventListener("mouseleave", () => {
-      state.canvasHoverMonth = null;
-      if (tooltip) tooltip.hidden = true;
-      render();
-    });
-
-    window.addEventListener("resize", render);
-    updatePanelMeta();
-    animateRender();
-  }
-
-  // 5. 2-STEP INTERACTIVE REST MATCHER
+  // 4. 2-STEP INTERACTIVE REST MATCHER
   function initMatcher() {
+    const resultCard = document.getElementById("matcher-result");
     const badgeEl = document.getElementById("match-badge");
     const metaTagEl = document.getElementById("match-meta-tag");
     const imgEl = document.getElementById("match-img");
     const titleEl = document.getElementById("match-title");
     const descEl = document.getElementById("match-desc");
+    const specCapEl = document.getElementById("spec-cap");
+    const specCheckinEl = document.getElementById("spec-checkin");
+    const specAmenitiesEl = document.getElementById("spec-amenities");
     const subnoteEl = document.getElementById("match-subnote");
     const priceEl = document.getElementById("match-price");
-    const barNature = document.getElementById("bar-nature");
-    const barNatureVal = document.getElementById("bar-nature-val");
-    const barComfort = document.getElementById("bar-comfort");
-    const barComfortVal = document.getElementById("bar-comfort-val");
-    const barWater = document.getElementById("bar-water");
-    const barWaterVal = document.getElementById("bar-water-val");
     const addBtn = document.getElementById("match-add-btn");
 
     let currentMatch = null;
+    let swapTimer = null;
 
     const resolveRecommendation = (guests, style) => {
       if (style === "water") {
@@ -725,10 +485,10 @@
           metaTag: "Плавучая баня 2–8 чел.",
           image: "./assets/plavbanya.jpg",
           title: "Плавучая баня + домик или шале на берегу",
-          desc: "Парение прямо на Ладожском озере с выходом в воду, комнатой отдыха с камином и молодильным чаном (35–40 °C). В будни от 2 суток действуют скидки по акциям «Зимняя сказка» и «Умные будни».",
-          nature: 10,
-          comfort: 8,
-          water: 10,
+          desc: "Парение прямо на Ладожском озере с выходом в воду, комнатой отдыха с камином и молодильным чаном (35–40 °C). При аренде домика в будни от 2 суток действуют скидки на баню-бочку, моторную лодку и SUP по акциям «Зимняя сказка» и «Умные будни».",
+          cap: "2–8 человек (баня от 2 ч)",
+          checkin: "Баня по записи · чан до −15 °C",
+          amenities: "Полотенца, простыни, тапочки, чай включены; веник 550 ₽",
           subnote: "Плавучая баня 1 100 ₽/час с чел. (мин. 2 часа) · проживание от 3 800 ₽/сут",
           price: 4400,
           priceText: "от 4 400 ₽",
@@ -736,17 +496,17 @@
         };
       }
 
-      if (style === "camp" && (guests === "small")) {
+      if (style === "camp" && guests === "small") {
         return {
           offerId: "stay-glamping",
           badge: "Ближе к лесу и скалам",
           metaTag: "Сезон 30.04–30.10.2026",
           image: "./assets/glamping.jpg",
           title: "Глэмпинг Camp Rock (2+1)",
-          desc: "Палатка среди карельского леса с полноценными кроватями на пружинных матрасах, мини-кухней на газовых конфорках, холодильником и зоной BBQ. Душевые и туалеты на территории 24/7.",
-          nature: 10,
-          comfort: 6,
-          water: 9,
+          desc: "Палатка среди карельского леса с полноценными кроватями на пружинных матрасах, мини-кухней на газовых конфорках, холодильником и зоной BBQ.",
+          cap: "2 осн. + 1 доп. место",
+          checkin: "с 15:00 / до 12:00",
+          amenities: "Мини-кухня, BBQ-зона; душевые и туалеты на территории 24/7",
           subnote: "Будни в мае и октябре — 4 300 ₽/сут, летом — 5 800 ₽/сут",
           price: 4300,
           priceText: "от 4 300 ₽/сут",
@@ -761,11 +521,11 @@
           metaTag: "1 коттедж · 6 осн. + 2 доп.",
           image: "./assets/shale-6.jpg",
           title: "Шале «Тимонсаари» 6+2",
-          desc: "Двухэтажный коттедж с мансардой: 3 спальни на втором этаже с выходом на балкон на Ладогу, гостиная с камином и тёплыми полами, посудомойка, кофемашина и душ внутри.",
-          nature: 8,
-          comfort: 10,
-          water: 9,
-          subnote: "Вместимость до 8 человек · заезд с 15:00, выезд до 12:00",
+          desc: "Двухэтажный коттедж с мансардой: 3 спальни на втором этаже с выходом на балкон на Ладогу, гостиная с камином и тёплыми полами.",
+          cap: "6 осн. + 2 доп. места",
+          checkin: "с 15:00 / до 12:00",
+          amenities: "Душ и туалет внутри дома, посудомойка, капсульная кофемашина",
+          subnote: "Вместимость до 8 человек · балкон с видом на Ладожское озеро",
           price: 15500,
           priceText: "от 15 500 ₽/сут",
           planLabel: "Будни (от)"
@@ -779,11 +539,11 @@
           metaTag: "2 коттеджа · 96 м²",
           image: "./assets/shale-4.jpg",
           title: "Шале «Тимонсаари» 4+2",
-          desc: "Просторный двухэтажный коттедж в стиле австрийских шале: 2 спальни с балконами, панорамная кухня-гостиная с камином, душ и туалет внутри, тёплые полы, крытый мангал и своя парковка.",
-          nature: 8,
-          comfort: 10,
-          water: 9,
-          subnote: "4 основных + 2 дополнительных места · заезд с 15:00, выезд до 12:00",
+          desc: "Просторный двухэтажный коттедж в стиле австрийских шале: 2 спальни с балконами, панорамная кухня-гостиная с камином, крытый мангал и своя парковка.",
+          cap: "4 осн. + 2 доп. места (96 м²)",
+          checkin: "с 15:00 / до 12:00",
+          amenities: "Душ и туалет внутри дома, тёплые полы, посудомойка, тостер",
+          subnote: "4 основных + 2 дополнительных места · вид на Ладожское озеро",
           price: 10500,
           priceText: "от 10 500 ₽/сут",
           planLabel: "Будни (от)"
@@ -796,10 +556,10 @@
         metaTag: "12 домиков на базе · 3+2",
         image: "./assets/domik.jpg",
         title: "Домик 3+2 в карельском стиле",
-        desc: "Уютный домик с печкой-камином, конвектором, газовой плитой, холодильником, посудой и собственной террасой с мангалом. Душевые и туалеты находятся в отдельных тёплых строениях на территории.",
-        nature: 9,
-        comfort: 7,
-        water: 9,
+        desc: "Уютный домик с печкой-камином, конвектором, газовой плитой, холодильником, посудой и собственной террасой с мангалом и дровами.",
+        cap: "3 осн. + 2 доп. места",
+        checkin: "с 16:00 / до 13:00",
+        amenities: "Печка-камин, кухня, мангал; душ и WC в отдельном строении",
         subnote: "Тариф «на двоих» в будни (зима/весна/осень) · заезд 16:00, выезд 13:00",
         price: 3800,
         priceText: "от 3 800 ₽/сут",
@@ -807,23 +567,32 @@
       };
     };
 
-    const renderMatch = () => {
-      currentMatch = resolveRecommendation(state.matcherGuests, state.matcherStyle);
-      badgeEl.textContent = currentMatch.badge;
-      metaTagEl.textContent = currentMatch.metaTag;
-      imgEl.src = currentMatch.image;
-      imgEl.alt = currentMatch.title;
-      titleEl.textContent = currentMatch.title;
-      descEl.textContent = currentMatch.desc;
-      subnoteEl.textContent = currentMatch.subnote;
-      priceEl.textContent = currentMatch.priceText;
+    const applyContent = (match) => {
+      badgeEl.textContent = match.badge;
+      metaTagEl.textContent = match.metaTag;
+      imgEl.src = match.image;
+      imgEl.alt = match.title;
+      titleEl.textContent = match.title;
+      descEl.textContent = match.desc;
+      specCapEl.textContent = match.cap;
+      specCheckinEl.textContent = match.checkin;
+      specAmenitiesEl.textContent = match.amenities;
+      subnoteEl.textContent = match.subnote;
+      priceEl.textContent = match.priceText;
+    };
 
-      barNature.style.width = `${currentMatch.nature * 10}%`;
-      barNatureVal.textContent = `${currentMatch.nature}/10`;
-      barComfort.style.width = `${currentMatch.comfort * 10}%`;
-      barComfortVal.textContent = `${currentMatch.comfort}/10`;
-      barWater.style.width = `${currentMatch.water * 10}%`;
-      barWaterVal.textContent = `${currentMatch.water}/10`;
+    const renderMatch = (animate = true) => {
+      currentMatch = resolveRecommendation(state.matcherGuests, state.matcherStyle);
+      if (!animate || !resultCard || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        applyContent(currentMatch);
+        return;
+      }
+      clearTimeout(swapTimer);
+      resultCard.classList.add("is-updating");
+      swapTimer = setTimeout(() => {
+        applyContent(currentMatch);
+        resultCard.classList.remove("is-updating");
+      }, 140);
     };
 
     document.querySelectorAll("[data-guests]").forEach((btn) => {
@@ -831,7 +600,7 @@
         document.querySelectorAll("[data-guests]").forEach((b) => b.classList.remove("is-selected"));
         btn.classList.add("is-selected");
         state.matcherGuests = btn.dataset.guests;
-        renderMatch();
+        renderMatch(true);
       });
     });
 
@@ -840,7 +609,7 @@
         document.querySelectorAll("[data-style]").forEach((b) => b.classList.remove("is-selected"));
         btn.classList.add("is-selected");
         state.matcherStyle = btn.dataset.style;
-        renderMatch();
+        renderMatch(true);
       });
     });
 
@@ -856,10 +625,10 @@
       });
     }
 
-    renderMatch();
+    renderMatch(false);
   }
 
-  // 6. CATALOG RENDER & FILTER
+  // 5. CATALOG RENDER & FILTER
   function initCatalog() {
     const grid = document.getElementById("catalog-grid");
     if (!grid) return;
@@ -869,15 +638,15 @@
         ? CATALOG_OFFERS
         : CATALOG_OFFERS.filter((o) => o.category === state.catalogCategory);
 
-      grid.innerHTML = list.map((offer) => {
+      grid.innerHTML = list.map((offer, idx) => {
         const vIdx = state.offerVariants[offer.id] || 0;
         const variant = offer.variants[vIdx];
         const variantsHtml = offer.variants.length > 1
           ? `<div class="variant-row">
                <span class="variant-label">Тариф</span>
                <div class="seg-control">
-                 ${offer.variants.map((v, idx) => `
-                   <button type="button" class="seg-btn ${idx === vIdx ? "is-active" : ""}" data-offer="${offer.id}" data-vidx="${idx}">
+                 ${offer.variants.map((v, i) => `
+                   <button type="button" class="seg-btn ${i === vIdx ? "is-active" : ""}" data-offer="${offer.id}" data-vidx="${i}">
                      ${v.label}
                    </button>
                  `).join("")}
@@ -886,7 +655,7 @@
           : "";
 
         return `
-          <article class="offer-card">
+          <article class="offer-card" style="--stagger: ${idx}">
             <div class="offer-top">
               <span class="offer-cat">${offer.categoryLabel}</span>
               <span class="offer-cap">${offer.capLabel}</span>
@@ -931,8 +700,19 @@
     grid.addEventListener("click", (e) => {
       const seg = e.target.closest("[data-offer]");
       if (seg) {
-        state.offerVariants[seg.dataset.offer] = Number(seg.dataset.vidx);
-        render();
+        const offerId = seg.dataset.offer;
+        const vIdx = Number(seg.dataset.vidx);
+        state.offerVariants[offerId] = vIdx;
+        const offer = CATALOG_OFFERS.find((o) => o.id === offerId);
+        const card = seg.closest(".offer-card");
+        if (offer && card) {
+          const variant = offer.variants[vIdx];
+          card.querySelectorAll(".seg-btn").forEach((b, i) => b.classList.toggle("is-active", i === vIdx));
+          const priceEl = card.querySelector(".offer-price");
+          const unitEl = card.querySelector(".offer-price-unit");
+          if (priceEl) priceEl.textContent = formatRub(variant.price);
+          if (unitEl) unitEl.textContent = variant.unit;
+        }
         return;
       }
 
@@ -954,7 +734,7 @@
     render();
   }
 
-  // 7. DARK TIMBER CALCULATOR
+  // 6. DARK TIMBER CALCULATOR
   function initCalculator() {
     const monthSelect = document.getElementById("calc-month");
     const seasonNoteEl = document.getElementById("calc-season-note");
@@ -989,7 +769,7 @@
       }
 
       if (submitBtn) submitBtn.disabled = false;
-      if (hintText) {
+      if (hintText && (state.calcStay !== "domik" || state.calcDaytype === "weekday" || month === 5)) {
         seasonNoteEl.textContent = hintText;
         seasonNoteEl.hidden = false;
       } else {
@@ -1047,7 +827,7 @@
     computeAndRender();
   }
 
-  // 8. TRIP PLANNER DRAWER
+  // 7. TRIP PLANNER DRAWER
   function addToPlan(item) {
     const existing = state.plan.find((p) => p.key === item.key);
     if (existing) {
@@ -1107,23 +887,26 @@
     `).join("");
   }
 
+  function setDrawerOpen(open) {
+    const drawer = document.getElementById("plan-drawer");
+    const backdrop = document.getElementById("plan-backdrop");
+    if (!drawer || !backdrop) return;
+    drawer.classList.toggle("is-open", open);
+    backdrop.classList.toggle("is-open", open);
+    drawer.setAttribute("aria-hidden", String(!open));
+    backdrop.setAttribute("aria-hidden", String(!open));
+    document.body.style.overflow = open ? "hidden" : "";
+  }
+
   function initPlanDrawer() {
     const openBtn = document.getElementById("open-plan-btn");
     const closeBtn = document.getElementById("close-plan-btn");
     const backdrop = document.getElementById("plan-backdrop");
-    const drawer = document.getElementById("plan-drawer");
     const container = document.getElementById("plan-items-container");
 
-    const setOpen = (open) => {
-      if (!drawer || !backdrop) return;
-      drawer.hidden = !open;
-      backdrop.hidden = !open;
-      document.body.style.overflow = open ? "hidden" : "";
-    };
-
-    if (openBtn) openBtn.addEventListener("click", () => setOpen(true));
-    if (closeBtn) closeBtn.addEventListener("click", () => setOpen(false));
-    if (backdrop) backdrop.addEventListener("click", () => setOpen(false));
+    if (openBtn) openBtn.addEventListener("click", () => setDrawerOpen(true));
+    if (closeBtn) closeBtn.addEventListener("click", () => setDrawerOpen(false));
+    if (backdrop) backdrop.addEventListener("click", () => setDrawerOpen(false));
 
     if (container) {
       container.addEventListener("click", (e) => {
@@ -1151,21 +934,24 @@
     renderPlan();
   }
 
-  // 9. BOOKING MODAL, FAQ, COPY COORDS, MOBILE NAV
+  // 8. BOOKING MODAL, FAQ, COPY COORDS, SMOOTH MOBILE NAV
   function initModalsAndExtras() {
     const mobileBtn = document.getElementById("mobile-menu-btn");
     const mobileNav = document.getElementById("mobile-nav");
+    const setMobileNav = (open) => {
+      if (!mobileBtn || !mobileNav) return;
+      mobileNav.classList.toggle("is-open", open);
+      mobileBtn.classList.toggle("is-open", open);
+      mobileNav.setAttribute("aria-hidden", String(!open));
+      mobileBtn.setAttribute("aria-expanded", String(open));
+    };
+
     if (mobileBtn && mobileNav) {
       mobileBtn.addEventListener("click", () => {
-        const open = mobileNav.hidden;
-        mobileNav.hidden = !open;
-        mobileBtn.setAttribute("aria-expanded", String(open));
+        setMobileNav(!mobileNav.classList.contains("is-open"));
       });
       mobileNav.querySelectorAll("a").forEach((a) => {
-        a.addEventListener("click", () => {
-          mobileNav.hidden = true;
-          mobileBtn.setAttribute("aria-expanded", "false");
-        });
+        a.addEventListener("click", () => setMobileNav(false));
       });
     }
 
@@ -1186,11 +972,9 @@
     document.querySelectorAll(".faq-q").forEach((btn) => {
       btn.addEventListener("click", () => {
         const item = btn.closest(".faq-item");
-        const answer = item.querySelector(".faq-a");
         const willOpen = !item.classList.contains("is-open");
         item.classList.toggle("is-open", willOpen);
         btn.setAttribute("aria-expanded", String(willOpen));
-        answer.hidden = !willOpen;
       });
     });
 
@@ -1200,17 +984,16 @@
     const form = document.getElementById("book-form");
     const feedback = document.getElementById("book-feedback");
     const feedbackText = document.getElementById("book-feedback-text");
-    const planDrawer = document.getElementById("plan-drawer");
-    const planBackdrop = document.getElementById("plan-backdrop");
 
     const closeModal = () => {
-      if (backdrop) backdrop.hidden = true;
+      if (!backdrop) return;
+      backdrop.classList.remove("is-open");
+      backdrop.setAttribute("aria-hidden", "true");
       document.body.style.overflow = "";
     };
 
     const openModal = (source) => {
-      if (planDrawer) planDrawer.hidden = true;
-      if (planBackdrop) planBackdrop.hidden = true;
+      setDrawerOpen(false);
 
       let summary = `Источник: ${source}.`;
       if (source === "Калькулятор поездки") {
@@ -1230,7 +1013,10 @@
         summaryEl.textContent = `${summary} Это демо-концепт: для реальной брони свяжитесь с отделом продаж базы.`;
       }
       if (feedback) feedback.hidden = true;
-      if (backdrop) backdrop.hidden = false;
+      if (backdrop) {
+        backdrop.classList.add("is-open");
+        backdrop.setAttribute("aria-hidden", "false");
+      }
       document.body.style.overflow = "hidden";
     };
 
@@ -1248,7 +1034,11 @@
       });
     }
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeModal();
+      if (e.key === "Escape") {
+        closeModal();
+        setDrawerOpen(false);
+        setMobileNav(false);
+      }
     });
 
     if (form && feedback && feedbackText) {
@@ -1268,7 +1058,6 @@
     initMotion();
     initForestParticles();
     initHeroSlider();
-    initSeasonCanvas();
     initMatcher();
     initCatalog();
     initCalculator();
